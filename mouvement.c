@@ -1,142 +1,211 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <SDL2/SDL.h>
+#include <math.h>
+#include "mouvement.h"
 
-#define WINDOW_WIDTH 640
-#define WINDOW_HEIGHT 480
-#define ACCELERATION_VALUE 100.0f
+// Define constants for thrust and angular thrust
+#define THRUST 500.0f
+#define ANGULAR_THRUST 3.0f
+#define M_PI 3.14159265358979323846
 
-typedef struct {
-    float x, y;          // Position
-    float speedX, speedY; // Speed
-    float accelX, accelY; // Acceleration
-    int size;            // Square size
-    // Key state flags
-    int upPressed;
-    int downPressed;
-    int leftPressed;
-    int rightPressed;
-} Square;
+#define window_Hight 800
+#define window_Width 600
 
-void updateKeyStates(Square* square, SDL_Event* event) {
-    int keyState = (event->type == SDL_KEYDOWN) ? 1 : 0; // 1 if keydown, 0 if keyup
 
-    switch (event->key.keysym.sym) {
-        case SDLK_UP:
-            square->upPressed = keyState;
-            break;
-        case SDLK_DOWN:
-            square->downPressed = keyState;
-            break;
-        case SDLK_LEFT:
-            square->leftPressed = keyState;
-            break;
-        case SDLK_RIGHT:
-            square->rightPressed = keyState;
-            break;
-        case SDLK_SPACE:
-            if (keyState) { // Only reset on keydown, not keyup
-                square->accelX = 0;
-                square->accelY = 0;
-                square->speedX = 0;
-                square->speedY = 0;
-            }
-            break;
+vaisseau* create_vaisseau() {
+    vaisseau* v = malloc(sizeof(vaisseau));
+    if (v == NULL) {
+        fprintf(stderr, "Erreur lors de l'allocation de mémoire pour le vaisseau\n");
+        return NULL;
     }
+    // Initialiser les attributs du vaisseau
+    v->PosX = window_Width/2;
+    v->PosY = window_Hight/2;
+    v->speedX = 0;
+    v->speedY = 0;
+    v->accelerationX = 0;
+    v->accelerationY = 0;
+    v->ForceX = 0;
+    v->ForceY = 0;
+    v->angularForce = 0;
+    v->angularAcceleration = 0;
+    v->angularSpeed = 0;
+    v->angle = 0;
+    v->masse = 1;
+    return v;
 }
 
-void applyKeyBasedAcceleration(Square* square) {
-    square->accelX = 0;
-    square->accelY = 0;
+void update_vaisseau(vaisseau* v, clavier* c, float deltaTime) {
+    // Apply linear force in the direction the ship is facing when up key is pressed
+    if (c->up) {
+        v->ForceX += cos(v->angle) * THRUST;
+        v->ForceY -= sin(v->angle) * THRUST;
+    }
 
-    if (square->upPressed) square->accelY -= ACCELERATION_VALUE;
-    if (square->downPressed) square->accelY += ACCELERATION_VALUE;
-    if (square->leftPressed) square->accelX -= ACCELERATION_VALUE;
-    if (square->rightPressed) square->accelX += ACCELERATION_VALUE;
+    // Apply angular force when left or right keys are pressed
+    if (c->left) {
+        v->angularForce += ANGULAR_THRUST;
+    }
+    if (c->right) {
+        v->angularForce -= ANGULAR_THRUST;
+    }
+
+    // Update the vaisseau's angular acceleration based on angular force and mass (assuming mass affects angular acceleration)
+    v->angularAcceleration = v->angularForce / v->masse;
+
+    // Update the vaisseau's angular speed and angle
+    v->angularSpeed += v->angularAcceleration * deltaTime;
+    v->angle += v->angularSpeed * deltaTime;
+
+    // Normalize the angle to stay within 0 to 2*PI radians
+    while (v->angle > 2 * M_PI) {
+        v->angle -= 2 * M_PI;
+    }
+    while (v->angle < 0) {
+        v->angle += 2 * M_PI;
+    }
+
+    // Update the vaisseau's linear speed based on force and mass
+    v->speedX += (v->ForceX / v->masse) * deltaTime;
+    v->speedY += (v->ForceY / v->masse) * deltaTime;
+
+    // Update the vaisseau's position
+    v->PosX += v->speedX * deltaTime;
+    v->PosY += v->speedY * deltaTime;
+
+    // Reset forces for the next frame
+    v->ForceX = 0;
+    v->ForceY = 0;
+    v->angularForce = 0; // Reset the angular force as well
 }
 
-void updateSquare(Square* square, float deltaTime) {
-    applyKeyBasedAcceleration(square);
 
-    // Update speed based on acceleration
-    square->speedX += square->accelX * deltaTime;
-    square->speedY += square->accelY * deltaTime;
 
-    // Update position based on speed
-    square->x += square->speedX * deltaTime;
-    square->y += square->speedY * deltaTime;
 
-            // Optional: Implement boundary checks to prevent the square from leaving the screen
-            if (square->x < 0) {
-                square->x = WINDOW_WIDTH - square->size;
-            }
-            if (square->y < 0) {
-                square->y = WINDOW_HEIGHT - square->size;
-            }
-            if (square->x > WINDOW_WIDTH - square->size) {
-                square->x = 0;
-            }
-            if (square->y > WINDOW_HEIGHT - square->size) {
-                square->y = 0;
-            }
-        }
+clavier* create_clavier() {
+    clavier* c = malloc(sizeof(clavier));
+    if (c == NULL) {
+        fprintf(stderr, "Erreur lors de l'allocation de mémoire pour le clavier\n");
+        return NULL;
+    }
+    // Initialiser les attributs du clavier
+    c->up = 0;
+    c->down = 0;
+    c->left = 0;
+    c->right = 0;
+    c->space = 0;
+    c->escape = 0;
+    return c;
+}
+
+
 
 int main(int argc, char *argv[]) {
-    SDL_Window* window = NULL;
-    SDL_Renderer* renderer = NULL;
+    SDL_Window *window = NULL;
+    SDL_Renderer *renderer = NULL;
+    SDL_Event event;
 
-    if (SDL_Init(SDL_INIT_VIDEO) < 0) {
-        fprintf(stderr, "SDL could not initialize! SDL_Error: %s\n", SDL_GetError());
+    // Initialisation de SDL
+    if (SDL_Init(SDL_INIT_VIDEO) != 0) {
+        fprintf(stderr, "Erreur SDL_Init : %s\n", SDL_GetError());
         return EXIT_FAILURE;
     }
 
-    window = SDL_CreateWindow("Fenêtre avec carré", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, WINDOW_WIDTH, WINDOW_HEIGHT, SDL_WINDOW_SHOWN);
+    // Création de la fenêtre
+    window = SDL_CreateWindow("Fenêtre avec carré", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
+                                800, 600, SDL_WINDOW_SHOWN);
     if (window == NULL) {
-        fprintf(stderr, "Window could not be created! SDL_Error: %s\n", SDL_GetError());
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s\n", SDL_GetError());
         SDL_Quit();
         return EXIT_FAILURE;
     }
 
+    // Création du renderer
     renderer = SDL_CreateRenderer(window, -1, SDL_RENDERER_ACCELERATED);
     if (renderer == NULL) {
-        fprintf(stderr, "Renderer could not be created! SDL_Error: %s\n", SDL_GetError());
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s\n", SDL_GetError());
         SDL_DestroyWindow(window);
         SDL_Quit();
         return EXIT_FAILURE;
     }
 
-    Square square = {WINDOW_WIDTH / 2.0f, WINDOW_HEIGHT / 2.0f, 0, 0, 0, 0, 50, 0, 0, 0, 0};
+     SDL_Surface* image = SDL_LoadBMP("vaisseau.bmp");
+    if(!image)
+        {
+            printf("Erreur de chargement de l'image : %s",SDL_GetError());
+            return -1;
+        }
+    SDL_Texture* monImage = SDL_CreateTextureFromSurface(renderer,image);  //La texture monImage contient maintenant l'image importée
+    SDL_FreeSurface(image); //Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
+
+    
+
+    vaisseau* ship = create_vaisseau(); // Create a ship
+    clavier* keyboard = create_clavier(); // Create a keyboard state
+    float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
+
+    // Define a rectangle to represent the ship
+    SDL_Rect shipRect;
+    shipRect.w = 50; // Ship width
+    shipRect.h = 50; // Ship height
+
+    // Boucle principale
     int running = 1;
-    Uint32 lastTime = SDL_GetTicks(), currentTime, deltaTime;
-
     while (running) {
-        currentTime = SDL_GetTicks();
-        deltaTime = currentTime - lastTime;
-        lastTime = currentTime;
-
-        SDL_Event event;
+        // Gestion des événements
         while (SDL_PollEvent(&event)) {
-            if (event.type == SDL_QUIT) {
-                running = 0;
-            } else if (event.type == SDL_KEYDOWN || event.type == SDL_KEYUP) {
-                updateKeyStates(&square, &event);
+            switch (event.type) {
+                case SDL_QUIT: // Quitter la fenetre
+                    running = 0;
+                    break;
+                case SDL_KEYDOWN:
+                    // Process key down events here...
+                    if (event.key.keysym.sym == SDLK_UP) keyboard->up = 1;
+                    if (event.key.keysym.sym == SDLK_LEFT) keyboard->left = 1;
+                    if (event.key.keysym.sym == SDLK_RIGHT) keyboard->right = 1;
+                    break;
+                case SDL_KEYUP:
+                    // Process key up events here...
+                    if (event.key.keysym.sym == SDLK_UP) keyboard->up = 0;
+                    if (event.key.keysym.sym == SDLK_LEFT) keyboard->left = 0;
+                    if (event.key.keysym.sym == SDLK_RIGHT) keyboard->right = 0;
+                    break;
             }
         }
 
-        updateSquare(&square, deltaTime / 1000.0f); // Convert deltaTime to seconds
 
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-        SDL_RenderClear(renderer);
+        // Update the ship's position before drawing
+update_vaisseau(ship, keyboard, deltaTime);
 
-        SDL_Rect rect = {(int)(square.x - square.size / 2), (int)(square.y - square.size / 2), square.size, square.size};
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-        SDL_RenderDrawRect(renderer, &rect);
+// Clear the renderer with a black color
+SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
+SDL_RenderClear(renderer);
 
-        SDL_RenderPresent(renderer);
+// Convert ship's angle from radians to degrees for SDL_RenderCopyEx
+double angleInDegrees = ship->angle * (180.0 / M_PI);
 
-        SDL_Delay(16); // Approximately 60 frames per second
+// Set ship rectangle position to be the center of the ship
+shipRect.x = (int)(ship->PosX) - shipRect.w / 2; // Adjust if the ship's position represents its center
+shipRect.y = (int)(ship->PosY) - shipRect.h / 2; // Adjust accordingly
+
+// Draw the ship image with correct rotation
+SDL_Rect dstRect = { shipRect.x, shipRect.y, 128, 128 }; // Define the position and size of the image on the renderer
+SDL_Point center = { dstRect.w / 2, dstRect.h / 2 }; // Rotation center (center of the image)
+SDL_RenderCopyEx(renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+
+// Update the screen with everything that's been drawn
+SDL_RenderPresent(renderer);
+
+
+        // Delay to limit frame rate
+        SDL_Delay(16);
     }
 
+
+    // Cleanup
+    free(ship);
+    free(keyboard);
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
