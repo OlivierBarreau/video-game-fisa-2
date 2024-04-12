@@ -36,6 +36,24 @@ vaisseau* create_vaisseau() {
     return v;
 }
 
+
+direction_arrow* create_direction_arrow() {
+    direction_arrow* d = malloc(sizeof(direction_arrow));
+    if (d == NULL) {
+        fprintf(stderr, "Erreur lors de l'allocation de mémoire pour la direction_arrow\n");
+        return NULL;
+    }
+    // Initialiser les attributs de la direction_arrow
+    d->PosX = 0;
+    d->PosY = 0;
+    d->angle = 0;
+    d->scale = 1;
+    return d;
+}
+
+
+
+
 void update_vaisseau(vaisseau* v, clavier* c, float deltaTime) {
     // Apply linear force in the direction the ship is facing when up key is pressed
     if (c->up) {
@@ -78,6 +96,22 @@ void update_vaisseau(vaisseau* v, clavier* c, float deltaTime) {
     v->ForceX = 0;
     v->ForceY = 0;
     v->angularForce = 0; // Reset the angular force as well
+}
+
+
+void update_direction_arrow(direction_arrow* d, vaisseau* v) {
+    // Update the direction arrow's position to be at the ship's position
+    d->PosX = v->PosX;
+    d->PosY = v->PosY;
+
+    // Update the direction arrow's angle to match the speed direction of the ship
+    if (v->speedX == 0 && v->speedY == 0) {
+        // If the ship is not moving, keep the arrow pointing in the same direction
+        d->angle = v->angle;
+    } else {
+        // Otherwise, update the arrow's angle to match the speed direction
+        d->angle = atan2(-v->speedY, v->speedX);
+}
 }
 
 
@@ -139,16 +173,32 @@ int main(int argc, char *argv[]) {
     SDL_Texture* monImage = SDL_CreateTextureFromSurface(renderer,image);  //La texture monImage contient maintenant l'image importée
     SDL_FreeSurface(image); //Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
+    SDL_Surface* image2 = SDL_LoadBMP("direction_arrow.bmp");
+    if(!image2)
+        {
+            printf("Erreur de chargement de l'image : %s",SDL_GetError());
+            return -1;
+        }
+    SDL_Texture* monImage2 = SDL_CreateTextureFromSurface(renderer,image2);  //La texture monImage contient maintenant l'image importée
+    SDL_FreeSurface(image2); //Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
+
     
 
     vaisseau* ship = create_vaisseau(); // Create a ship
     clavier* keyboard = create_clavier(); // Create a keyboard state
+    direction_arrow* arrow = create_direction_arrow(); // Create a direction arrow
     float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
 
     // Define a rectangle to represent the ship
     SDL_Rect shipRect;
     shipRect.w = 50; // Ship width
     shipRect.h = 50; // Ship height
+
+    // Define a rectangle to represent the arrow
+    SDL_Rect arrowRect;
+    arrowRect.w = 50; // Arrow width
+    arrowRect.h = 100; // Arrow height
+
 
     // Boucle principale
     int running = 1;
@@ -177,6 +227,7 @@ int main(int argc, char *argv[]) {
 
         // Update the ship's position before drawing
 update_vaisseau(ship, keyboard, deltaTime);
+update_direction_arrow(arrow, ship);
 
 // Clear the renderer with a black color
 SDL_SetRenderDrawColor(renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
@@ -184,15 +235,28 @@ SDL_RenderClear(renderer);
 
 // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
 double angleInDegrees = ship->angle * (180.0 / M_PI);
+double angleInDegrees2 = arrow->angle * (180.0 / M_PI);
 
 // Set ship rectangle position to be the center of the ship
 shipRect.x = (int)(ship->PosX) - shipRect.w / 2; // Adjust if the ship's position represents its center
 shipRect.y = (int)(ship->PosY) - shipRect.h / 2; // Adjust accordingly
 
+
 // Draw the ship image with correct rotation
-SDL_Rect dstRect = { shipRect.x, shipRect.y, 128, 128 }; // Define the position and size of the image on the renderer
-SDL_Point center = { dstRect.w / 2, dstRect.h / 2 }; // Rotation center (center of the image)
+// Adjust dstRect for ship to center the ship image
+SDL_Rect dstRect = { (int)(ship->PosX) - 64, (int)(ship->PosY) - 64, 128, 128 }; // Centering the 128x128 ship image
+SDL_Point center = { 64, 64 }; // Rotation center exactly in the middle of dstRect
 SDL_RenderCopyEx(renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+
+
+
+
+// Draw the direction arrow image with correct rotation
+// Adjust dstRect2 for direction arrow to center the arrow image similarly
+SDL_Rect dstRect2 = { (int)(ship->PosX) - 32, (int)(ship->PosY) - 64, 64, 50 }; // Centering the 64x128 arrow image on the same center as the ship
+SDL_Point center2 = { 32, 64 }; // Rotation center exactly in the middle of dstRect2
+SDL_RenderCopyEx(renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+
 
 // Update the screen with everything that's been drawn
 SDL_RenderPresent(renderer);

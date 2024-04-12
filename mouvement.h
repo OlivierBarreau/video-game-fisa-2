@@ -42,3 +42,10 @@ typedef struct clavier {
     int space;
     int escape;
 } clavier;
+
+typedef struct direction_arrow {
+    float PosX;
+    float PosY;
+    float angle;
+    float scale;
+} direction_arrow;
