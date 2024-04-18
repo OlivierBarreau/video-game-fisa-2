@@ -2,7 +2,7 @@
 #include <stdlib.h>
 #include <SDL2/SDL.h>
 #include <math.h>
-#include "mouvement.h"
+#include "mouvement_testing.h"
 
 // Define constants for thrust and angular thrust
 #define THRUST 500.0f
@@ -11,9 +11,66 @@
 
 #define PROJECTILE_SPEED 400.0f
 #define COOLDOWN 3 // cooldown in seconds
+#define PROJECTILE_LIFETIME 6 // lifetime of a projectile in seconds
 
 #define window_Hight 800
 #define window_Width 600
+
+#define MAX_PROJECTILES 5  // Maximum number of projectiles
+
+// Array of projectile pointers
+projectile* projectiles[MAX_PROJECTILES] = { NULL };
+
+// Function to add a new projectile to the array
+void add_projectile(projectile* p) {
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (projectiles[i] == NULL) {
+            projectiles[i] = p;
+            return;
+        }
+    }
+    fprintf(stderr, "Reached maximum projectile limit.\n");
+}
+
+// Update all active projectiles
+void update_projectiles(float deltaTime, SDL_Renderer* renderer) {
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (projectiles[i] != NULL && projectiles[i]->active) {
+            projectiles[i]->PosX += projectiles[i]->speedX * deltaTime;
+            projectiles[i]->PosY += projectiles[i]->speedY * deltaTime;
+            projectiles[i]->time_alive += deltaTime;
+            if (projectiles[i]->time_alive >= PROJECTILE_LIFETIME) {
+                projectiles[i]->active = 0;  // Deactivate the projectile
+            }
+        } else if (projectiles[i] != NULL && !projectiles[i]->active) {
+            SDL_DestroyTexture(projectiles[i]->texture);
+            free(projectiles[i]);
+            projectiles[i] = NULL;
+        }
+    }
+}
+
+// Draw all active projectiles
+void draw_projectiles(SDL_Renderer* renderer) {
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (projectiles[i] != NULL && projectiles[i]->active) {
+            SDL_Rect dstRect = { (int)projectiles[i]->PosX, (int)projectiles[i]->PosY, 20, 50 };
+            SDL_RenderCopyEx(renderer, projectiles[i]->texture, NULL, &dstRect, -(projectiles[i]->angle * 180.0 / M_PI)+90, NULL, SDL_FLIP_NONE);
+        }
+    }
+}
+
+
+// Cleanup all projectiles
+void cleanup_projectiles() {
+    for (int i = 0; i < MAX_PROJECTILES; i++) {
+        if (projectiles[i] != NULL) {
+            SDL_DestroyTexture(projectiles[i]->texture);
+            free(projectiles[i]);
+            projectiles[i] = NULL;
+        }
+    }
+}
 
 
 vaisseau* create_vaisseau() {
@@ -54,7 +111,52 @@ direction_arrow* create_direction_arrow() {
     return d;
 }
 
+// Function to create and initialize a projectile based on the ship's current state
+projectile* create_projectile(vaisseau* v, SDL_Renderer* renderer) {
+    projectile* p = (projectile*) malloc(sizeof(projectile));
+    if (p == NULL) {
+        fprintf(stderr, "Error allocating memory for the projectile\n");
+        return NULL;
+    }
 
+    // Initialize the attributes of the projectile
+    p->PosX = v->PosX;
+    p->PosY = v->PosY;
+    p->angle = v->angle;
+    p->time_alive = 0;
+    p->active = 1;  // Mark the projectile as active
+
+    // Set the speed of the projectile based on the ship's current speed and angle
+    p->speedX = v->speedX + cos(v->angle) * PROJECTILE_SPEED;
+    p->speedY = v->speedY - sin(v->angle) * PROJECTILE_SPEED;
+
+    // Load the projectile image
+    SDL_Surface* tempSurface = SDL_LoadBMP("Missile_2_Flying_000.bmp");  // Ensure this path is correct
+    if (!tempSurface) {
+        fprintf(stderr, "Error loading projectile image: %s\n", SDL_GetError());
+        free(p);
+        return NULL;
+    }
+    p->texture = SDL_CreateTextureFromSurface(renderer, tempSurface);
+    SDL_FreeSurface(tempSurface);  // Free the surface after creating texture
+
+    if (!p->texture) {
+        fprintf(stderr, "Error creating texture from surface: %s\n", SDL_GetError());
+        free(p);
+        return NULL;
+    }
+
+    return p;
+}
+
+void update_projectile(projectile* p, float deltaTime) {
+    // Update the projectile's position based on its speed
+    p->PosX += p->speedX * deltaTime;
+    p->PosY += p->speedY * deltaTime;
+
+    // Update the projectile's time alive
+    p->time_alive += deltaTime;
+}
 
 
 void update_vaisseau(vaisseau* v, clavier* c, float deltaTime) {
@@ -186,7 +288,7 @@ int main(int argc, char *argv[]) {
     SDL_FreeSurface(image2); //Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
     
-
+    // Create a ship, keyboard state, and direction arrow
     vaisseau* ship = create_vaisseau(); // Create a ship
     clavier* keyboard = create_clavier(); // Create a keyboard state
     direction_arrow* arrow = create_direction_arrow(); // Create a direction arrow
@@ -217,6 +319,13 @@ int main(int argc, char *argv[]) {
                     if (event.key.keysym.sym == SDLK_UP) keyboard->up = 1;
                     if (event.key.keysym.sym == SDLK_LEFT) keyboard->left = 1;
                     if (event.key.keysym.sym == SDLK_RIGHT) keyboard->right = 1;
+                    if (event.key.keysym.sym == SDLK_SPACE) {
+                        // Create and add a new projectile if space bar is pressed
+                        projectile* newProjectile = create_projectile(ship, renderer);
+                        if (newProjectile != NULL) {
+                            add_projectile(newProjectile);
+                        }
+                    }
                     break;
                 case SDL_KEYUP:
                     // Process key up events here...
@@ -224,6 +333,8 @@ int main(int argc, char *argv[]) {
                     if (event.key.keysym.sym == SDLK_LEFT) keyboard->left = 0;
                     if (event.key.keysym.sym == SDLK_RIGHT) keyboard->right = 0;
                     break;
+
+                
             }
         }
 
@@ -263,6 +374,11 @@ SDL_Point center2 = { arrowRect.w / 2, arrowRect.h / 2 }; // Rotation center exa
 SDL_RenderCopyEx(renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
 
 
+// Update and draw projectiles
+update_projectiles(deltaTime, renderer);
+draw_projectiles(renderer);
+
+
 
 // Update the screen with everything that's been drawn
 SDL_RenderPresent(renderer);
@@ -276,6 +392,8 @@ SDL_RenderPresent(renderer);
     // Cleanup
     free(ship);
     free(keyboard);
+    free(arrow);
+    cleanup_projectiles();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();

@@ -1,3 +1,5 @@
+#include <SDL2/SDL.h>
+
 typedef struct vaisseau {
     float PosX;
     float PosY;
@@ -49,3 +51,20 @@ typedef struct direction_arrow {
     float angle;
     float scale;
 } direction_arrow;
+
+
+typedef struct projectile {
+    float PosX;
+    float PosY;
+    float speedX;
+    float speedY;
+    float angle;
+
+    float time_alive;
+    int active;
+    
+    int masse;
+    int taille;
+
+    SDL_Texture *texture;
+} projectile;
