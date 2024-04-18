@@ -9,6 +9,9 @@
 #define ANGULAR_THRUST 3.0f
 #define M_PI 3.14159265358979323846
 
+#define PROJECTILE_SPEED 400.0f
+#define COOLDOWN 3 // cooldown in seconds
+
 #define window_Hight 800
 #define window_Width 600
 
@@ -196,8 +199,8 @@ int main(int argc, char *argv[]) {
 
     // Define a rectangle to represent the arrow
     SDL_Rect arrowRect;
-    arrowRect.w = 50; // Arrow width
-    arrowRect.h = 100; // Arrow height
+    arrowRect.w = 30; // Arrow width
+    arrowRect.h = 150; // Arrow height
 
 
     // Boucle principale
@@ -253,9 +256,12 @@ SDL_RenderCopyEx(renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &cent
 
 // Draw the direction arrow image with correct rotation
 // Adjust dstRect2 for direction arrow to center the arrow image similarly
-SDL_Rect dstRect2 = { (int)(ship->PosX) - 32, (int)(ship->PosY) - 64, 64, 50 }; // Centering the 64x128 arrow image on the same center as the ship
-SDL_Point center2 = { 32, 64 }; // Rotation center exactly in the middle of dstRect2
+// Draw the direction arrow image with correct rotation
+// Adjust dstRect2 for direction arrow to center the arrow image similarly
+SDL_Rect dstRect2 = { (int)(ship->PosX) - arrowRect.w / 2, (int)(ship->PosY) - arrowRect.h / 2, arrowRect.w, arrowRect.h }; // Centering the arrow image on the same center as the ship
+SDL_Point center2 = { arrowRect.w / 2, arrowRect.h / 2 }; // Rotation center exactly in the middle of dstRect2
 SDL_RenderCopyEx(renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+
 
 
 // Update the screen with everything that's been drawn
