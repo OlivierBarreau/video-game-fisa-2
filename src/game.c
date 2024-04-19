@@ -4,15 +4,83 @@
 #include <stdlib.h>
 #include "environnement.h"
 #include "asteroid.h"
+#include "string.h"
 
 #define PI 3.14159265358979323846
 
-int main(int argc, char **argv)
+SDL_Texture **getTextures(SDL_Renderer *renderer, char *aste_img_tab[], int length)
 {
-    SDL_Window *window = NULL;
-    SDL_Renderer *renderer = NULL;
     SDL_Surface *picture = NULL;
     SDL_Texture *texture = NULL;
+    SDL_Texture **tab_textures = calloc(length, 8);
+    for (int i = 0; i < length; i++)
+    {
+        char *fullpath = calloc(23, sizeof(char));
+        strcpy(fullpath, "./images/");
+        strcat(fullpath, aste_img_tab[i]);
+        picture = IMG_Load(fullpath);
+        if (picture)
+        {
+            texture = SDL_CreateTextureFromSurface(renderer, picture);
+            if (texture == NULL)
+            {
+                SDL_Log("ERREUR > %s\n", SDL_GetError());
+                exit(EXIT_FAILURE);
+            }
+            tab_textures[i] = texture;
+            SDL_FreeSurface(picture);
+        }
+        else if (picture == NULL)
+        {
+            SDL_Log("ERREUR > %s\n", SDL_GetError());
+            exit(EXIT_FAILURE);
+        }
+        free(fullpath);
+    }
+    return tab_textures;
+}
+
+SDL_Rect *getRectTable(Liste asteroids)
+{
+    int nb_asteroid = liste_length(asteroids);
+    SDL_Rect *tab = calloc(nb_asteroid, sizeof(SDL_Rect));
+    int cpt = 0;
+    while (asteroids)
+    {
+        Asteroid *asteroid = asteroids->object;
+        if (asteroid)
+        {
+            double x = asteroid->mouv->pos->posX;
+            double y = asteroid->mouv->pos->posY;
+            int taille = asteroid->taille;
+            SDL_Rect rect = {x, y, taille, taille};
+            tab[cpt] = rect;
+            cpt++;
+        }
+        asteroids = asteroids->next;
+    }
+    return tab;
+}
+
+void drawRectangle(SDL_Renderer *renderer, int squareX, int squareY, int square_size)
+{
+    SDL_Rect rect = {squareX - 1 / 2, squareY - 1 / 2, square_size, square_size};
+    SDL_SetRenderDrawColor(renderer, 255, 255, 145, 255);
+    SDL_RenderDrawRect(renderer, &rect);
+}
+
+void refresh_window(SDL_Renderer *renderer)
+{
+    SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
+    SDL_RenderClear(renderer);
+}
+
+int main(int argc, char **argv)
+{
+    printf("%d; %s\n", argc, *argv);
+    SDL_Window *window = NULL;
+    SDL_Renderer *renderer = NULL;
+    SDL_Texture **tab_textures = NULL;
     SDL_Event event;
     int long_fenetre = 1350;
     int haut_fenetre = 700;
@@ -25,8 +93,7 @@ int main(int argc, char **argv)
     }
 
     // Création de la fenêtre
-    window = SDL_CreateWindow("Fenêtre", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED,
-                              long_fenetre, haut_fenetre, SDL_WINDOW_SHOWN);
+    window = SDL_CreateWindow("Fenêtre", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, long_fenetre, haut_fenetre, SDL_WINDOW_SHOWN);
     if (window == NULL)
     {
         fprintf(stderr, "Erreur SDL_CreateWindow : %s\n", SDL_GetError());
@@ -46,63 +113,42 @@ int main(int argc, char **argv)
 
     int squareX = 675; // Position initiale du carré
     int squareY = 350;
+    int nb_asteroid = 40;
     char *fond_img_path = "";
-    char *aste_img_path = "asteroid.png";
-    Position *vaisseau = position_create();
-    vaisseau->posX = squareX;
-    vaisseau->posY = squareY;
-    Environnement *env = environnement_create(fond_img_path, aste_img_path, vaisseau, long_fenetre, haut_fenetre);
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png", "asteroid_5.png", "asteroid_6.png"};
+    int length = sizeof(aste_img_tab) / 8;
+    Position *vaisseau = position_create_default();
+    vaisseau->posX = (double)squareX;
+    vaisseau->posY = (double)squareY;
+    Environnement *env = environnement_create(length, fond_img_path, aste_img_tab, vaisseau, long_fenetre, haut_fenetre, nb_asteroid);
 
     if (env == NULL)
     {
         environnement_delete(NULL);
         exit(EXIT_FAILURE);
     }
-
-    // Picture
-    picture = IMG_Load("asteroid.png");
-    if (picture == NULL)
-    {
-        SDL_Log("ERREUR > %s\n", SDL_GetError());
-        exit(EXIT_FAILURE);
-    }
-
-    // Texture
-    texture = SDL_CreateTextureFromSurface(renderer, picture);
-    SDL_FreeSurface(picture);
-
-    if (texture == NULL)
-    {
-        SDL_Log("ERREUR > %s\n", SDL_GetError());
-        exit(EXIT_FAILURE);
-    }
+    // Tableau avec différentes textures
+    tab_textures = getTextures(renderer, aste_img_tab, length);
 
     // Boucle principale
     int running = 1;
-    int SQUARE_SIZE = 15;
-    int ASTE_SIZE = 30;
+    int square_size = 15;
 
-    SDL_Rect tab[100];
-    double angle_tab[100];
+    SDL_Rect *tab = getRectTable(env->asteroids);
+
+    Liste ast_tmp = env->asteroids;
     int compt = 0;
-    Liste compteurP = env->asteroids;
-
-    while (compteurP)
-    {
-        int x = ((Asteroid *)get_liste_object(compteurP))->mouv->pos->posX;
-        int y = ((Asteroid *)get_liste_object(compteurP))->mouv->pos->posY;
-        printf("asteroid %d : (x: %d, y: %d)\n", compt, x, y);
-        SDL_Rect rect = {x - ASTE_SIZE / 2, y - ASTE_SIZE / 2, ASTE_SIZE, ASTE_SIZE};
-        tab[compt] = rect;
-        angle_tab[compt] = ((Asteroid *)get_liste_object(compteurP))->mouv->angle_rotation;
-        compt++;
-        compteurP = liste_next(compteurP);
-    }
-    double angle[100];
-    memset(angle, 0, sizeof(angle));
 
     while (running)
     {
+        environnement_update(env);
+        int nb_as = liste_length(env->asteroids);
+        if (nb_as != nb_asteroid)
+        {
+            tab = getRectTable(env->asteroids);
+            nb_asteroid = nb_as;
+        }
+        ast_tmp = env->asteroids;
 
         // Gestion des événements
         while (SDL_PollEvent(&event))
@@ -117,19 +163,19 @@ int main(int argc, char **argv)
                 switch (event.key.keysym.sym)
                 {
                 case SDLK_UP:
-                    squareY -= SQUARE_SIZE / 2;
+                    squareY -= square_size / 2;
                     break;
                 case SDLK_DOWN:
-                    squareY += SQUARE_SIZE / 2;
+                    squareY += square_size / 2;
                     break;
                 case SDLK_LEFT:
-                    squareX -= SQUARE_SIZE / 2;
+                    squareX -= square_size / 2;
                     break;
                 case SDLK_RIGHT:
-                    squareX += SQUARE_SIZE / 2;
+                    squareX += square_size / 2;
                     break;
                 case SDLK_SPACE:
-                    SQUARE_SIZE += 1;
+                    square_size += 1;
                     break;
                 default:
                     break;
@@ -137,38 +183,42 @@ int main(int argc, char **argv)
             }
         }
 
-        // Efface le contenu précédent
-        SDL_SetRenderDrawColor(renderer, 0, 0, 0, 255);
-        SDL_RenderClear(renderer);
+        refresh_window(renderer);
 
-        // Dessine le carré à sa nouvelle position
+        // Dessine le carré
+        drawRectangle(renderer, squareX, squareY, square_size);
 
-        SDL_Rect rect = {squareX - 1 / 2, squareY - 1 / 2, SQUARE_SIZE * 2, SQUARE_SIZE * 2};
-
-        SDL_SetRenderDrawColor(renderer, 255, 255, 145, 255);
-        SDL_RenderDrawRect(renderer, &rect);
-        for (size_t i = 0; i < 100; i++)
+        while (ast_tmp)
         {
-            if (SDL_QueryTexture(texture, NULL, NULL, &ASTE_SIZE, &ASTE_SIZE) != 0)
+            Asteroid *ast = ast_tmp->object;
+            if (ast)
             {
-                SDL_Log("ERREUR > %s\n", SDL_GetError());
-                exit(EXIT_FAILURE);
+                double x = ast->mouv->pos->posX;
+                double y = ast->mouv->pos->posY;
+                int texture_id = ast->texture_id;
+                int taille = ast->taille;
+                double angle = ast->mouv->angle;
+                tab[compt].x = x;
+                tab[compt].y = y;
+
+                if (SDL_QueryTexture(tab_textures[texture_id], NULL, NULL, &taille, &taille) != 0)
+                {
+                    SDL_Log("ERREUR > %s\n", SDL_GetError());
+                    exit(EXIT_FAILURE);
+                }
+                if (SDL_RenderCopyEx(renderer, tab_textures[texture_id], NULL, &tab[compt], angle, NULL, SDL_FLIP_NONE) != 0)
+                {
+                    SDL_Log("ERREUR > %s\n", SDL_GetError());
+                    exit(EXIT_FAILURE);
+                }
             }
 
-            // Render the texture with rotation
-            angle[i] += angle_tab[i];
-            if (SDL_RenderCopyEx(renderer, texture, NULL, &tab[i], angle[i], NULL, SDL_FLIP_NONE) != 0)
-            {
-                SDL_Log("ERREUR > %s\n", SDL_GetError());
-                exit(EXIT_FAILURE);
-            }
-
-            // if (SDL_RenderCopy(renderer, texture, NULL, &tab[i]) != 0)
-            // {
-            //     SDL_Log("ERREUR > %s\n", SDL_GetError());
-            //     exit(EXIT_FAILURE);
-            // }
+            printf("aste %d: %p\n", compt, ast_tmp);
+            ast_tmp = ast_tmp->next;
+            compt++;
         }
+        compt = 0;
+        ast_tmp = env->asteroids;
 
         // Rafraîchissement de l'écran
         SDL_RenderPresent(renderer);
@@ -176,19 +226,20 @@ int main(int argc, char **argv)
     }
 
     // Suppression de l'environnement du jeu
+    // Libération de la mémoire et fermeture de SDL
     if (environnement_delete(env) != NULL)
     {
-        SDL_Log("ERREUR > %s\n", SDL_GetError());
+        SDL_Log("ERREUR > Suppression environnement a échoué\n");
         exit(EXIT_FAILURE);
     }
 
-    // Libération de la mémoire et fermeture de SDL
+    free(tab_textures);
+
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();
 
     return EXIT_SUCCESS;
-    // return 0;
 }
 
 // gcc game.c -o bin/game -I include -L lib -lmingw32 -lSDL2main -lSDL2

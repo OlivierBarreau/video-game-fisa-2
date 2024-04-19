@@ -43,4 +43,8 @@ extern Liste liste_head(Liste liste);
 
 extern Liste liste_tail(Liste liste);
 
+extern int liste_length(Liste liste);
+
+extern Liste liste_delete_case(Liste liste);
+
 #endif

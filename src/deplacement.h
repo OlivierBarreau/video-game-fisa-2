@@ -7,14 +7,16 @@
 typedef struct deplacement
 {
     double direction;
+    double angle;
     double vitesse;
-    double angle_rotation;
+    double vitesse_rotation;
     Position *pos;
 } Deplacement;
 
 extern Deplacement *create_deplacement();
-extern Deplacement *create_a_deplacement(double direction, double vitesse, double angle_rotation, Position *pos);
+extern Deplacement *create_a_deplacement(double direction, double vitesse, double vitesse_rotation, double angle, Position *pos);
 extern Deplacement *deplacement_delete(Deplacement *mouv);
-extern void Rotate(Deplacement *mouv, double angle);
+extern void rotate(Deplacement *mouv, double angle);
+extern void deplacement_update(Deplacement *mouv);
 
 #endif
