@@ -2,28 +2,129 @@
 #include <stdlib.h>
 #include <SDL2/SDL.h>
 #include <math.h>
-#include "mouvement_testing.h"
+#include <time.h>
+#include "mouvement.h"
 
 // Define constants for thrust and angular thrust
 #define THRUST 500.0f
 #define ANGULAR_THRUST 3.0f
 #define M_PI 3.14159265358979323846
 
-#define PROJECTILE_SPEED 400.0f
+#define MISSILE_SPEED 400.0f
 #define COOLDOWN 3 // cooldown in seconds
-#define PROJECTILE_LIFETIME 6 // lifetime of a projectile in seconds
+#define MISSILE_LIFETIME 6 // lifetime of a projectile in seconds
+#define MAX_MISSILE 5  // Maximum number of projectiles
+
+#define max_bullets 100
+#define bullets_cooldown 0.5
+#define bullets_speed 500.0f
+
 
 #define window_Hight 800
 #define window_Width 600
 
-#define MAX_PROJECTILES 5  // Maximum number of projectiles
+
+
 
 // Array of projectile pointers
-projectile* projectiles[MAX_PROJECTILES] = { NULL };
+projectile* projectiles[MAX_MISSILE] = { NULL };
+
+// Array of bullets pointers
+bullet* bullets[max_bullets] = { NULL };
+
+//function to add a new bullet to the array
+void add_bullet(bullet* b) {
+    for (int i = 0; i < max_bullets; i++) {
+        if (bullets[i] == NULL) {
+            bullets[i] = b;
+            return;
+        }
+    }
+    fprintf(stderr, "Reached maximum bullet limit.\n");
+}
+
+// Update all active bullets
+void update_bullets(float deltaTime, SDL_Renderer* renderer) {
+    for (int i = 0; i < max_bullets; i++) {
+        if (bullets[i] != NULL && bullets[i]->active) {
+            bullets[i]->PosX += bullets[i]->speedX * deltaTime;
+            bullets[i]->PosY += bullets[i]->speedY * deltaTime;
+            bullets[i]->time_alive += deltaTime;
+            if (bullets[i]->time_alive >= MISSILE_LIFETIME) {
+                bullets[i]->active = 0;  // Deactivate the bullet
+            }
+        } else if (bullets[i] != NULL && !bullets[i]->active) {
+            SDL_DestroyTexture(bullets[i]->texture);
+            free(bullets[i]);
+            bullets[i] = NULL;
+        }
+    }
+}
+
+// Draw all active bullets
+void draw_bullets(SDL_Renderer* renderer) {
+    for (int i = 0; i < max_bullets; i++) {
+        if (bullets[i] != NULL && bullets[i]->active) {
+            SDL_Rect dstRect = { (int)bullets[i]->PosX, (int)bullets[i]->PosY, 20, 50 };
+            SDL_RenderCopyEx(renderer, bullets[i]->texture, NULL, &dstRect, -(bullets[i]->angle * 180.0 / M_PI)+90, NULL, SDL_FLIP_NONE);
+        }
+    }
+}
+
+// Cleanup all bullets
+void cleanup_bullets() {
+    for (int i = 0; i < max_bullets; i++) {
+        if (bullets[i] != NULL) {
+            SDL_DestroyTexture(bullets[i]->texture);
+            free(bullets[i]);
+            bullets[i] = NULL;
+        }
+    }
+}
+
+// Function to create and initialize a bullet based on the ship's current state
+bullet* create_bullet(vaisseau* v, SDL_Renderer* renderer) {
+
+    bullet* b = (bullet*) malloc(sizeof(bullet));
+    if (b == NULL) {
+        fprintf(stderr, "Error allocating memory for the bullet\n");
+        return NULL;
+    }
+
+    // Initialize the attributes of the bullet
+    b->PosX = v->PosX;
+    b->PosY = v->PosY;
+    b->angle = v->angle;
+    b->time_alive = 0;
+    b->active = 1;  // Mark the bullet as active
+
+    // Set the speed of the bullet based on the ship's current speed and angle
+    b->speedX = v->speedX + cos(v->angle) * bullets_speed;
+    b->speedY = v->speedY - sin(v->angle) * bullets_speed;
+
+    // Load the bullet image
+    SDL_Surface* tempSurface = SDL_LoadBMP("bullet.bmp");  // Ensure this path is correct
+    if (!tempSurface) {
+        fprintf(stderr, "Error loading bullet image: %s\n", SDL_GetError());
+        free(b);
+        return NULL;
+    }
+    b->texture = SDL_CreateTextureFromSurface(renderer, tempSurface);
+    SDL_FreeSurface(tempSurface);  // Free the surface after creating texture
+
+    if (!b->texture) {
+        fprintf(stderr, "Error creating texture from surface: %s\n", SDL_GetError());
+        free(b);
+        return NULL;
+    }
+
+    return b;
+}
+
 
 // Function to add a new projectile to the array
 void add_projectile(projectile* p) {
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
+    for (int i = 0; i < MAX_MISSILE; i++) {
         if (projectiles[i] == NULL) {
             projectiles[i] = p;
             return;
@@ -34,12 +135,12 @@ void add_projectile(projectile* p) {
 
 // Update all active projectiles
 void update_projectiles(float deltaTime, SDL_Renderer* renderer) {
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
+    for (int i = 0; i < MAX_MISSILE; i++) {
         if (projectiles[i] != NULL && projectiles[i]->active) {
             projectiles[i]->PosX += projectiles[i]->speedX * deltaTime;
             projectiles[i]->PosY += projectiles[i]->speedY * deltaTime;
             projectiles[i]->time_alive += deltaTime;
-            if (projectiles[i]->time_alive >= PROJECTILE_LIFETIME) {
+            if (projectiles[i]->time_alive >= MISSILE_LIFETIME) {
                 projectiles[i]->active = 0;  // Deactivate the projectile
             }
         } else if (projectiles[i] != NULL && !projectiles[i]->active) {
@@ -52,18 +153,20 @@ void update_projectiles(float deltaTime, SDL_Renderer* renderer) {
 
 // Draw all active projectiles
 void draw_projectiles(SDL_Renderer* renderer) {
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
+    for (int i = 0; i < MAX_MISSILE; i++) {
         if (projectiles[i] != NULL && projectiles[i]->active) {
-            SDL_Rect dstRect = { (int)projectiles[i]->PosX, (int)projectiles[i]->PosY, 20, 50 };
+            SDL_Rect dstRect = { (int)projectiles[i]->PosX, (int)projectiles[i]->PosY, 200, 200 };
             SDL_RenderCopyEx(renderer, projectiles[i]->texture, NULL, &dstRect, -(projectiles[i]->angle * 180.0 / M_PI)+90, NULL, SDL_FLIP_NONE);
         }
     }
 }
 
 
+
+
 // Cleanup all projectiles
 void cleanup_projectiles() {
-    for (int i = 0; i < MAX_PROJECTILES; i++) {
+    for (int i = 0; i < MAX_MISSILE; i++) {
         if (projectiles[i] != NULL) {
             SDL_DestroyTexture(projectiles[i]->texture);
             free(projectiles[i]);
@@ -127,8 +230,8 @@ projectile* create_projectile(vaisseau* v, SDL_Renderer* renderer) {
     p->active = 1;  // Mark the projectile as active
 
     // Set the speed of the projectile based on the ship's current speed and angle
-    p->speedX = v->speedX + cos(v->angle) * PROJECTILE_SPEED;
-    p->speedY = v->speedY - sin(v->angle) * PROJECTILE_SPEED;
+    p->speedX = v->speedX + cos(v->angle) * MISSILE_SPEED;
+    p->speedY = v->speedY - sin(v->angle) * MISSILE_SPEED;
 
     // Load the projectile image
     SDL_Surface* tempSurface = SDL_LoadBMP("Missile_2_Flying_000.bmp");  // Ensure this path is correct
@@ -326,6 +429,13 @@ int main(int argc, char *argv[]) {
                             add_projectile(newProjectile);
                         }
                     }
+                    if (event.key.keysym.sym == SDLK_DOWN) {
+                        // Create and add a new bullet if space bar is pressed
+                        bullet* newBullet = create_bullet(ship, renderer);
+                        if (newBullet != NULL) {
+                            add_bullet(newBullet);
+                        }
+                    }
                     break;
                 case SDL_KEYUP:
                     // Process key up events here...
@@ -378,6 +488,10 @@ SDL_RenderCopyEx(renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &c
 update_projectiles(deltaTime, renderer);
 draw_projectiles(renderer);
 
+// Update and draw bullets
+update_bullets(deltaTime, renderer);
+draw_bullets(renderer);
+
 
 
 // Update the screen with everything that's been drawn
@@ -394,6 +508,7 @@ SDL_RenderPresent(renderer);
     free(keyboard);
     free(arrow);
     cleanup_projectiles();
+    cleanup_bullets();
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
     SDL_Quit();

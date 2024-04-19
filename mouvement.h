@@ -68,3 +68,20 @@ typedef struct projectile {
 
     SDL_Texture *texture;
 } projectile;
+
+typedef struct bullet {
+
+    float PosX;
+    float PosY;
+    float speedX;
+    float speedY;
+    float angle;
+
+    float time_alive;
+    int active;
+
+    int masse;
+    int taille;
+    
+    SDL_Texture *texture;
+} bullet;
