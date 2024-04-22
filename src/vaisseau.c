@@ -1,4 +1,5 @@
 #include "vaisseau.h"
+#include <stdlib.h>
 
 Vaisseau *vaisseau_create(char *png, int taille, Deplacement *mouv)
 {

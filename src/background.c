@@ -1,5 +1,6 @@
 #include "background.h"
 #include "deplacement.h"
+#include <stdlib.h>
 #include <string.h>
 
 Background *background_create(char *image_path)

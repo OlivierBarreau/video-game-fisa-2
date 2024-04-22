@@ -9,5 +9,7 @@ typedef struct vaisseau
     Deplacement *mouv;
 } Vaisseau;
 
-extern Vaisseau vaisseau_create(char *png, int taille, Deplacement *mouv);
+extern Vaisseau *vaisseau_create(char *png, int taille, Deplacement *mouv);
+
+extern Vaisseau *vaisseau_delete(Vaisseau *vaisseau);
 #endif

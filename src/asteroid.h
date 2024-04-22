@@ -3,6 +3,8 @@
 
 #include "deplacement.h"
 #include "liste.h"
+#include "vaisseau.h"
+#include <stdbool.h>
 
 /*Astéroid*/
 typedef struct asteroid
@@ -18,7 +20,9 @@ typedef struct asteroid
 extern Asteroid *create_asteroid(char *png, int texture_id, int taille, int dommage, Deplacement *mouv);
 
 /*Créer aléatoirement une liste d'instance de type Astéroid*/
-extern Liste create_asteroid_liste(int nb_texture, char **png, int taille, Position *vaisseau, int long_fenetre, int haut_fenetre);
+extern Liste create_asteroid_liste(int nb_asteroid, int nb_texture, char **png, Vaisseau *vaisseau,
+                                   int long_fenetre, int haut_fenetre, double *vit_rot_inter,
+                                   int *vitesse_inter);
 
 /*Supprime l'instance de type Asteroid*/
 extern Asteroid *delete_asteroid(Asteroid *asteroid);
@@ -35,8 +39,17 @@ extern Liste asteroid_liste_delete(Liste liste);
 extern void asteroid_update(Asteroid *asteroid);
 
 /*Met à jour la liste des astéroides*/
-extern Liste asteroid_liste_update(Liste liste);
+extern Liste asteroid_liste_update(Liste liste, int nb_asteroid, int nb_texture, char **png, int long_fenetre,
+                                   int haut_fenetre, double *vit_rot_inter, int *vitesse_inter);
 
 extern Liste check_existance(Liste liste);
 
+extern Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char **png, double *x_intervalle,
+                                    double *y_intervalle, double *safezone_inter_x, double *safezone_inter_y,
+                                    double *vit_rot_inter, int *vitesse_inter, bool is_inside_w);
+
+extern Liste asteroid_fill_liste(Liste liste, int nb_asteroid, int nb_texture, char **png, int long_fenetre,
+                                 int haut_fenetre, double *vit_rot_inter, int *vitesse_inter);
+
+extern double *definition_direction(double x, double y, int long_fenetre, int haut_fenetre);
 #endif // MACRO

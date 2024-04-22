@@ -5,6 +5,7 @@
 #include "environnement.h"
 #include "asteroid.h"
 #include "string.h"
+#include "vaisseau.h"
 
 #define PI 3.14159265358979323846
 
@@ -50,8 +51,8 @@ SDL_Rect *getRectTable(Liste asteroids)
         Asteroid *asteroid = asteroids->object;
         if (asteroid)
         {
-            double x = asteroid->mouv->pos->posX;
-            double y = asteroid->mouv->pos->posY;
+            double x = asteroid->mouv->posX;
+            double y = asteroid->mouv->posY;
             int taille = asteroid->taille;
             SDL_Rect rect = {x, y, taille, taille};
             tab[cpt] = rect;
@@ -93,7 +94,8 @@ int main(int argc, char **argv)
     }
 
     // Création de la fenêtre
-    window = SDL_CreateWindow("Fenêtre", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, long_fenetre, haut_fenetre, SDL_WINDOW_SHOWN);
+    window = SDL_CreateWindow("Fenêtre", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, long_fenetre,
+                              haut_fenetre, SDL_WINDOW_SHOWN);
     if (window == NULL)
     {
         fprintf(stderr, "Erreur SDL_CreateWindow : %s\n", SDL_GetError());
@@ -113,14 +115,20 @@ int main(int argc, char **argv)
 
     int squareX = 675; // Position initiale du carré
     int squareY = 350;
-    int nb_asteroid = 40;
+    int nb_asteroid = 10;
     char *fond_img_path = "";
-    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png", "asteroid_5.png", "asteroid_6.png"};
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
+                            "asteroid_5.png", "asteroid_6.png"};
     int length = sizeof(aste_img_tab) / 8;
-    Position *vaisseau = position_create_default();
-    vaisseau->posX = (double)squareX;
-    vaisseau->posY = (double)squareY;
-    Environnement *env = environnement_create(length, fond_img_path, aste_img_tab, vaisseau, long_fenetre, haut_fenetre, nb_asteroid);
+
+    Deplacement *vaisseau_dep = create_deplacement();
+    vaisseau_dep->posX = (double)squareX;
+    vaisseau_dep->posY = (double)squareY;
+    Vaisseau *vaisseau = vaisseau_create("", 15, vaisseau_dep);
+    double vit_rot_inter[] = {PI / 5, PI / 2};
+    int vitesse_inter[] = {20, 50};
+    Environnement *env = environnement_create(length, fond_img_path, aste_img_tab, vaisseau, long_fenetre,
+                                              haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
 
     if (env == NULL)
     {
@@ -141,7 +149,7 @@ int main(int argc, char **argv)
 
     while (running)
     {
-        environnement_update(env);
+        environnement_update(env, length, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
         int nb_as = liste_length(env->asteroids);
         if (nb_as != nb_asteroid)
         {
@@ -193,10 +201,11 @@ int main(int argc, char **argv)
             Asteroid *ast = ast_tmp->object;
             if (ast)
             {
-                double x = ast->mouv->pos->posX;
-                double y = ast->mouv->pos->posY;
+                double x = ast->mouv->posX;
+                double y = ast->mouv->posY;
                 int texture_id = ast->texture_id;
                 int taille = ast->taille;
+                // int taille = 30;
                 double angle = ast->mouv->angle;
                 tab[compt].x = x;
                 tab[compt].y = y;
@@ -206,14 +215,15 @@ int main(int argc, char **argv)
                     SDL_Log("ERREUR > %s\n", SDL_GetError());
                     exit(EXIT_FAILURE);
                 }
-                if (SDL_RenderCopyEx(renderer, tab_textures[texture_id], NULL, &tab[compt], angle, NULL, SDL_FLIP_NONE) != 0)
+                if (SDL_RenderCopyEx(renderer, tab_textures[texture_id], NULL, &tab[compt], angle, NULL,
+                                     SDL_FLIP_NONE) != 0)
                 {
                     SDL_Log("ERREUR > %s\n", SDL_GetError());
                     exit(EXIT_FAILURE);
                 }
             }
 
-            printf("aste %d: %p\n", compt, ast_tmp);
+            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", compt, ast_tmp, tab[compt].x, tab[compt].y, tab[compt].w);
             ast_tmp = ast_tmp->next;
             compt++;
         }
@@ -233,7 +243,8 @@ int main(int argc, char **argv)
         exit(EXIT_FAILURE);
     }
 
-    free(tab_textures);
+    free(tab_textures); // Texture
+    free(tab);          // Rectangle
 
     SDL_DestroyRenderer(renderer);
     SDL_DestroyWindow(window);
