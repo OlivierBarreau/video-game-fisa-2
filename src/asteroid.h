@@ -51,5 +51,7 @@ extern Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture
 extern Liste asteroid_fill_liste(Liste liste, int nb_asteroid, int nb_texture, char **png, int long_fenetre,
                                  int haut_fenetre, double *vit_rot_inter, int *vitesse_inter);
 
-extern double *definition_direction(double x, double y, int long_fenetre, int haut_fenetre);
+extern double *definition_direction(double x, double y, double *safezone_inter_x, double *safezone_inter_y);
+extern void find_angle_dot_prod(double x, double y, double *point_1, double *point_2, double *vect_ortho,
+                                double *direction, int part);
 #endif // MACRO

@@ -62,7 +62,6 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char 
         direction_inter[1] = 2 * PI;
     }
 
-    srand(time(NULL));
     for (int i = 0; i < nb_asteroid; i++)
     {
         double x = random_double(borne_inf_x, borne_sup_x);
@@ -108,8 +107,8 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char 
         vitesse = random_double(vitesse_inter[0], vitesse_inter[1]);
         if (!is_inside_w)
         {
-            printf("Outside");
-            double *dir = definition_direction(x, y, x_intervalle[1], y_intervalle[1]);
+
+            double *dir = definition_direction(x, y, safezone_inter_x, safezone_inter_y);
             direction_inter[0] = dir[0];
             direction_inter[1] = dir[1];
             free(dir);
@@ -300,7 +299,6 @@ Liste asteroid_liste_update(Liste liste, int nb_asteroid, int nb_texture, char *
 
         if (head)
         {
-
             head = asteroid_fill_liste(head, nb_asteroid, nb_texture, png, long_fenetre, haut_fenetre,
                                        vit_rot_inter, vitesse_inter);
             return head;
@@ -335,7 +333,6 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, int nb_texture, char **pn
                           int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
 {
     int l_length = liste_length(head);
-    // printf("taille liste : %d ; nb_asteroid :%d\n", l_length, nb_asteroid);
     Liste head_tmp = NULL;
 
     if (l_length < nb_asteroid)
@@ -360,196 +357,184 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, int nb_texture, char **pn
     return head;
 }
 
-double *definition_direction(double x, double y, int long_fenetre, int haut_fenetre)
+/*  Renvoie un tableau avec un intervalle d'angle en fonction de la position de l'objet
+    double x : abscisse de l'objet,
+    double y : ordonné de l'objet,
+    double *safezone_inter_x :Tableau qui contient les bornes inférieur et supérieur de la zone safe en x,
+    double *safezone_inter_y :Tableau qui contient les bornes inférieur et supérieur de la zone safe en y
+
+*/
+double *definition_direction(double x, double y, double *safezone_inter_x, double *safezone_inter_y)
 {
     double *direction = calloc(2, sizeof(double));
     double point_1[2];
     double point_2[2];
-    if (x < 0 && y < haut_fenetre)
+    // partie 1
+    if (x < safezone_inter_x[0] && y > safezone_inter_y[1])
     {
+        // Points
+        point_1[0] = safezone_inter_x[0];
+        point_1[1] = safezone_inter_y[0];
+        point_2[0] = safezone_inter_x[1];
+        point_2[1] = safezone_inter_y[1];
+        double vect_ortho[] = {1, 0};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 1);
+    }
+    // partie 2
+    if (x < safezone_inter_x[0] && y > safezone_inter_y[0] && y < safezone_inter_y[1])
+    {
+        // Points
+        point_1[0] = safezone_inter_x[0];
+        point_1[1] = safezone_inter_y[0];
+        point_2[0] = safezone_inter_x[0];
+        point_2[1] = safezone_inter_y[1];
+        double vect_ortho[] = {0, -1};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 2);
+    }
+    // partie 3
+    if (x < safezone_inter_x[0] && y < safezone_inter_y[0])
+    {
+        // Points
+        point_1[0] = safezone_inter_x[1];
+        point_1[1] = safezone_inter_y[0];
+        point_2[0] = safezone_inter_x[0];
+        point_2[1] = safezone_inter_y[1];
+        double vect_ortho[] = {0, -1};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 3);
+    }
+    // partie 4
+    if (x > safezone_inter_x[0] && x < safezone_inter_x[1] && y < safezone_inter_y[0])
+    {
+        // Points
+        point_1[0] = safezone_inter_x[1];
+        point_1[1] = safezone_inter_y[0];
+        point_2[0] = safezone_inter_x[0];
+        point_2[1] = safezone_inter_y[0];
+        double vect_ortho[] = {-1, 0};
+
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 4);
+        direction[0] = -direction[0];
+        direction[1] = -direction[1];
+    }
+    // partie 5
+    if (x > safezone_inter_x[1] && y < safezone_inter_y[0])
+    {
+        // Points
+        point_1[0] = safezone_inter_x[1];
+        point_1[1] = safezone_inter_y[1];
+        point_2[0] = safezone_inter_x[0];
+        point_2[1] = safezone_inter_y[0];
+        double vect_ortho[] = {-1, 0};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 5);
+    }
+    // partie 6
+    if (x > safezone_inter_x[1] && y > safezone_inter_y[0] && y < safezone_inter_y[1])
+    {
+        // Points
+        point_1[0] = safezone_inter_x[1];
+        point_1[1] = safezone_inter_y[1];
+        point_2[0] = safezone_inter_x[1];
+        point_2[1] = safezone_inter_y[0];
+        double vect_ortho[] = {0, 1};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 6);
+    }
+    // partie 7
+    if (x > safezone_inter_x[1] && y > safezone_inter_y[1])
+    {
+        // Points
         point_1[0] = 0;
-        point_1[1] = 0;
-        point_2[0] = 0;
-        point_2[1] = haut_fenetre;
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {0, -1};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho - PI / 2;
-        direction[1] = angle_b_ortho + angle_a_b;
-    }
-    if (x < 0 && y > haut_fenetre)
-    {
-        point_1[0] = 0;
-        point_1[1] = 0;
-        point_2[0] = long_fenetre;
-        point_2[1] = haut_fenetre;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {1, 0};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho;
-        direction[1] = angle_b_ortho + angle_a_b;
-    }
-    if (x < 0 && y < 0)
-    {
-        point_1[0] = long_fenetre;
-        point_1[1] = 0;
-        point_2[0] = 0;
-        point_2[1] = haut_fenetre;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {0, -1};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho - PI / 2;
-        direction[1] = angle_b_ortho + angle_a_b;
-    }
-
-    if (x > 0 && x < long_fenetre && y < 0)
-    {
-        point_1[0] = long_fenetre;
-        point_1[1] = 0;
-        point_2[0] = 0;
+        point_1[1] = safezone_inter_y[1];
+        point_2[0] = safezone_inter_x[1];
         point_2[1] = 0;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {-1, 0};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho - PI;
-        direction[1] = angle_b_ortho + angle_a_b;
+        double vect_ortho[] = {0, 1};
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 7);
     }
-    if (x > long_fenetre && y < 0)
+    // partie 8
+    if (x > safezone_inter_x[0] && x < safezone_inter_x[1] && y > safezone_inter_y[1])
     {
-
-        point_1[0] = long_fenetre;
-        point_1[1] = haut_fenetre;
-        point_2[0] = 0;
-        point_2[1] = 0;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {-1, 0};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho - PI;
-        direction[1] = angle_b_ortho + angle_a_b;
-    }
-    if (x > long_fenetre && y < haut_fenetre && y < 0)
-    {
-        point_1[0] = long_fenetre;
-        point_1[1] = 0;
-        point_2[0] = long_fenetre;
-        point_2[1] = haut_fenetre;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {0, -1};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = -angle_b_ortho;
-        direction[1] = angle_b_ortho - angle_a_b;
-    }
-    if (x > long_fenetre && y > haut_fenetre)
-    {
-
-        point_1[0] = 0;
-        point_1[1] = haut_fenetre;
-        point_2[0] = long_fenetre;
-        point_2[1] = 0;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {0, 1};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho + PI / 2;
-        direction[1] = angle_b_ortho + angle_a_b;
-    }
-    if (x > 0 && x < long_fenetre && y > haut_fenetre)
-    {
-        point_1[0] = 0;
-        point_1[1] = haut_fenetre;
-        point_2[0] = long_fenetre;
-        point_2[1] = haut_fenetre;
-
-        double vecteur_a[] = {point_1[0] - x, point_1[1] - y};
-        double vecteur_b[] = {point_2[0] - x, point_2[1] - y};
-        double vecteur_ortho[] = {1, 0};
-
-        double norme_v_a = sqrt(pow(vecteur_a[0], 2) + pow(vecteur_a[1], 2));
-        double norme_v_b = sqrt(pow(vecteur_b[0], 2) + pow(vecteur_b[1], 2));
-        double norme_v_ortho = sqrt(pow(vecteur_ortho[0], 2) + pow(vecteur_ortho[1], 2));
-        // produit scalaire entre vecteur_b et vecteur_ortho
-        double prod_sca_b_ortho = (vecteur_b[0] * vecteur_ortho[0]) + (vecteur_b[1] * vecteur_ortho[1]);
-        double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
-        // produit scalaire entre vecteur_a et vecteur_b
-        double prod_sca_a_b = (vecteur_a[0] * vecteur_b[0]) + (vecteur_a[1] * vecteur_b[1]);
-        double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
-        direction[0] = angle_b_ortho;
-        direction[1] = angle_b_ortho + angle_a_b;
+        point_1[0] = safezone_inter_x[0];
+        point_1[1] = safezone_inter_y[1];
+        point_2[0] = safezone_inter_x[1];
+        point_2[1] = safezone_inter_y[1];
+        double vect_ortho[] = {1, 0};
+        // direction[0] = -PI / 2;
+        // direction[1] = -PI / 2;
+        find_angle_dot_prod(x, y, point_1, point_2, vect_ortho, direction, 8);
+        direction[0] = -direction[0];
+        direction[1] = -direction[1];
     }
     return direction;
+}
+
+/*  Trouve l'angle entre deux vecteurs
+    Trouve l'angle entre les deux vecteurs construits avec la position de l'objet et les deux points fournis
+    en utilisant le produit scalaire
+    double x : abscisse de l'objet,
+    double y : ordonné de l'objet,
+    double *point_1 : Tableau représentant la première extrémité de la zone safe (x, y),
+    double *point_2 : Tableau représentant la deuxième extrémité de la zone safe (x, y),
+    vect_ortho : Tableau représentant un des vecteurs orthonormés formant un plan,
+    direction : tableau de taille 2 à remplir,
+    int part : identifiant de la partie dans laquelle se trouve l'objet qui nous permettra d'appliquer une
+    correction
+*/
+void find_angle_dot_prod(double x, double y, double *point_1, double *point_2, double *vect_ortho,
+                         double *direction, int part)
+{
+    // Vecteurs
+    double vect_a[] = {point_1[0] - x, point_1[1] - y};
+    double vect_b[] = {point_2[0] - x, point_2[1] - y};
+
+    // Normes
+    double norme_v_a = sqrt(pow(vect_a[0], 2) + pow(vect_a[1], 2));
+    double norme_v_b = sqrt(pow(vect_b[0], 2) + pow(vect_b[1], 2));
+    double norme_v_ortho = sqrt(pow(vect_ortho[0], 2) + pow(vect_ortho[1], 2));
+
+    // Normalisation
+    double vect_a_norm[] = {vect_a[0] / norme_v_a, vect_a[1] / norme_v_a};
+    double vect_b_norm[] = {vect_b[0] / norme_v_b, vect_b[1] / norme_v_b};
+
+    // produit scalaire entre vect_b et vect_ortho
+    double prod_sca_b_ortho = (vect_b_norm[0] * vect_ortho[0]) + (vect_b_norm[1] * vect_ortho[1]);
+    double angle_b_ortho = acos(prod_sca_b_ortho / (norme_v_b * norme_v_ortho));
+    angle_b_ortho = fmin(fmax(angle_b_ortho, -1.0), 1.0);
+
+    // produit scalaire entre vect_a et vect_b
+    double prod_sca_a_b = (vect_a_norm[0] * vect_b_norm[0]) + (vect_a_norm[1] * vect_b_norm[1]);
+    // S'assurer que le produit scalaire est entre [-1, 1]
+    prod_sca_a_b = fmin(fmax(prod_sca_a_b, -1.0), 1.0);
+
+    double angle_a_b = acos(prod_sca_a_b / (norme_v_a * norme_v_b));
+    double correction;
+
+    switch (part)
+    {
+    case 1:
+        correction = 0;
+        break;
+    case 2:
+        correction = -PI / 2;
+        break;
+    case 3:
+        correction = -PI / 2;
+        break;
+    case 4:
+        correction = -PI;
+        break;
+    case 5:
+        correction = -PI;
+        break;
+    case 6:
+        correction = PI / 2;
+        break;
+    case 7:
+        correction = PI / 2;
+        break;
+    case 8:
+        correction = 0;
+        break;
+    }
+
+    direction[0] = angle_b_ortho + correction;
+    direction[1] = direction[0] + angle_a_b;
 }
