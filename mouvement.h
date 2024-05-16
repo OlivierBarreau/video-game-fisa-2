@@ -1,6 +1,8 @@
-#include <SDL2/SDL.h>
+#if !defined(MOUVEMENT_H)
+#define MOUVEMENT_H
 
-typedef struct vaisseau {
+typedef struct mouvement
+{
     float PosX;
     float PosY;
     float speedX;
@@ -14,74 +16,25 @@ typedef struct vaisseau {
     float angularSpeed;
     float angle;
 
-    int masse;
-}vaisseau;
+} Mouvement;
 
+#endif // MOUVEMENT_H
 
-typedef struct asteroid {
-    float PosX;
-    float PosY;
-    float speedX;
-    float speedY;
-    float accelerationX;
-    float accelerationY;
-    float ForceX;
-    float ForceY;
-    float angularForce;
-    float angularAcceleration;
-    float angularSpeed;
-    float angle;
+// typedef struct asteroid
+// {
+//     float PosX;
+//     float PosY;
+//     float speedX;
+//     float speedY;
+//     float accelerationX;
+//     float accelerationY;
+//     float ForceX;
+//     float ForceY;
+//     float angularForce;
+//     float angularAcceleration;
+//     float angularSpeed;
+//     float angle;
 
-    int masse;
-    int taille;
-} asteroid;
-
-typedef struct clavier {
-    int up;
-    int down;
-    int left;
-    int right;
-    int space;
-    int escape;
-} clavier;
-
-typedef struct direction_arrow {
-    float PosX;
-    float PosY;
-    float angle;
-    float scale;
-} direction_arrow;
-
-
-typedef struct projectile {
-    float PosX;
-    float PosY;
-    float speedX;
-    float speedY;
-    float angle;
-
-    float time_alive;
-    int active;
-    
-    int masse;
-    int taille;
-
-    SDL_Texture *texture;
-} projectile;
-
-typedef struct bullet {
-
-    float PosX;
-    float PosY;
-    float speedX;
-    float speedY;
-    float angle;
-
-    float time_alive;
-    int active;
-
-    int masse;
-    int taille;
-    
-    SDL_Texture *texture;
-} bullet;
+//     int masse;
+//     int taille;
+// } asteroid;

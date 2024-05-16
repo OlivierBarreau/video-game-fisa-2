@@ -1,0 +1,46 @@
+#include "controlleur.h"
+#include "tool_box.h"
+
+Clavier *create_clavier()
+{
+    Clavier *c = malloc(sizeof(Clavier));
+    if (c == NULL)
+    {
+        fprintf(stderr, "Erreur lors de l'allocation de mémoire pour le clavier\n");
+        return NULL;
+    }
+    // Initialiser les attributs du clavier
+    c->up = 0;
+    c->down = 0;
+    c->left = 0;
+    c->right = 0;
+    c->space = 0;
+    c->escape = 0;
+    return c;
+}
+
+void delete_clavier(Clavier *c)
+{
+    if (c)
+        free(c);
+}
+
+Controlleur *create_controlleur(Clavier *clavier)
+{
+    Controlleur *c = calloc(1, sizeof(Controlleur));
+    if (c)
+    {
+        c->clavier = clavier;
+    }
+
+    return c;
+}
+
+void delete_controlleur(Controlleur *c)
+{
+    if (c)
+    {
+        delete_clavier(c->clavier);
+        free(c);
+    }
+}

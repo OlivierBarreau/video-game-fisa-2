@@ -2,3 +2,7 @@ app
 app2
 app3
 .vscode/
+bin/
+draft.txt
+src
+game
