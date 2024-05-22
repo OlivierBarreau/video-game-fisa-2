@@ -14,8 +14,8 @@ Projectile *create_projectile(Vaisseau *v, SDL_Renderer *renderer)
     }
 
     // Initialize the attributes of the projectile
-    p->PosX = v->mouv->PosX;
-    p->PosY = v->mouv->PosY;
+    p->posX = v->mouv->posX;
+    p->posY = v->mouv->posY;
     p->angle = v->mouv->angle;
     p->time_alive = 0;
     p->active = 1; // Mark the projectile as active
@@ -62,22 +62,22 @@ void add_projectile(Projectile *p, Projectile **projectiles)
 void update_projectile(Projectile *p, float deltaTime)
 {
     // Update the projectile's position based on its speed
-    p->PosX += p->speedX * deltaTime;
-    p->PosY += p->speedY * deltaTime;
+    p->posX += p->speedX * deltaTime;
+    p->posY += p->speedY * deltaTime;
 
     // Update the projectile's time alive
     p->time_alive += deltaTime;
 }
 
 // Update all active projectiles
-void update_projectiles(float deltaTime, SDL_Renderer *renderer, Projectile **projectiles)
+void update_projectiles(float deltaTime, Projectile **projectiles)
 {
     for (int i = 0; i < MAX_MISSILE; i++)
     {
         if (projectiles[i] != NULL && projectiles[i]->active)
         {
-            projectiles[i]->PosX += projectiles[i]->speedX * deltaTime;
-            projectiles[i]->PosY += projectiles[i]->speedY * deltaTime;
+            projectiles[i]->posX += projectiles[i]->speedX * deltaTime;
+            projectiles[i]->posY += projectiles[i]->speedY * deltaTime;
             projectiles[i]->time_alive += deltaTime;
             if (projectiles[i]->time_alive >= MISSILE_LIFETIME)
             {
@@ -100,7 +100,7 @@ void draw_projectiles(SDL_Renderer *renderer, Projectile **projectiles)
     {
         if (projectiles[i] != NULL && projectiles[i]->active)
         {
-            SDL_Rect dstRect = {(int)projectiles[i]->PosX, (int)projectiles[i]->PosY, 200, 200};
+            SDL_Rect dstRect = {(int)projectiles[i]->posX, (int)projectiles[i]->posY, 200, 200};
             SDL_RenderCopyEx(renderer, projectiles[i]->texture, NULL, &dstRect, -(projectiles[i]->angle * 180.0 / M_PI) + 90, NULL, SDL_FLIP_NONE);
         }
     }
@@ -134,8 +134,8 @@ Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer)
     }
 
     // Initialize the attributes of the bullet
-    b->PosX = v->mouv->PosX;
-    b->PosY = v->mouv->PosY;
+    b->posX = v->mouv->posX;
+    b->posY = v->mouv->posY;
     b->angle = v->mouv->angle;
     b->time_alive = 0;
     b->active = 1; // Mark the bullet as active
@@ -180,14 +180,14 @@ void add_bullet(Bullet *b, Bullet **bullets)
 }
 
 // Update all active bullets
-void update_bullets(float deltaTime, SDL_Renderer *renderer, Bullet **bullets)
+void update_bullets(float deltaTime, Bullet **bullets)
 {
     for (int i = 0; i < max_bullets; i++)
     {
         if (bullets[i] != NULL && bullets[i]->active)
         {
-            bullets[i]->PosX += bullets[i]->speedX * deltaTime;
-            bullets[i]->PosY += bullets[i]->speedY * deltaTime;
+            bullets[i]->posX += bullets[i]->speedX * deltaTime;
+            bullets[i]->posY += bullets[i]->speedY * deltaTime;
             bullets[i]->time_alive += deltaTime;
             if (bullets[i]->time_alive >= MISSILE_LIFETIME)
             {
@@ -210,7 +210,7 @@ void draw_bullets(SDL_Renderer *renderer, Bullet **bullets)
     {
         if (bullets[i] != NULL && bullets[i]->active)
         {
-            SDL_Rect dstRect = {(int)bullets[i]->PosX, (int)bullets[i]->PosY, 20, 50};
+            SDL_Rect dstRect = {(int)bullets[i]->posX, (int)bullets[i]->posY, 20, 50};
             SDL_RenderCopyEx(renderer, bullets[i]->texture, NULL, &dstRect, -(bullets[i]->angle * 180.0 / M_PI) + 90, NULL, SDL_FLIP_NONE);
         }
     }

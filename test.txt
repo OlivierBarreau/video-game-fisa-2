@@ -1,0 +1,1228 @@
+./game
+1; ./game
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-48.035983
+Outside ; x:720.829330, y:-48.035983, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:708.298708
+Outside ; x:463.370586, y:708.298708, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:747.823413
+Outside ; x:458.022259, y:747.823413, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-15.789074
+Outside ; x:1131.412000, y:-15.789074, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:730.979824
+Outside ; x:879.566865, y:730.979824, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:720.825064
+Outside ; x:350.540274, y:720.825064, direc[0] : 0.000000, direc[1] : 0.000000
+Outside ; x:1377.889914, y:698.003189, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:712.220637
+Outside ; x:286.779231, y:712.220637, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-2.494798
+Outside ; x:58.068211, y:-2.494798, direc[0] : -2.141593, direc[1] : 2.570809
+Outside ; x:1352.737451, y:461.566676, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-39.767246
+Outside ; x:51.364277, y:-39.767246, direc[0] : -2.141593, direc[1] : 2.570805
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:706.273424
+Outside ; x:246.276485, y:706.273424, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-40.981387
+Outside ; x:811.143660, y:-40.981387, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:704.982003
+Outside ; x:606.234976, y:704.982003, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:701.771045
+Outside ; x:1034.323480, y:701.771045, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-4.831683
+Outside ; x:1028.526250, y:-4.831683, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-37.597794
+Outside ; x:892.075130, y:-37.597794, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:732.556604
+Outside ; x:867.954681, y:732.556604, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:747.215905
+Outside ; x:633.650972, y:747.215905, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:711.694585
+Outside ; x:817.797884, y:711.694585, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:720.699187
+Outside ; x:851.643091, y:720.699187, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:716.418722
+Outside ; x:859.378935, y:716.418722, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-45.617819
+Outside ; x:722.039411, y:-45.617819, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:714.438889
+Outside ; x:810.156610, y:714.438889, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-33.426046
+Outside ; x:1149.717146, y:-33.426046, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:738.713675
+Outside ; x:944.389398, y:738.713675, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:745.482148
+Outside ; x:381.068256, y:745.482148, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:742.447108
+Outside ; x:663.978292, y:742.447108, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-25.378914
+Outside ; x:824.507798, y:-25.378914, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-33.759650
+Outside ; x:472.641777, y:-33.759650, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:730.444143
+Outside ; x:521.774382, y:730.444143, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:704.557429
+Outside ; x:367.990805, y:704.557429, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:744.151830
+Outside ; x:656.768954, y:744.151830, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-37.783651
+Outside ; x:521.863147, y:-37.783651, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:739.164100
+Outside ; x:545.642510, y:739.164100, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-0.676644
+Outside ; x:601.202413, y:-0.676644, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:740.454765
+Outside ; x:387.556497, y:740.454765, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:729.481835
+Outside ; x:591.712341, y:729.481835, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-41.508987
+Outside ; x:641.047750, y:-41.508987, direc[0] : -2.141593, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:708.482475
+Outside ; x:93.314261, y:708.482475, direc[0] : 0.000000, direc[1] : 0.000000
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-9.254567
+Outside ; x:449.163889, y:-9.254567, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-40.098971
+Outside ; x:270.463578, y:-40.098971, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:-50.000000, sup:0.000000
+borne part 2 y ; inf:700.000000, sup:750.000000
+y:-28.299572
+Outside ; x:407.704145, y:-28.299572, direc[0] : -2.141593, direc[1] : 2.570799
+
+
+
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+---------------------------------------------------------------------------------
+
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:24.949107
+Outside ; x:741.852350, y:24.949107, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:20.210724, y:663.326253, direc[0] : 1.000000, direc[1] : 2.570796
+Outside ; x:1260.168849, y:430.224004, direc[0] : 2.570796, direc[1] : 2.570810
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:82.406014
+Outside ; x:389.410459, y:82.406014, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:610.015582
+direction : up
+Outside ; x:967.581545, y:610.015582, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:90.772746, y:401.605504, direc[0] : -0.570796, direc[1] : 2.570805
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:72.149553
+Outside ; x:828.910933, y:72.149553, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:15.564816
+Outside ; x:429.131689, y:15.564816, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:55.787593
+Outside ; x:969.670864, y:55.787593, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:24.293143
+Outside ; x:768.680294, y:24.293143, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:650.707821
+direction : up
+Outside ; x:882.246282, y:650.707821, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:630.782741
+direction : up
+Outside ; x:178.298673, y:630.782741, direc[0] : 1.000000, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:36.016332
+Outside ; x:1241.024851, y:36.016332, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:43.687285
+Outside ; x:779.367319, y:43.687285, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:59.986967
+Outside ; x:238.543825, y:59.986967, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:23.213124
+Outside ; x:773.181898, y:23.213124, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:49.906435
+Outside ; x:1227.484286, y:49.906435, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:668.796819
+direction : up
+Outside ; x:948.368694, y:668.796819, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:58.774569, y:616.112332, direc[0] : 1.000000, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:670.080492
+direction : up
+Outside ; x:757.519273, y:670.080492, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:695.227284
+direction : up
+Outside ; x:196.840496, y:695.227284, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:642.575745
+direction : up
+Outside ; x:1167.998231, y:642.575745, direc[0] : 1.000000, direc[1] : 2.570805
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:609.055996
+direction : up
+Outside ; x:827.426568, y:609.055996, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:9.114232
+Outside ; x:870.587269, y:9.114232, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:610.916743
+direction : up
+Outside ; x:799.316904, y:610.916743, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:698.894089
+direction : up
+Outside ; x:811.757283, y:698.894089, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:32.927126, y:127.944017, direc[0] : -0.570796, direc[1] : 2.570812
+Outside ; x:23.650617, y:41.706451, direc[0] : -0.570796, direc[1] : 2.570796
+Outside ; x:1307.282110, y:29.014224, direc[0] : -2.141593, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:23.881227
+Outside ; x:116.451340, y:23.881227, direc[0] : -2.141593, direc[1] : 2.570804
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:611.917836
+direction : up
+Outside ; x:1061.238511, y:611.917836, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:612.400813
+direction : up
+Outside ; x:539.732743, y:612.400813, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:31.046911
+Outside ; x:229.577302, y:31.046911, direc[0] : -2.141593, direc[1] : 2.570800
+Outside ; x:34.984784, y:182.026108, direc[0] : -0.570796, direc[1] : 2.570809
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:17.535351
+Outside ; x:761.036489, y:17.535351, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:74.570816
+Outside ; x:329.688774, y:74.570816, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:39.497943
+Outside ; x:599.510779, y:39.497943, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:17.308713
+Outside ; x:856.290856, y:17.308713, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:668.590658
+direction : up
+Outside ; x:994.674748, y:668.590658, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:611.764576
+direction : up
+Outside ; x:264.415932, y:611.764576, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:650.648236
+direction : up
+Outside ; x:1247.730134, y:650.648236, direc[0] : 1.000000, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:605.715734
+direction : up
+Outside ; x:733.843368, y:605.715734, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:95.736894
+Outside ; x:677.607280, y:95.736894, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:606.098206
+direction : up
+Outside ; x:339.657244, y:606.098206, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:632.625968
+direction : up
+Outside ; x:1103.199660, y:632.625968, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:621.681275
+direction : up
+Outside ; x:394.754978, y:621.681275, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:602.145301
+direction : up
+Outside ; x:286.286589, y:602.145301, direc[0] : 1.000000, direc[1] : 2.570802
+Outside ; x:90.428391, y:692.320880, direc[0] : 1.000000, direc[1] : 2.570796
+Outside ; x:53.712515, y:602.982862, direc[0] : 1.000000, direc[1] : 2.570796
+Outside ; x:5.389200, y:78.442094, direc[0] : -0.570796, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:33.284146
+Outside ; x:828.435758, y:33.284146, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:58.155027, y:347.832821, direc[0] : -0.570796, direc[1] : 2.570806
+Outside ; x:75.007767, y:502.247759, direc[0] : -0.570796, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:11.723248
+Outside ; x:905.770669, y:11.723248, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:38.246365
+Outside ; x:310.929814, y:38.246365, direc[0] : -2.141593, direc[1] : 2.570800
+Outside ; x:10.843421, y:117.232201, direc[0] : -0.570796, direc[1] : 2.570814
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:602.213358
+direction : up
+Outside ; x:759.619513, y:602.213358, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:78.752838, y:402.986087, direc[0] : -0.570796, direc[1] : 2.570806
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:626.733884
+direction : up
+Outside ; x:715.300506, y:626.733884, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:690.763413
+direction : up
+Outside ; x:549.208085, y:690.763413, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:686.928227
+direction : up
+Outside ; x:574.264130, y:686.928227, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:674.658741
+direction : up
+Outside ; x:973.572020, y:674.658741, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:1286.686363, y:507.914928, direc[0] : 2.570796, direc[1] : 2.570814
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:84.712749
+Outside ; x:518.965225, y:84.712749, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:619.215630
+direction : up
+Outside ; x:447.528282, y:619.215630, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:71.748140
+Outside ; x:979.174155, y:71.748140, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:601.006124
+direction : up
+Outside ; x:800.076662, y:601.006124, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:26.974362
+Outside ; x:1092.794061, y:26.974362, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:51.611957
+Outside ; x:189.669147, y:51.611957, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:99.443122
+Outside ; x:475.701192, y:99.443122, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:606.109601
+direction : up
+Outside ; x:650.627034, y:606.109601, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:64.560910, y:583.535494, direc[0] : -0.570796, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:38.773960
+Outside ; x:395.215428, y:38.773960, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:661.923227
+direction : up
+Outside ; x:537.467645, y:661.923227, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:642.700606
+direction : up
+Outside ; x:548.226775, y:642.700606, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:613.558385
+direction : up
+Outside ; x:960.034246, y:613.558385, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:657.599784
+direction : up
+Outside ; x:275.078159, y:657.599784, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:70.938793
+Outside ; x:685.275297, y:70.938793, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:647.491674
+direction : up
+Outside ; x:526.332018, y:647.491674, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:51.382193, y:350.804325, direc[0] : -0.570796, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:28.566518
+Outside ; x:753.596019, y:28.566518, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:604.174223
+direction : up
+Outside ; x:191.901521, y:604.174223, direc[0] : 1.000000, direc[1] : 2.570807
+Outside ; x:1271.649036, y:92.175589, direc[0] : -2.141593, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:658.526648
+direction : up
+Outside ; x:906.946106, y:658.526648, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:1303.697727, y:672.855691, direc[0] : 2.570796, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:96.161446
+Outside ; x:642.507662, y:96.161446, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:678.062650
+direction : up
+Outside ; x:759.719704, y:678.062650, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:611.242379
+direction : up
+Outside ; x:1055.636180, y:611.242379, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:621.947042
+direction : up
+Outside ; x:252.004658, y:621.947042, direc[0] : 1.000000, direc[1] : 2.570803
+Outside ; x:45.918094, y:331.025760, direc[0] : -0.570796, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:641.395380
+direction : up
+Outside ; x:1038.241138, y:641.395380, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:88.225998
+Outside ; x:908.745697, y:88.225998, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:97.747423
+Outside ; x:506.661192, y:97.747423, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:52.783548
+Outside ; x:566.064510, y:52.783548, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:42.745105
+Outside ; x:332.687132, y:42.745105, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:99.874922
+Outside ; x:191.409195, y:99.874922, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:692.434165
+direction : up
+Outside ; x:987.388874, y:692.434165, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:41.178243
+Outside ; x:725.241080, y:41.178243, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:2.950962
+Outside ; x:448.673449, y:2.950962, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:55.559827, y:354.364239, direc[0] : -0.570796, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:684.982964
+direction : up
+Outside ; x:476.972448, y:684.982964, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:83.368541
+Outside ; x:957.043269, y:83.368541, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:32.617262
+Outside ; x:478.039303, y:32.617262, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:0.654862
+Outside ; x:670.763329, y:0.654862, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:688.420843
+direction : up
+Outside ; x:463.392412, y:688.420843, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:35.992623
+Outside ; x:1140.232479, y:35.992623, direc[0] : -2.141593, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:635.590871
+direction : up
+Outside ; x:119.692314, y:635.590871, direc[0] : 1.000000, direc[1] : 2.570806
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:646.411994
+direction : up
+Outside ; x:1126.863716, y:646.411994, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:99.075983
+Outside ; x:196.501253, y:99.075983, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:98.777107
+Outside ; x:420.219700, y:98.777107, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:651.222481
+direction : up
+Outside ; x:832.455613, y:651.222481, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:1253.000779, y:28.179995, direc[0] : -2.141593, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:617.038728
+direction : up
+Outside ; x:235.754200, y:617.038728, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:658.611827
+direction : up
+Outside ; x:501.031577, y:658.611827, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:56.684491
+Outside ; x:784.211503, y:56.684491, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:40.551016
+Outside ; x:992.547943, y:40.551016, direc[0] : -2.141593, direc[1] : 2.570800
+Outside ; x:1296.556153, y:150.221804, direc[0] : 2.570796, direc[1] : 2.570809
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:693.560419
+direction : up
+Outside ; x:284.914839, y:693.560419, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:15.785598
+Outside ; x:564.111266, y:15.785598, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:36.320556
+Outside ; x:428.222484, y:36.320556, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:90.528103
+Outside ; x:894.372003, y:90.528103, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:1325.072452, y:422.248398, direc[0] : 2.570796, direc[1] : 2.570806
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:52.714413
+Outside ; x:1013.919036, y:52.714413, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:621.764030
+direction : up
+Outside ; x:1178.609318, y:621.764030, direc[0] : 1.000000, direc[1] : 2.570808
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:11.950776
+Outside ; x:602.984987, y:11.950776, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:31.311377
+Outside ; x:348.836749, y:31.311377, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:620.996928
+direction : up
+Outside ; x:1205.215268, y:620.996928, direc[0] : 1.000000, direc[1] : 2.570813
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:69.550447
+Outside ; x:374.963513, y:69.550447, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:11.043572
+Outside ; x:436.051932, y:11.043572, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:4.222674
+Outside ; x:1077.532120, y:4.222674, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:76.297620
+Outside ; x:719.578559, y:76.297620, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:2.641267
+Outside ; x:1238.690336, y:2.641267, direc[0] : -2.141593, direc[1] : 2.570864
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:630.736279
+direction : up
+Outside ; x:685.740010, y:630.736279, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:602.472567
+direction : up
+Outside ; x:788.165494, y:602.472567, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:59.412830, y:232.648437, direc[0] : -0.570796, direc[1] : 2.570807
+Outside ; x:88.004402, y:325.881890, direc[0] : -0.570796, direc[1] : 2.570805
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:53.117683
+Outside ; x:649.926707, y:53.117683, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:19.006036
+Outside ; x:636.732972, y:19.006036, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:89.590983
+Outside ; x:583.462523, y:89.590983, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:642.404550
+direction : up
+Outside ; x:1103.676467, y:642.404550, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:72.024374
+Outside ; x:843.305805, y:72.024374, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:76.786322
+Outside ; x:145.418248, y:76.786322, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:636.087497
+direction : up
+Outside ; x:521.807202, y:636.087497, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:1304.131249, y:624.183720, direc[0] : 2.570796, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:80.480867
+Outside ; x:405.762180, y:80.480867, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:44.075325
+Outside ; x:901.429753, y:44.075325, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:39.933016
+Outside ; x:527.086982, y:39.933016, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:645.885401
+direction : up
+Outside ; x:228.515321, y:645.885401, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:697.719058
+direction : up
+Outside ; x:177.106188, y:697.719058, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:29.970790
+Outside ; x:235.679548, y:29.970790, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:45.863707
+Outside ; x:220.204582, y:45.863707, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:619.616835
+direction : up
+Outside ; x:987.625321, y:619.616835, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:618.221655
+direction : up
+Outside ; x:1165.325059, y:618.221655, direc[0] : 1.000000, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:626.344546
+direction : up
+Outside ; x:526.219513, y:626.344546, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:70.394944
+Outside ; x:420.065630, y:70.394944, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:618.679003
+direction : up
+Outside ; x:248.076434, y:618.679003, direc[0] : 1.000000, direc[1] : 2.570803
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:11.337220
+Outside ; x:721.020784, y:11.337220, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:624.279899
+direction : up
+Outside ; x:933.774218, y:624.279899, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:68.814253
+Outside ; x:689.202855, y:68.814253, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:666.288803
+direction : up
+Outside ; x:474.837196, y:666.288803, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:0.386450
+Outside ; x:957.576323, y:0.386450, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:72.940247
+Outside ; x:1222.592935, y:72.940247, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:607.224645
+direction : up
+Outside ; x:281.448132, y:607.224645, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:37.738029
+Outside ; x:667.444546, y:37.738029, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:76.164904
+Outside ; x:280.839356, y:76.164904, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:52.893184
+Outside ; x:128.956534, y:52.893184, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:616.697442
+direction : up
+Outside ; x:491.977427, y:616.697442, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:26.895845, y:41.887683, direc[0] : -0.570796, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:86.274634
+Outside ; x:181.642532, y:86.274634, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:8.426013
+Outside ; x:395.580981, y:8.426013, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:39.295090
+Outside ; x:964.456102, y:39.295090, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:49.970073
+Outside ; x:634.134928, y:49.970073, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:27.293631
+Outside ; x:990.054570, y:27.293631, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:679.705320
+direction : up
+Outside ; x:211.998601, y:679.705320, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:25.077605
+Outside ; x:978.132282, y:25.077605, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:613.361194
+direction : up
+Outside ; x:882.453063, y:613.361194, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:632.965466
+direction : up
+Outside ; x:992.879824, y:632.965466, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:17.730448
+Outside ; x:177.983578, y:17.730448, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:22.183903
+Outside ; x:244.612184, y:22.183903, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:670.142089
+direction : up
+Outside ; x:606.331561, y:670.142089, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:65.561964
+Outside ; x:801.514012, y:65.561964, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:666.141648
+direction : up
+Outside ; x:690.247356, y:666.141648, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:50.171521
+Outside ; x:435.029112, y:50.171521, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:12.378837
+Outside ; x:181.711990, y:12.378837, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:84.272087
+Outside ; x:351.021477, y:84.272087, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:48.973830
+Outside ; x:829.669846, y:48.973830, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:1330.168986, y:244.111873, direc[0] : 2.570796, direc[1] : 2.570805
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:27.450772
+Outside ; x:141.185979, y:27.450772, direc[0] : -2.141593, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:622.118405
+direction : up
+Outside ; x:1061.743736, y:622.118405, direc[0] : 1.000000, direc[1] : 2.570802
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:608.825112
+direction : up
+Outside ; x:682.689028, y:608.825112, direc[0] : 1.000000, direc[1] : 2.570799
+Outside ; x:41.348231, y:595.476210, direc[0] : -0.570796, direc[1] : 2.570798
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:614.939981
+direction : up
+Outside ; x:555.963984, y:614.939981, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:636.310665
+direction : up
+Outside ; x:584.107439, y:636.310665, direc[0] : 1.000000, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:657.870971
+direction : up
+Outside ; x:457.622533, y:657.870971, direc[0] : 1.000000, direc[1] : 2.570800
+Outside ; x:1264.148377, y:604.958770, direc[0] : 2.570796, direc[1] : 2.570796
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:34.988993
+Outside ; x:546.015244, y:34.988993, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:631.200203
+direction : up
+Outside ; x:428.007406, y:631.200203, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:98.025464
+Outside ; x:431.043992, y:98.025464, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:2.949775
+Outside ; x:772.579595, y:2.949775, direc[0] : -2.141593, direc[1] : 2.570799
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:607.234337
+direction : up
+Outside ; x:859.991350, y:607.234337, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:678.406231
+direction : up
+Outside ; x:892.738571, y:678.406231, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:7.748326
+Outside ; x:330.116108, y:7.748326, direc[0] : -2.141593, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:662.372270
+direction : up
+Outside ; x:871.899831, y:662.372270, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:616.147481
+direction : up
+Outside ; x:1007.412952, y:616.147481, direc[0] : 1.000000, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:36.471292
+Outside ; x:211.548714, y:36.471292, direc[0] : -2.141593, direc[1] : 2.570801
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:634.522078
+direction : up
+Outside ; x:882.494603, y:634.522078, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:651.026553
+direction : up
+Outside ; x:373.783007, y:651.026553, direc[0] : 1.000000, direc[1] : 2.570800
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:91.770364
+Outside ; x:658.870863, y:91.770364, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:35.447888, y:71.305738, direc[0] : -0.570796, direc[1] : 2.570797
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:29.305733
+Outside ; x:377.591813, y:29.305733, direc[0] : -2.141593, direc[1] : 2.570799
+Outside ; x:1259.100966, y:305.481668, direc[0] : 2.570796, direc[1] : 2.570807
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:665.298143
+direction : up
+Outside ; x:1187.222212, y:665.298143, direc[0] : 1.000000, direc[1] : 2.570803
+Outside ; x:1269.459848, y:177.763946, direc[0] : 2.570796, direc[1] : 2.570809
+Test
+borne part 1 y ; inf:0.000000, sup:100.000000
+borne part 2 y ; inf:600.000000, sup:700.000000
+y:12.489562
+Outside ; x:1116.863016, y:12.489562, direc[0] : -2.141593, direc[1] : 2.570803

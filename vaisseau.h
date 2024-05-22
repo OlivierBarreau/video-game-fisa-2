@@ -7,12 +7,13 @@ typedef struct vaisseau
 {
     Mouvement *mouv;
     int masse;
+    int taille;
 } Vaisseau;
 
 typedef struct direction_arrow
 {
-    float PosX;
-    float PosY;
+    float posX;
+    float posY;
     float angle;
     float scale;
 } Direction_arrow;

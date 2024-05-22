@@ -1,40 +1,31 @@
-#if !defined(MOUVEMENT_H)
+#ifndef MOUVEMENT_H
 #define MOUVEMENT_H
 
+/*Déplacement*/
 typedef struct mouvement
 {
-    float PosX;
-    float PosY;
+    float posX;
+    float posY;
     float speedX;
     float speedY;
     float accelerationX;
     float accelerationY;
-    float ForceX;
-    float ForceY;
+    float forceX;
+    float forceY;
     float angularForce;
     float angularAcceleration;
     float angularSpeed;
     float angle;
+    float direction;
+    float vitesse;
+    float vitesse_rotation;
 
 } Mouvement;
 
-#endif // MOUVEMENT_H
+extern Mouvement *create_mouvement();
+extern Mouvement *create_a_mouvement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle);
+extern Mouvement *mouvement_delete(Mouvement *mouv);
+extern void rotate(Mouvement *mouv, double angle);
+extern void mouvement_update(Mouvement *mouv);
 
-// typedef struct asteroid
-// {
-//     float PosX;
-//     float PosY;
-//     float speedX;
-//     float speedY;
-//     float accelerationX;
-//     float accelerationY;
-//     float ForceX;
-//     float ForceY;
-//     float angularForce;
-//     float angularAcceleration;
-//     float angularSpeed;
-//     float angle;
-
-//     int masse;
-//     int taille;
-// } asteroid;
+#endif

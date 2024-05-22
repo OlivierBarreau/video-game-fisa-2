@@ -1,8 +1,8 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-game: game.o vaisseau.o arsenal.o mouvement.o tool_box.o controlleur.o vue.o
-	$(CC) game.o vaisseau.o arsenal.o mouvement.o tool_box.o controlleur.o vue.o -lSDL2 -lSDL2_image -lm -o game
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o -lSDL2 -lSDL2_image -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
 
 game.o: game.c
@@ -11,20 +11,32 @@ game.o: game.c
 mouvement.o : mouvement.c mouvement.h
 	$(CC) $(CFLAGS) -c mouvement.c `sdl2-config --cflags --libs`
 
+background.o : background.c background.h
+	$(CC) $(CFLAGS) -c background.c `sdl2-config --cflags --libs`
+
+environnement.o : environnement.c environnement.h
+	$(CC) $(CFLAGS) -c environnement.c `sdl2-config --cflags --libs`
+
+asteroid.o : asteroid.c asteroid.h
+	$(CC) $(CFLAGS) -c asteroid.c `sdl2-config --cflags --libs`
+
 arsenal.o : arsenal.c arsenal.h
 	$(CC) $(CFLAGS) -c arsenal.c `sdl2-config --cflags --libs`
 
 vaisseau.o : vaisseau.c vaisseau.h
 	$(CC) $(CFLAGS) -c vaisseau.c `sdl2-config --cflags --libs`
 
+liste.o : liste.c liste.h
+	$(CC) $(CFLAGS) -c liste.c `sdl2-config --cflags --libs`
+
+graphic.o : graphic.c graphic.h
+	$(CC) $(CFLAGS) -c graphic.c `sdl2-config --cflags --libs`
+
 tool_box.o : tool_box.c tool_box.h
 	$(CC) $(CFLAGS) -c tool_box.c `sdl2-config --cflags --libs`
 
 controlleur.o : controlleur.c controlleur.h
 	$(CC) $(CFLAGS) -c controlleur.c `sdl2-config --cflags --libs`
-
-vue.o : vue.c vue.h
-	$(CC) $(CFLAGS) -c vue.c `sdl2-config --cflags --libs`
 
 run:
 	./game

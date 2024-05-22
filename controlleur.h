@@ -1,6 +1,6 @@
 #if !defined(CONTROLLEUR_H)
 #define CONTROLLEUR_H
-#include "vue.h"
+#include <SDL.h>
 
 typedef struct clavier
 {

@@ -15,14 +15,14 @@ Vaisseau *create_vaisseau()
     Mouvement *mouv = calloc(1, sizeof(Mouvement));
     v->mouv = mouv;
     // Initialiser les attributs du vaisseau
-    v->mouv->PosX = window_Width / 2;
-    v->mouv->PosY = window_Hight / 2;
+    v->mouv->posX = window_Width / 2;
+    v->mouv->posY = window_Hight / 2;
     v->mouv->speedX = 0;
     v->mouv->speedY = 0;
     v->mouv->accelerationX = 0;
     v->mouv->accelerationY = 0;
-    v->mouv->ForceX = 0;
-    v->mouv->ForceY = 0;
+    v->mouv->forceX = 0;
+    v->mouv->forceY = 0;
     v->mouv->angularForce = 0;
     v->mouv->angularAcceleration = 0;
     v->mouv->angularSpeed = 0;
@@ -36,8 +36,8 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     // Apply linear force in the direction the ship is facing when up key is pressed
     if (c->clavier->up)
     {
-        v->mouv->ForceX += cos(v->mouv->angle) * THRUST;
-        v->mouv->ForceY -= sin(v->mouv->angle) * THRUST;
+        v->mouv->forceX += cos(v->mouv->angle) * THRUST;
+        v->mouv->forceY -= sin(v->mouv->angle) * THRUST;
     }
 
     // Apply angular force when left or right keys are pressed
@@ -68,16 +68,16 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     }
 
     // Update the vaisseau's linear speed based on force and mass
-    v->mouv->speedX += (v->mouv->ForceX / v->masse) * deltaTime;
-    v->mouv->speedY += (v->mouv->ForceY / v->masse) * deltaTime;
+    v->mouv->speedX += (v->mouv->forceX / v->masse) * deltaTime;
+    v->mouv->speedY += (v->mouv->forceY / v->masse) * deltaTime;
 
     // Update the vaisseau's position
-    v->mouv->PosX += v->mouv->speedX * deltaTime;
-    v->mouv->PosY += v->mouv->speedY * deltaTime;
+    v->mouv->posX += v->mouv->speedX * deltaTime;
+    v->mouv->posY += v->mouv->speedY * deltaTime;
 
     // Reset forces for the next frame
-    v->mouv->ForceX = 0;
-    v->mouv->ForceY = 0;
+    v->mouv->forceX = 0;
+    v->mouv->forceY = 0;
     v->mouv->angularForce = 0; // Reset the angular force as well
 }
 
@@ -102,8 +102,8 @@ Direction_arrow *create_direction_arrow()
         return NULL;
     }
     // Initialiser les attributs de la direction_arrow
-    d->PosX = 0;
-    d->PosY = 0;
+    d->posX = 0;
+    d->posY = 0;
     d->angle = 0;
     d->scale = 1;
     return d;
@@ -112,8 +112,8 @@ Direction_arrow *create_direction_arrow()
 void update_direction_arrow(Direction_arrow *d, Vaisseau *v)
 {
     // Update the direction arrow's position to be at the ship's position
-    d->PosX = v->mouv->PosX;
-    d->PosY = v->mouv->PosY;
+    d->posX = v->mouv->posX;
+    d->posY = v->mouv->posY;
 
     // Update the direction arrow's angle to match the speed direction of the ship
     if (v->mouv->speedX == 0 && v->mouv->speedY == 0)

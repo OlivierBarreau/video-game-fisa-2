@@ -1,8 +1,9 @@
+/include
+/lib
+.vscode/
+draft.txt
 app
 app2
 app3
-.vscode/
-bin/
-draft.txt
-src
+/bin
 game

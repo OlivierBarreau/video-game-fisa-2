@@ -5,8 +5,8 @@
 
 typedef struct projectile
 {
-    float PosX;
-    float PosY;
+    float posX;
+    float posY;
     float speedX;
     float speedY;
     float angle;
@@ -23,8 +23,8 @@ typedef struct projectile
 typedef struct bullet
 {
 
-    float PosX;
-    float PosY;
+    float posX;
+    float posY;
     float speedX;
     float speedY;
     float angle;
@@ -47,7 +47,7 @@ extern void add_projectile(Projectile *p, Projectile **projectiles);
 extern void update_projectile(Projectile *p, float deltaTime);
 
 // Update all active projectiles
-extern void update_projectiles(float deltaTime, SDL_Renderer *renderer, Projectile **projectiles);
+extern void update_projectiles(float deltaTime, Projectile **projectiles);
 // Draw all active projectiles
 extern void draw_projectiles(SDL_Renderer *renderer, Projectile **projectiles);
 
@@ -63,7 +63,7 @@ extern Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer);
 extern void add_bullet(Bullet *b, Bullet **bullets);
 
 // Update all active bullets
-extern void update_bullets(float deltaTime, SDL_Renderer *renderer, Bullet **bullets);
+extern void update_bullets(float deltaTime, Bullet **bullets);
 
 // Draw all active bullets
 extern void draw_bullets(SDL_Renderer *renderer, Bullet **bullets);

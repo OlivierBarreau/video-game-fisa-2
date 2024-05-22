@@ -4,6 +4,7 @@
 #include <stdlib.h>
 #include <math.h>
 #include <time.h>
+#include "string.h"
 #define M_PI 3.14159265358979323846
 
 // Define constants for thrust and angular thrust
