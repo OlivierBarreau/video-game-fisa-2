@@ -44,3 +44,6 @@ run:
 clean: 
 	rm -f *.o
 
+clean_all: 
+	rm -f *.o game
+
