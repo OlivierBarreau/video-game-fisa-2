@@ -1,15 +1,13 @@
-#include <stdio.h>
-#include <stdlib.h>
+#include "game.h"
+#include "tool_box.h"
 #include "environnement.h"
 #include "asteroid.h"
-#include "string.h"
 #include "vaisseau.h"
-#include <time.h>
 #include "graphic.h"
+#include "arsenal.h"
+#include "controlleur.h"
 
-#define PI 3.14159265358979323846
-
-int main(int argc, char **argv)
+int main(int argc, char *argv[])
 {
     printf("%d; %s\n", argc, *argv);
 
@@ -18,98 +16,170 @@ int main(int argc, char **argv)
     int haut_fenetre = 700;
     Graphic *graphic = NULL;
     Environnement *env = NULL;
-    Vaisseau *vaisseau = NULL;
+    Vaisseau *ship = NULL;
+    Clavier *keyboard = NULL;
+    Controlleur *controlleur = NULL;
+    Direction_arrow *arrow = NULL;
     SDL_Event event;
+
+    Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
+    Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
 
     graphic = graphic_create(long_fenetre, haut_fenetre);
 
-    int squareX = 675; // Position initiale du carré
-    int squareY = 350;
+    SDL_Surface *image = SDL_LoadBMP("images/vaisseau.bmp");
+    if (!image)
+    {
+        printf("Erreur de chargement de l'image : %s", SDL_GetError());
+        return -1;
+    }
+    SDL_Texture *monImage = SDL_CreateTextureFromSurface(graphic->renderer, image); // La texture monImage contient maintenant l'image importée
+    SDL_FreeSurface(image);                                                         // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
+
+    SDL_Surface *image2 = SDL_LoadBMP("images/direction_arrow.bmp");
+    if (!image2)
+    {
+        printf("Erreur de chargement de l'image : %s", SDL_GetError());
+        return -1;
+    }
+
+    SDL_Texture *monImage2 = SDL_CreateTextureFromSurface(graphic->renderer, image2); // La texture monImage contient maintenant l'image importée
+
+    SDL_FreeSurface(image2);
+    printf("test\n");
+    // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
+
+    // Create a ship, keyboard state, and direction arrow
+    ship = create_vaisseau(); // Create a ship
+    keyboard = create_clavier();
+    controlleur = create_controlleur(keyboard); // Create a keyboard state
+    arrow = create_direction_arrow();           // Create a direction arrow
+
     int nb_asteroid = 20;
     char *fond_img_path = "";
     char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
                             "asteroid_5.png", "asteroid_6.png"};
-
-    Mouvement *vaisseau_dep = create_deplacement();
-    vaisseau_dep->posX = (double)squareX;
-    vaisseau_dep->posY = (double)squareY;
-    vaisseau = vaisseau_create("", 15, vaisseau_dep);
-    double vit_rot_inter[] = {PI / 5, PI / 2};
+    double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
-    env = environnement_create(fond_img_path, aste_img_tab, vaisseau, long_fenetre,
+    env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre,
                                haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter, graphic);
 
-    if (env == NULL)
-    {
-        exit(EXIT_FAILURE);
-    }
+    float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
+
+    // Define a rectangle to represent the ship
+    SDL_Rect shipRect;
+    shipRect.w = 50; // Ship width
+    shipRect.h = 50; // Ship height
+
+    // Define a rectangle to represent the arrow
+    SDL_Rect arrowRect;
+    arrowRect.w = 30;  // Arrow width
+    arrowRect.h = 150; // Arrow height
 
     // Boucle principale
     int running = 1;
-    int square_size = 15;
-
     while (running)
     {
-
-        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
-        // updateTab(env->asteroids, graphic->ast_tab);
-        window_refresh(graphic);
-
         // Gestion des événements
         while (SDL_PollEvent(&event))
         {
-            if (event.type == SDL_QUIT)
-            { // Quitter la fenetre
-                running = 0;
-            }
-            else if (event.type == SDL_KEYDOWN)
+            switch (event.type)
             {
-                // Déplacer le carré selon les touches directionnelles
-                switch (event.key.keysym.sym)
+            case SDL_QUIT: // Quitter la fenetre
+                running = 0;
+                break;
+            case SDL_KEYDOWN:
+                // Process key down events here...
+                if (event.key.keysym.sym == SDLK_UP)
+                    controlleur->clavier->up = 1;
+                if (event.key.keysym.sym == SDLK_LEFT)
+                    controlleur->clavier->left = 1;
+                if (event.key.keysym.sym == SDLK_RIGHT)
+                    controlleur->clavier->right = 1;
+                if (event.key.keysym.sym == SDLK_SPACE)
                 {
-                case SDLK_UP:
-                    squareY -= square_size / 2;
-                    break;
-                case SDLK_DOWN:
-                    squareY += square_size / 2;
-                    break;
-                case SDLK_LEFT:
-                    squareX -= square_size / 2;
-                    break;
-                case SDLK_RIGHT:
-                    squareX += square_size / 2;
-                    break;
-                case SDLK_SPACE:
-                    square_size += 1;
-                    break;
-                default:
-                    break;
+                    // Create and add a new projectile if space bar is pressed
+                    Projectile *newProjectile = create_projectile(ship, graphic->renderer);
+                    if (newProjectile != NULL)
+                    {
+                        add_projectile(newProjectile, projectiles);
+                    }
                 }
+                if (event.key.keysym.sym == SDLK_DOWN)
+                {
+                    // Create and add a new bullet if space bar is pressed
+                    Bullet *newBullet = create_bullet(ship, graphic->renderer);
+                    if (newBullet != NULL)
+                    {
+                        add_bullet(newBullet, bullets);
+                    }
+                }
+                break;
+            case SDL_KEYUP:
+                // Process key up events here...
+                if (event.key.keysym.sym == SDLK_UP)
+                    controlleur->clavier->up = 0;
+                if (event.key.keysym.sym == SDLK_LEFT)
+                    controlleur->clavier->left = 0;
+                if (event.key.keysym.sym == SDLK_RIGHT)
+                    controlleur->clavier->right = 0;
+                break;
             }
         }
 
-        // Dessine le carré
-        rectangle_draw(graphic->renderer, squareX, squareY, square_size, square_size);
+        // Update the ship's position before drawing
+        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
+        update_vaisseau(ship, controlleur, deltaTime);
+        update_direction_arrow(arrow, ship);
+
+        window_refresh(graphic);
+
+        // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
+        double angleInDegrees = ship->mouv->angle * (180.0 / M_PI);
+        double angleInDegrees2 = arrow->angle * (180.0 / M_PI);
+
+        // Set ship rectangle position to be the center of the ship
+        shipRect.x = (int)(ship->mouv->posX) - shipRect.w / 2; // Adjust if the ship's position represents its center
+        shipRect.y = (int)(ship->mouv->posY) - shipRect.h / 2; // Adjust accordingly
+
+        // Draw the ship image with correct rotation
+        // Adjust dstRect for ship to center the ship image
+        SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
+        SDL_Point center = {64, 64};                                                               // Rotation center exactly in the middle of dstRect
+        SDL_RenderCopyEx(graphic->renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+
+        // Draw the direction arrow image with correct rotation
+        // Adjust dstRect2 for direction arrow to center the arrow image similarly
+        // Draw the direction arrow image with correct rotation
+        // Adjust dstRect2 for direction arrow to center the arrow image similarly
+        SDL_Rect dstRect2 = {(int)(ship->mouv->posX) - arrowRect.w / 2, (int)(ship->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
+        SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
+        SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+
+        // Update and draw projectiles
+        update_projectiles(deltaTime, projectiles);
+        draw_projectiles(graphic->renderer, projectiles);
+
+        // Update and draw bullets
+        update_bullets(deltaTime, bullets);
+        draw_bullets(graphic->renderer, bullets);
 
         ast_liste_draw(env->asteroids, graphic);
 
-        // Rafraîchissement de l'écran
+        // Update the screen with everything that's been drawn
         SDL_RenderPresent(graphic->renderer);
+
+        // Delay to limit frame rate
         SDL_Delay(16);
     }
 
-    vaisseau_delete(vaisseau);
-    // Suppression de l'environnement du jeu
-    if (environnement_delete(env) != NULL)
-    {
-        SDL_Log("ERREUR > Suppression environnement a échoué\n");
-        exit(EXIT_FAILURE);
-    }
-
-    // Libération de la mémoire et fermeture de SDL
+    // Cleanup
+    delete_vaisseau(ship);
+    environnement_delete(env);
+    delete_controlleur(controlleur);
+    free(arrow);
+    cleanup_projectiles(projectiles);
+    cleanup_bullets(bullets);
     graphic_delete(graphic);
-
     return EXIT_SUCCESS;
 }
-
-// gcc game.c -o bin/game -I include -L lib -lmingw32 -lSDL2main -lSDL2

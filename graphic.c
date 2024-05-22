@@ -84,7 +84,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
         {
             double x = ast->mouv->posX;
             double y = ast->mouv->posY;
-            int taille = ast->taille;
+            // int taille = ast->taille;
             double angle = ast->mouv->angle;
 
             graphic->ast_tab[cmpt].x = x;
@@ -106,7 +106,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
 
 void window_refresh(Graphic *graphic)
 {
-    SDL_SetRenderDrawColor(graphic->renderer, 0, 0, 0, 255);
+    SDL_SetRenderDrawColor(graphic->renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(graphic->renderer);
 }
 

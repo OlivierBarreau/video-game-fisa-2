@@ -1,0 +1,74 @@
+#if !defined(ARSENAL_H)
+#define ARSENAL_H
+#include <SDL2/SDL.h>
+#include "vaisseau.h"
+
+typedef struct projectile
+{
+    float posX;
+    float posY;
+    float speedX;
+    float speedY;
+    float angle;
+
+    float time_alive;
+    int active;
+
+    int masse;
+    int taille;
+
+    SDL_Texture *texture;
+} Projectile;
+
+typedef struct bullet
+{
+
+    float posX;
+    float posY;
+    float speedX;
+    float speedY;
+    float angle;
+
+    float time_alive;
+    int active;
+
+    int masse;
+    int taille;
+
+    SDL_Texture *texture;
+} Bullet;
+
+// Function to create and initialize a projectile based on the ship's current state
+extern Projectile *create_projectile(Vaisseau *v, SDL_Renderer *renderer);
+
+// Function to add a new projectile to the array
+extern void add_projectile(Projectile *p, Projectile **projectiles);
+
+extern void update_projectile(Projectile *p, float deltaTime);
+
+// Update all active projectiles
+extern void update_projectiles(float deltaTime, Projectile **projectiles);
+// Draw all active projectiles
+extern void draw_projectiles(SDL_Renderer *renderer, Projectile **projectiles);
+
+// Cleanup all projectiles
+extern void cleanup_projectiles(Projectile **projectiles);
+
+// Bullets
+
+// Function to create and initialize a bullet based on the ship's current state
+extern Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer);
+
+// function to add a new bullet to the array
+extern void add_bullet(Bullet *b, Bullet **bullets);
+
+// Update all active bullets
+extern void update_bullets(float deltaTime, Bullet **bullets);
+
+// Draw all active bullets
+extern void draw_bullets(SDL_Renderer *renderer, Bullet **bullets);
+
+// Cleanup all bullets
+extern void cleanup_bullets(Bullet **bullets);
+
+#endif // ARSENAL_H

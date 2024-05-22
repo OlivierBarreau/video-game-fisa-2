@@ -15,6 +15,7 @@ typedef struct asteroid
     int dommage;
     Mouvement *mouv;
     SDL_Texture *ast_texture;
+    int masse;
 } Asteroid;
 
 /*Créer une instance de type Asteroid*/

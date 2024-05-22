@@ -1,0 +1,26 @@
+#if !defined(CONTROLLEUR_H)
+#define CONTROLLEUR_H
+#include <SDL.h>
+
+typedef struct clavier
+{
+    int up;
+    int down;
+    int left;
+    int right;
+    int space;
+    int escape;
+} Clavier;
+
+typedef struct controlleur
+{
+    SDL_Event *event;
+    Clavier *clavier;
+} Controlleur;
+
+extern Clavier *create_clavier();
+extern void delete_clavier(Clavier *c);
+extern Controlleur *create_controlleur(Clavier *clavier);
+extern void delete_controlleur(Controlleur *c);
+
+#endif // CONTROLLEUR_H

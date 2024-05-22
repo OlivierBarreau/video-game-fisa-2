@@ -32,7 +32,7 @@ Asteroid *delete_asteroid(Asteroid *asteroid)
     if (asteroid)
     {
         if (asteroid->mouv)
-            deplacement_delete(asteroid->mouv);
+            mouvement_delete(asteroid->mouv);
         if (asteroid->ast_texture)
             SDL_DestroyTexture(asteroid->ast_texture);
 
@@ -149,7 +149,7 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
         }
 
         // Asteroid déplacement
-        Mouvement *de = create_a_deplacement(x, y, direction, vitesse, vitesse_rot, 0);
+        Mouvement *de = create_a_mouvement(x, y, direction, vitesse, vitesse_rot, 0);
         Asteroid *aste = create_asteroid(aste_png, taille_aste, dommage, de, graphic);
         if (de && aste)
         {
@@ -158,7 +158,7 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
         else
         {
             if (de)
-                deplacement_delete(de);
+                mouvement_delete(de);
             if (aste)
                 delete_asteroid(aste);
         }
@@ -277,7 +277,7 @@ void asteroid_update(Asteroid *asteroid)
 {
     if (asteroid)
     {
-        deplacement_update(asteroid->mouv);
+        mouvement_update(asteroid->mouv);
     }
 }
 

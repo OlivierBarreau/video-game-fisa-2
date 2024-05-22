@@ -9,7 +9,7 @@ Background *background_create(char *image_path)
 
     if (fond)
     {
-        Mouvement *dep = create_deplacement();
+        Mouvement *dep = create_mouvement();
         if (image_path)
         {
             int taille_chemin = strlen(image_path);
@@ -33,7 +33,7 @@ Background *background_delete(Background *background)
         if (background->image_path)
             free(background->image_path);
         if (background->mouv)
-            deplacement_delete(background->mouv);
+            mouvement_delete(background->mouv);
         free(background);
     }
     return (Background *)NULL;

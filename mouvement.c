@@ -1,6 +1,5 @@
 #include "mouvement.h"
-#include <stdlib.h>
-#include <math.h>
+#include "tool_box.h"
 
 /*Effectuer une rotation d'un angle donné*/
 void rotate(Mouvement *mouv, double angle)
@@ -12,7 +11,7 @@ void rotate(Mouvement *mouv, double angle)
     mouv->posY = sin(angle) * x + cos(angle) * y;
 }
 
-Mouvement *create_deplacement()
+Mouvement *create_mouvement()
 {
     // Asteroid déplacement
     Mouvement *de = calloc(1, sizeof(Mouvement));
@@ -25,7 +24,7 @@ Mouvement *create_deplacement()
     return de;
 }
 
-Mouvement *create_a_deplacement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle)
+Mouvement *create_a_mouvement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle)
 {
     // Asteroid déplacement
     Mouvement *de = calloc(1, sizeof(Mouvement));
@@ -38,7 +37,7 @@ Mouvement *create_a_deplacement(double posX, double posY, double direction, doub
     return de;
 }
 
-Mouvement *deplacement_delete(Mouvement *mouv)
+Mouvement *mouvement_delete(Mouvement *mouv)
 {
     if (mouv)
     {
@@ -52,7 +51,7 @@ Mouvement *deplacement_delete(Mouvement *mouv)
     return (Mouvement *)NULL;
 }
 
-void deplacement_update(Mouvement *mouv)
+void mouvement_update(Mouvement *mouv)
 {
     double temps = 0.050; // secondes
     if (mouv)
