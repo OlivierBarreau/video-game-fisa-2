@@ -1,15 +1,15 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o deplacement.o
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o deplacement.o -lSDL2 -lSDL2_image -lm -o game
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o mouvement.o graphic.o
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o mouvement.o graphic.o -lSDL2 -lSDL2_image -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
 
 game.o: game.c
 	$(CC) $(CFLAGS) -c game.c `sdl2-config --cflags --libs`
 
-deplacement.o : deplacement.c deplacement.h
-	$(CC) $(CFLAGS) -c deplacement.c `sdl2-config --cflags --libs`
+mouvement.o : mouvement.c mouvement.h
+	$(CC) $(CFLAGS) -c mouvement.c `sdl2-config --cflags --libs`
 
 background.o : background.c background.h
 	$(CC) $(CFLAGS) -c background.c `sdl2-config --cflags --libs`
@@ -25,6 +25,9 @@ vaisseau.o : vaisseau.c vaisseau.h
 
 liste.o : liste.c liste.h
 	$(CC) $(CFLAGS) -c liste.c `sdl2-config --cflags --libs`
+
+graphic.o : graphic.c graphic.h
+	$(CC) $(CFLAGS) -c graphic.c `sdl2-config --cflags --libs`
 
 run:
 	./game

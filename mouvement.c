@@ -1,9 +1,9 @@
-#include "deplacement.h"
+#include "mouvement.h"
 #include <stdlib.h>
 #include <math.h>
 
 /*Effectuer une rotation d'un angle donné*/
-void rotate(Deplacement *mouv, double angle)
+void rotate(Mouvement *mouv, double angle)
 {
     double x = mouv->posX;
     double y = mouv->posY;
@@ -12,10 +12,10 @@ void rotate(Deplacement *mouv, double angle)
     mouv->posY = sin(angle) * x + cos(angle) * y;
 }
 
-Deplacement *create_deplacement()
+Mouvement *create_deplacement()
 {
     // Asteroid déplacement
-    Deplacement *de = calloc(1, sizeof(Deplacement));
+    Mouvement *de = calloc(1, sizeof(Mouvement));
     de->posX = 0;
     de->posY = 0;
     de->direction = 0;
@@ -25,10 +25,10 @@ Deplacement *create_deplacement()
     return de;
 }
 
-Deplacement *create_a_deplacement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle)
+Mouvement *create_a_deplacement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle)
 {
     // Asteroid déplacement
-    Deplacement *de = calloc(1, sizeof(Deplacement));
+    Mouvement *de = calloc(1, sizeof(Mouvement));
     de->posX = posX;
     de->posY = posY;
     de->direction = direction;
@@ -38,7 +38,7 @@ Deplacement *create_a_deplacement(double posX, double posY, double direction, do
     return de;
 }
 
-Deplacement *deplacement_delete(Deplacement *mouv)
+Mouvement *deplacement_delete(Mouvement *mouv)
 {
     if (mouv)
     {
@@ -49,16 +49,16 @@ Deplacement *deplacement_delete(Deplacement *mouv)
         mouv->angle = 0;
         free(mouv);
     }
-    return (Deplacement *)NULL;
+    return (Mouvement *)NULL;
 }
 
-void deplacement_update(Deplacement *mouv)
+void deplacement_update(Mouvement *mouv)
 {
-    double temps = 0.5; // secondes
+    double temps = 0.050; // secondes
     if (mouv)
     {
-        mouv->posX += mouv->vitesse * temps * cos(mouv->direction) / 6;
-        mouv->posY += mouv->vitesse * temps * sin(mouv->direction) / 6;
+        mouv->posX += mouv->vitesse * temps * cos(mouv->direction);
+        mouv->posY += mouv->vitesse * temps * sin(mouv->direction);
         mouv->angle += mouv->vitesse_rotation;
     }
 }

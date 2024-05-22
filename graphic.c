@@ -1,0 +1,154 @@
+#include <stdlib.h>
+#include <stdio.h>
+#include "graphic.h"
+#include "asteroid.h"
+#include "environnement.h"
+
+Graphic *graphic_create(int long_fenetre, int haut_fenetre)
+{
+    Graphic *graphic = calloc(1, sizeof(Graphic));
+
+    // Initialisation de SDL
+    if (SDL_Init(SDL_INIT_VIDEO) != 0)
+    {
+        fprintf(stderr, "Erreur SDL_Init : %s\n", SDL_GetError());
+    }
+
+    // Création de la fenêtre
+    graphic->window = SDL_CreateWindow("Astéroide", SDL_WINDOWPOS_CENTERED, SDL_WINDOWPOS_CENTERED, long_fenetre,
+                                       haut_fenetre, SDL_WINDOW_SHOWN);
+    if (graphic->window == NULL)
+    {
+        fprintf(stderr, "Erreur SDL_CreateWindow : %s\n", SDL_GetError());
+        SDL_Quit();
+    }
+
+    // Création du renderer
+    graphic->renderer = SDL_CreateRenderer(graphic->window, -1, SDL_RENDERER_ACCELERATED);
+    if (graphic->renderer == NULL)
+    {
+        fprintf(stderr, "Erreur SDL_CreateRenderer : %s\n", SDL_GetError());
+        SDL_DestroyWindow(graphic->window);
+        SDL_Quit();
+    }
+
+    return graphic;
+}
+
+void graphic_delete(Graphic *graphic)
+{
+    graphic->long_fenetre = 0;
+    graphic->haut_fenetre = 0;
+    if (graphic->renderer != NULL)
+    {
+        SDL_DestroyRenderer(graphic->renderer);
+    }
+    if (graphic->window != NULL)
+    {
+        SDL_DestroyWindow(graphic->window);
+    }
+    free(graphic);
+    SDL_Quit();
+}
+
+void rectangle_draw(SDL_Renderer *renderer, int squareX, int squareY, int square_w, int square_h)
+{
+    SDL_Rect rect = {squareX - 1 / 2, squareY - 1 / 2, square_w, square_h};
+    SDL_SetRenderDrawColor(renderer, 255, 255, 145, 255);
+    SDL_RenderDrawRect(renderer, &rect);
+}
+
+void environnement_draw(Environnement *env, Graphic *graphic)
+{
+    Liste ast_liste = (Liste)env->asteroids;
+    ast_liste_draw(ast_liste, graphic);
+}
+
+void ast_liste_draw(Liste asteroids, Graphic *graphic)
+{
+    if (!graphic->ast_tab)
+    {
+        graphic->ast_tab = create_rect_table(asteroids);
+    }
+    else
+    {
+        updateTab(asteroids, graphic->ast_tab);
+    }
+
+    int cmpt = 0;
+    Liste ast_tmp = asteroids;
+    while (ast_tmp)
+    {
+        Asteroid *ast = ast_tmp->object;
+        if (ast)
+        {
+            double x = ast->mouv->posX;
+            double y = ast->mouv->posY;
+            int taille = ast->taille;
+            double angle = ast->mouv->angle;
+
+            graphic->ast_tab[cmpt].x = x;
+            graphic->ast_tab[cmpt].y = y;
+
+            if (SDL_RenderCopyEx(graphic->renderer, ast->ast_texture, NULL, &graphic->ast_tab[cmpt], angle, NULL,
+                                 SDL_FLIP_NONE) != 0)
+            {
+                SDL_Log("ERREUR > %s\n", SDL_GetError());
+                exit(EXIT_FAILURE);
+            }
+            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
+        }
+
+        ast_tmp = ast_tmp->next;
+        cmpt++;
+    }
+}
+
+void window_refresh(Graphic *graphic)
+{
+    SDL_SetRenderDrawColor(graphic->renderer, 0, 0, 0, 255);
+    SDL_RenderClear(graphic->renderer);
+}
+
+SDL_Rect *create_rect_table(Liste asteroids)
+{
+    int nb_asteroid = liste_length(asteroids);
+    SDL_Rect *tab = calloc(nb_asteroid, sizeof(SDL_Rect));
+    int cpt = 0;
+    while (asteroids)
+    {
+        Asteroid *asteroid = asteroids->object;
+        if (asteroid)
+        {
+            double x = asteroid->mouv->posX;
+            double y = asteroid->mouv->posY;
+            int taille = asteroid->taille;
+            SDL_Rect rect = {x, y, taille, taille};
+            tab[cpt] = rect;
+            cpt++;
+        }
+        asteroids = asteroids->next;
+    }
+    return tab;
+}
+
+void updateTab(Liste asteroids, SDL_Rect *tab)
+{
+    int nb_asteroid = liste_length(asteroids);
+    tab = realloc(tab, nb_asteroid * sizeof(SDL_Rect));
+    int cpt = 0;
+    while (asteroids)
+    {
+        Asteroid *asteroid = asteroids->object;
+        if (asteroid)
+        {
+            double x = asteroid->mouv->posX;
+            double y = asteroid->mouv->posY;
+            int taille = asteroid->taille;
+            SDL_Rect rect = {x, y, taille, taille};
+            tab[cpt] = rect;
+            cpt++;
+        }
+        asteroids = asteroids->next;
+    }
+}

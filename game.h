@@ -5,7 +5,8 @@
 #include <SDL_image.h>
 
 // extern SDL_Surface *getPicture(char **image_path);
-
-extern SDL_Texture **getTextures(SDL_Renderer *renderer, char **aste_img_tab, int length);
-
+extern init();
+extern run();
+extern update();
+extern quit();
 #endif // GAME_H

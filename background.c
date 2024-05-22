@@ -1,5 +1,5 @@
 #include "background.h"
-#include "deplacement.h"
+#include "mouvement.h"
 #include <stdlib.h>
 #include <string.h>
 
@@ -9,7 +9,7 @@ Background *background_create(char *image_path)
 
     if (fond)
     {
-        Deplacement *dep = create_deplacement();
+        Mouvement *dep = create_deplacement();
         if (image_path)
         {
             int taille_chemin = strlen(image_path);

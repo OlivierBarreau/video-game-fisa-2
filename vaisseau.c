@@ -1,7 +1,7 @@
 #include "vaisseau.h"
 #include <stdlib.h>
 
-Vaisseau *vaisseau_create(char *png, int taille, Deplacement *mouv)
+Vaisseau *vaisseau_create(char *png, int taille, Mouvement *mouv)
 {
     Vaisseau *vaisseau = calloc(1, sizeof(Vaisseau));
     vaisseau->png = png;

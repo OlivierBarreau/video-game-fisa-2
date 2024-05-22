@@ -13,14 +13,15 @@ double random_double(double min, double max)
 
 /*Création d'un astéroide
     Renvoie le pointeur de l'astéroide*/
-Asteroid *create_asteroid(char *png, int texture_id, int taille, int dommage, Deplacement *mouv)
+Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv,
+                          Graphic *graphic)
 {
     Asteroid *asteroid = calloc(1, sizeof(Asteroid));
     asteroid->png = png;
-    asteroid->texture_id = texture_id;
     asteroid->taille = taille;
     asteroid->dommage = dommage;
     asteroid->mouv = mouv;
+    asteroid->ast_texture = ast_texture_create(graphic, png);
     return asteroid;
 }
 
@@ -32,15 +33,18 @@ Asteroid *delete_asteroid(Asteroid *asteroid)
     {
         if (asteroid->mouv)
             deplacement_delete(asteroid->mouv);
+        if (asteroid->ast_texture)
+            SDL_DestroyTexture(asteroid->ast_texture);
+
         free(asteroid);
     }
     return (Asteroid *)NULL;
 }
 
 /*Insère n astéroides dans une liste donnée (même une liste vide)*/
-Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char **png, double *x_intervalle,
+Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x_intervalle,
                              double *y_intervalle, double *safezone_inter_x, double *safezone_inter_y,
-                             double *vit_rot_inter, int *vitesse_inter, bool is_inside_w)
+                             double *vit_rot_inter, int *vitesse_inter, bool is_inside_w, Graphic *graphic)
 {
     int borne_inf_x = x_intervalle[0];
     int borne_sup_x = x_intervalle[1];
@@ -134,20 +138,19 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char 
         case 2:
             dommage = 75;
             taille_aste = 40;
-            aste_png = png[3];
+            aste_png = png[2];
             break;
 
         case 3:
             dommage = 100;
             taille_aste = 50;
-            aste_png = png[5];
+            aste_png = png[4];
             break;
         }
-        int texture_id = rand() % nb_texture;
 
         // Asteroid déplacement
-        Deplacement *de = create_a_deplacement(x, y, direction, vitesse, vitesse_rot, 0);
-        Asteroid *aste = create_asteroid(aste_png, texture_id, taille_aste, dommage, de);
+        Mouvement *de = create_a_deplacement(x, y, direction, vitesse, vitesse_rot, 0);
+        Asteroid *aste = create_asteroid(aste_png, taille_aste, dommage, de, graphic);
         if (de && aste)
         {
             liste = liste_insert(aste, liste);
@@ -167,9 +170,9 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, int nb_texture, char 
 }
 
 /*Création d'une liste d'astéroide*/
-Liste create_asteroid_liste(int nb_asteroid, int nb_texture, char **png, Vaisseau *vaisseau,
+Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisseau,
                             int long_fenetre, int haut_fenetre, double *vit_rot_inter,
-                            int *vitesse_inter)
+                            int *vitesse_inter, Graphic *graphic)
 {
     Liste liste = (Case *)NULL;
 
@@ -180,8 +183,9 @@ Liste create_asteroid_liste(int nb_asteroid, int nb_texture, char **png, Vaissea
 
     bool is_inside_w = true;
 
-    liste = insert_n_asteroid_rand(liste, nb_asteroid, nb_texture, png, x_intervalle, y_intervalle,
-                                   safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter, is_inside_w);
+    liste = insert_n_asteroid_rand(liste, nb_asteroid, png, x_intervalle, y_intervalle,
+                                   safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter, is_inside_w,
+                                   graphic);
 
     return liste_head(liste);
 }
@@ -278,8 +282,8 @@ void asteroid_update(Asteroid *asteroid)
 }
 
 /*Met à jour la position des astéroides de la liste*/
-Liste asteroid_liste_update(Liste liste, int nb_asteroid, int nb_texture, char **png, int long_fenetre,
-                            int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
+Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_fenetre,
+                            int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Graphic *graphic)
 {
     if (liste)
     {
@@ -299,8 +303,8 @@ Liste asteroid_liste_update(Liste liste, int nb_asteroid, int nb_texture, char *
 
         if (head)
         {
-            head = asteroid_fill_liste(head, nb_asteroid, nb_texture, png, long_fenetre, haut_fenetre,
-                                       vit_rot_inter, vitesse_inter);
+            head = asteroid_fill_liste(head, nb_asteroid, png, long_fenetre, haut_fenetre,
+                                       vit_rot_inter, vitesse_inter, graphic);
             return head;
         }
     }
@@ -329,8 +333,8 @@ Liste check_existance(Liste liste)
 /*Remplissage de la liste d'astéroides au cours du jeu si besoin
  * Renvoie la tête de la liste
  */
-Liste asteroid_fill_liste(Liste head, int nb_asteroid, int nb_texture, char **png, int long_fenetre,
-                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
+Liste asteroid_fill_liste(Liste head, int nb_asteroid, char **png, int long_fenetre,
+                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Graphic *graphic)
 {
     int l_length = liste_length(head);
     Liste head_tmp = NULL;
@@ -346,9 +350,9 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, int nb_texture, char **pn
         double safezone_inter_y[] = {0, haut_fenetre};
         bool is_inside_w = false;
 
-        head = insert_n_asteroid_rand(head, delta, nb_texture, png, x_intervalle, y_intervalle,
+        head = insert_n_asteroid_rand(head, delta, png, x_intervalle, y_intervalle,
                                       safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter,
-                                      is_inside_w);
+                                      is_inside_w, graphic);
     }
 
     if (head_tmp)
@@ -537,4 +541,33 @@ void find_angle_dot_prod(double x, double y, double *point_1, double *point_2, d
 
     direction[0] = angle_b_ortho + correction;
     direction[1] = direction[0] + angle_a_b;
+}
+
+SDL_Texture *ast_texture_create(Graphic *graphic, char *png)
+{
+    SDL_Surface *picture = NULL;
+    SDL_Texture *texture = NULL;
+
+    char *fullpath = calloc(23, sizeof(char));
+    strcpy(fullpath, "./images/");
+    strcat(fullpath, png);
+    picture = IMG_Load(fullpath);
+    if (picture)
+    {
+        texture = SDL_CreateTextureFromSurface(graphic->renderer, picture);
+        if (texture == NULL)
+        {
+            SDL_Log("ERREUR > %s\n", SDL_GetError());
+            exit(EXIT_FAILURE);
+        }
+        SDL_FreeSurface(picture);
+    }
+    else if (picture == NULL)
+    {
+        SDL_Log("ERREUR > %s\n", SDL_GetError());
+        exit(EXIT_FAILURE);
+    }
+    free(fullpath);
+
+    return texture;
 }

@@ -1,12 +1,12 @@
 #ifndef BACKGROUND_H
 #define BACKGROUND_H
 
-#include "deplacement.h"
+#include "mouvement.h"
 
 typedef struct background
 {
     char *image_path;
-    Deplacement *mouv;
+    Mouvement *mouv;
 } Background;
 
 extern Background *background_create(char *image_path);
