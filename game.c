@@ -110,6 +110,32 @@ int main(int argc, char *argv[])
                 if (event.key.keysym.sym == SDLK_DOWN)
                     controlleur->clavier->down = 1; // Track down key state
 
+
+                if (event.key.keysym.sym == SDLK_w)
+                {
+                    // change ship thrust to 50 if 500 and 500 if 50
+                    if (ship->Thrust == 500)
+                    {
+                        ship->Thrust = 50;
+                    }
+                    else
+                    {
+                        ship->Thrust = 500;
+                    }
+                }
+                if (event.key.keysym.sym==SDLK_x)
+                {
+                    //change ship thrust to 6 if 3 and 3 if 6
+                    if (ship->Angular_thrust==3)
+                    {
+                        ship->Angular_thrust=6;
+                    }
+                    else
+                    {
+                        ship->Angular_thrust=3;
+                    }
+                }
+
                 break;
 
             case SDL_KEYUP:
