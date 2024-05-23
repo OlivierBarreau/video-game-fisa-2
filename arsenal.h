@@ -71,4 +71,8 @@ extern void draw_bullets(SDL_Renderer *renderer, Bullet **bullets);
 // Cleanup all bullets
 extern void cleanup_bullets(Bullet **bullets);
 
+//handle projectiles
+extern void handle_bullet_firing(Clavier* keyboard, Vaisseau* ship, SDL_Renderer* renderer, Bullet **bullets);
+
+
 #endif // ARSENAL_H

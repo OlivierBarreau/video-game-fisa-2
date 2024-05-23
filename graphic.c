@@ -101,7 +101,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            // printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
+            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
@@ -196,4 +196,18 @@ void set_graphic_ast_textures(Graphic *graphic, char *png[])
 {
     int taille = 6;
     graphic->ast_textures = ast_texture_create(graphic, png, taille);
+}
+void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
+{
+    SDL_Rect shipRect;
+    shipRect.w = 128; // Ship width
+    shipRect.h = 128; // Ship height
+
+    // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
+    double angleInDegrees = ship->mouv->angle * (180.0 / 3.14);
+
+    // Set ship rectangle position to be the center of the ship
+    SDL_Rect dstRect = {(int)(ship->mouv->posX) - shipRect.w / 2, (int)(ship->mouv->posY) - shipRect.h / 2, shipRect.w, shipRect.h};
+    SDL_Point center = {shipRect.w / 2, shipRect.h / 2}; // Rotation center exactly in the middle of dstRect
+    SDL_RenderCopyEx(graphique->renderer, shipTexture, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
 }
