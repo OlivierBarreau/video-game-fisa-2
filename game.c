@@ -80,7 +80,7 @@ int main(int argc, char *argv[])
     arrowRect.h = 150; // Arrow height
 
 
-    Mix_AllocateChannels(30); // Allouer 3 canaux
+    Mix_AllocateChannels(10); // Allouer 3 canaux
     int channel = 1;
 
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
@@ -134,8 +134,7 @@ int main(int argc, char *argv[])
                 if (event.key.keysym.sym == SDLK_SPACE)
                 {
                 // Charger le son du missile (WAV)
-                Mix_PlayChannel(channel, missile3, 0);
-                channel = (channel + 1) % 30; // 
+                Mix_PlayChannel(4, missile3, 0);
                 if (channel == 0) channel = 1; 
                     // Create and add a new projectile if space bar is pressed
                     Projectile *newProjectile = create_projectile(ship, graphic->renderer);
@@ -149,9 +148,8 @@ int main(int argc, char *argv[])
 
                 if (event.key.keysym.sym == SDLK_DOWN)
                 {
-                Mix_PlayChannel(channel, missile2, 0);
-                channel = (channel + 1) % 30; // Cycle through channels 1-29
-                if (channel == 0) channel = 1; // Avoid using channel 0
+                Mix_PlayChannel(2 + (channel % 2), missile2, 0);
+                channel++; // Cycle through channels 1-29
                 controlleur->clavier->down = 1; // Track down key state
                 
                 }
