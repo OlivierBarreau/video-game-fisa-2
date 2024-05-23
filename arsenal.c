@@ -19,6 +19,7 @@ Projectile *create_projectile(Vaisseau *v, SDL_Renderer *renderer)
     p->angle = v->mouv->angle;
     p->time_alive = 0;
     p->active = 1; // Mark the projectile as active
+    p->taille = 100;
 
     // Set the speed of the projectile based on the ship's current speed and angle
     p->speedX = v->mouv->speedX + cos(v->mouv->angle) * MISSILE_SPEED;
@@ -259,18 +260,28 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
 {
     while (asteroids)
     {
+        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
+
         // Projectiles
-        for (int i = 0; i < sizeof(projectiles); i++)
+        for (int i = 0; i < MAX_MISSILE; i++)
         {
-            // take into account the tip of the misile in the colision calculation. Displace the angle by n pixels in the facing direction
-            float posxV = v->mouv->posX + cos(v->mouv->angle) * v->taille;
-            float posxA = ((Projectile *)projectiles)->posX;
-            float posyV = v->mouv->posY - sin(v->mouv->angle) * v->taille;
-            float posyA = ((Projectile *)projectiles)->posY;
-            float l = sqrt(pow(posxV - posxA, 2) + pow(posyV - posyA, 2));
-            if (l < v->taille)
+            Projectile *p = projectiles[i];
+            if (p == NULL || !p->active)
             {
-                asteroid_destroy(asteroids);
+                continue;
+            }
+
+            float posxA = ast_tmp->mouv->posX;
+            float posyA = ast_tmp->mouv->posY;
+            float posxM = p->posX;
+            float posyM = p->posY;
+            float l = sqrt(pow(posxM - posxA, 2) + pow(posyM - posyA, 2));
+
+            if (l < v->taille + ((Projectile *)projectiles)->taille / 2)
+            {
+                printf("collision missile\n");
+                asteroids = asteroid_destroy(asteroids); 
+                printf("asteroid detruit\n");
                 projectiles[i]->time_alive = 999;
             }
         }
@@ -279,7 +290,6 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
         // {
         // }
 
-        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
         float posxV = v->mouv->posX;
         float posxA = ((Asteroid *)asteroids->object)->mouv->posX;
         float posyV = v->mouv->posY;
