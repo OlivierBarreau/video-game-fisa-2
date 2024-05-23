@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
     SDL_Texture *monImage2 = SDL_CreateTextureFromSurface(graphic->renderer, image2); // La texture monImage contient maintenant l'image importée
 
     SDL_FreeSurface(image2);
-    printf("test\n");
+
     // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
     // Create a ship, keyboard state, and direction arrow
@@ -55,14 +55,15 @@ int main(int argc, char *argv[])
     controlleur = create_controlleur(keyboard); // Create a keyboard state
     arrow = create_direction_arrow();           // Create a direction arrow
 
-    int nb_asteroid = 20;
+    int nb_asteroid = 10;
     char *fond_img_path = "";
     char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
                             "asteroid_5.png", "asteroid_6.png"};
+    set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
     env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre,
-                               haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter, graphic);
+                               haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
 
     float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
 
@@ -78,6 +79,7 @@ int main(int argc, char *argv[])
 
     // Boucle principale
     int running = 1;
+
     while (running)
     {
         // Gestion des événements
@@ -105,7 +107,8 @@ int main(int argc, char *argv[])
                         add_projectile(newProjectile, projectiles);
                     }
                 }
-                if (event.key.keysym.sym == SDLK_DOWN) controlleur->clavier->down = 1; // Track down key state
+                if (event.key.keysym.sym == SDLK_DOWN)
+                    controlleur->clavier->down = 1; // Track down key state
 
                 break;
 
@@ -117,22 +120,27 @@ int main(int argc, char *argv[])
                     controlleur->clavier->left = 0;
                 if (event.key.keysym.sym == SDLK_RIGHT)
                     controlleur->clavier->right = 0;
-                
-                if (event.key.keysym.sym == SDLK_DOWN) 
-                    controlleur->clavier->down = 0; 
+
+                if (event.key.keysym.sym == SDLK_DOWN)
+                    controlleur->clavier->down = 0;
 
                 break;
             }
         }
 
         // Update the ship's position before drawing
-        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
+        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
 
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
 
         window_refresh(graphic);
+        if (check_collision(ship, env->asteroids))
+        {
+            printf("game over");
+            break;
+        }
 
         // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
         double angleInDegrees = ship->mouv->angle * (180.0 / M_PI);
@@ -146,11 +154,10 @@ int main(int argc, char *argv[])
         // Adjust dstRect for ship to center the ship image
         draw_vaisseau(graphic, monImage, ship);
 
-        //OLD:
-        ///SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
-        ///SDL_Point center = {64, 64};                                                               // Rotation center exactly in the middle of dstRect
-        ///SDL_RenderCopyEx(graphic->renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
-
+        // OLD:
+        /// SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
+        /// SDL_Point center = {64, 64};                                                               // Rotation center exactly in the middle of dstRect
+        /// SDL_RenderCopyEx(graphic->renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
 
         // Draw the direction arrow image with correct rotation
         // Adjust dstRect2 for direction arrow to center the arrow image similarly
@@ -168,11 +175,10 @@ int main(int argc, char *argv[])
         update_bullets(deltaTime, bullets);
         draw_bullets(graphic->renderer, bullets);
 
-        ast_liste_draw(env->asteroids, graphic);
+        environnement_draw(env, graphic);
 
         // Update the screen with everything that's been drawn
         SDL_RenderPresent(graphic->renderer);
-
         // Delay to limit frame rate
         SDL_Delay(16);
     }

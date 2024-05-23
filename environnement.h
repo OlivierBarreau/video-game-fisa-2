@@ -4,7 +4,6 @@
 #include "liste.h"
 #include "background.h"
 #include "vaisseau.h"
-#include "graphic.h"
 
 typedef struct environnement
 {
@@ -15,13 +14,12 @@ typedef struct environnement
 
 extern Environnement *environnement_create(char *fond_img_path, char **ast_img_path,
                                            Vaisseau *vaisseau, int long_fenetre, int haut_fenetre,
-                                           int nb_asteroid, double *vit_rot_inter, int *vitesse_inter,
-                                           Graphic *graphic);
+                                           int nb_asteroid, double *vit_rot_inter, int *vitesse_inter);
 
 /*Supprimer les éléments de l'environnement et l'environnement*/
 extern Environnement *environnement_delete(Environnement *env);
 
 extern void environnement_update(Environnement *env, char **png, int long_fenetre,
-                                 int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Graphic *graphic);
+                                 int haut_fenetre, double *vit_rot_inter, int *vitesse_inter);
 
 #endif

@@ -8,7 +8,7 @@
 /*Créer un environnement*/
 Environnement *environnement_create(char *fond_img_path, char **ast_img_path,
                                     Vaisseau *vaisseau, int long_fenetre, int haut_fenetre,
-                                    int nb_asteroid, double *vit_rot_inter, int *vitesse_inter, Graphic *graphic)
+                                    int nb_asteroid, double *vit_rot_inter, int *vitesse_inter)
 {
     Environnement *env = calloc(1, sizeof(Environnement));
     if (env)
@@ -20,7 +20,7 @@ Environnement *environnement_create(char *fond_img_path, char **ast_img_path,
 
         // Asteroid
         Liste astes = create_asteroid_liste(nb_asteroid, ast_img_path, vaisseau, long_fenetre,
-                                            haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
+                                            haut_fenetre, vit_rot_inter, vitesse_inter);
         if (astes)
         {
             env->asteroids = astes;
@@ -44,11 +44,11 @@ Environnement *environnement_delete(Environnement *env)
 }
 
 void environnement_update(Environnement *env, char **png, int long_fenetre,
-                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Graphic *graphic)
+                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
 {
     if (env)
     {
         env->asteroids = asteroid_liste_update(env->asteroids, env->nb_asteroid, png, long_fenetre,
-                                               haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
+                                               haut_fenetre, vit_rot_inter, vitesse_inter);
     }
 }
