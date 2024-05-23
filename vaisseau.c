@@ -95,7 +95,7 @@ void delete_vaisseau(Vaisseau *v)
 
 Direction_arrow *create_direction_arrow()
 {
-    Direction_arrow *d = malloc(sizeof(Direction_arrow));
+    Direction_arrow *d = calloc(1, sizeof(Direction_arrow));
     if (d == NULL)
     {
         fprintf(stderr, "Erreur lors de l'allocation de mémoire pour la direction_arrow\n");

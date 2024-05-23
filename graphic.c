@@ -64,7 +64,7 @@ void environnement_draw(Environnement *env, Graphic *graphic)
     ast_liste_draw(ast_liste, graphic);
 }
 
-void ast_liste_draw(Liste asteroids, Graphic *graphic)
+void update_aste_rec_table(Liste asteroids, Graphic *graphic)
 {
     if (!graphic->ast_tab)
     {
@@ -74,7 +74,11 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
     {
         updateTab(asteroids, graphic->ast_tab);
     }
+}
 
+void ast_liste_draw(Liste asteroids, Graphic *graphic)
+{
+    update_aste_rec_table(asteroids, graphic);
     int cmpt = 0;
     Liste ast_tmp = asteroids;
     while (ast_tmp)
@@ -86,17 +90,18 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
             double y = ast->mouv->posY;
             // int taille = ast->taille;
             double angle = ast->mouv->angle;
+            int texture_id = ast->texture_id;
 
             graphic->ast_tab[cmpt].x = x;
             graphic->ast_tab[cmpt].y = y;
 
-            if (SDL_RenderCopyEx(graphic->renderer, ast->ast_texture, NULL, &graphic->ast_tab[cmpt], angle, NULL,
+            if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, NULL,
                                  SDL_FLIP_NONE) != 0)
             {
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
+            // printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
@@ -151,4 +156,44 @@ void updateTab(Liste asteroids, SDL_Rect *tab)
         }
         asteroids = asteroids->next;
     }
+}
+
+SDL_Texture **ast_texture_create(Graphic *graphic, char *png[], int length)
+{
+    SDL_Surface *picture = NULL;
+    SDL_Texture *texture = NULL;
+    SDL_Texture **tab_textures = calloc(length, 8);
+    for (int i = 0; i < length; i++)
+    {
+
+        char *fullpath = calloc(23, sizeof(char));
+        strcpy(fullpath, "./images/");
+        strcat(fullpath, png[i]);
+        picture = IMG_Load(fullpath);
+        if (picture)
+        {
+            texture = SDL_CreateTextureFromSurface(graphic->renderer, picture);
+            if (texture == NULL)
+            {
+                SDL_Log("ERREUR > %s\n", SDL_GetError());
+                exit(EXIT_FAILURE);
+            }
+            tab_textures[i] = texture;
+            SDL_FreeSurface(picture);
+        }
+        else if (picture == NULL)
+        {
+            SDL_Log("ERREUR > %s\n", SDL_GetError());
+            exit(EXIT_FAILURE);
+        }
+        free(fullpath);
+    }
+
+    return tab_textures;
+}
+
+void set_graphic_ast_textures(Graphic *graphic, char *png[])
+{
+    int taille = 6;
+    graphic->ast_textures = ast_texture_create(graphic, png, taille);
 }

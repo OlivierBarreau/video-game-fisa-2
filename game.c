@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
     SDL_Texture *monImage2 = SDL_CreateTextureFromSurface(graphic->renderer, image2); // La texture monImage contient maintenant l'image importée
 
     SDL_FreeSurface(image2);
-    printf("test\n");
+
     // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
     // Create a ship, keyboard state, and direction arrow
@@ -59,10 +59,11 @@ int main(int argc, char *argv[])
     char *fond_img_path = "";
     char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
                             "asteroid_5.png", "asteroid_6.png"};
+    set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
     env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre,
-                               haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter, graphic);
+                               haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
 
     float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
 
@@ -78,6 +79,7 @@ int main(int argc, char *argv[])
 
     // Boucle principale
     int running = 1;
+
     while (running)
     {
         // Gestion des événements
@@ -128,7 +130,7 @@ int main(int argc, char *argv[])
         }
 
         // Update the ship's position before drawing
-        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
+        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
 
@@ -164,11 +166,10 @@ int main(int argc, char *argv[])
         update_bullets(deltaTime, bullets);
         draw_bullets(graphic->renderer, bullets);
 
-        ast_liste_draw(env->asteroids, graphic);
+        environnement_draw(env, graphic);
 
         // Update the screen with everything that's been drawn
         SDL_RenderPresent(graphic->renderer);
-
         // Delay to limit frame rate
         SDL_Delay(16);
     }
