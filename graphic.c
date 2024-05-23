@@ -94,6 +94,8 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
 
             graphic->ast_tab[cmpt].x = x;
             graphic->ast_tab[cmpt].y = y;
+            printf("%f\n", graphic->ast_tab[cmpt].w);
+            // ast->taille = graphic->ast_tab[cmpt].w / 2;
 
             if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, NULL,
                                  SDL_FLIP_NONE) != 0)
@@ -101,7 +103,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
+            // printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
@@ -200,8 +202,10 @@ void set_graphic_ast_textures(Graphic *graphic, char *png[])
 void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
 {
     SDL_Rect shipRect;
-    shipRect.w = 128; // Ship width
-    shipRect.h = 128; // Ship height
+    shipRect.w = 115 / 2; // Ship width
+    shipRect.h = 157 / 2; // Ship height
+
+    // ship->taille = shipRect.w / 2;
 
     // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
     double angleInDegrees = ship->mouv->angle * (180.0 / 3.14);
