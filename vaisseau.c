@@ -1,7 +1,6 @@
 #include "vaisseau.h"
 #include "tool_box.h"
 #include "mouvement.h"
-#include "asteroid.h"
 
 Vaisseau *create_vaisseau()
 {
@@ -128,27 +127,4 @@ void update_direction_arrow(Direction_arrow *d, Vaisseau *v)
         // Otherwise, update the arrow's angle to match the speed direction
         d->angle = atan2(-v->mouv->speedY, v->mouv->speedX);
     }
-}
-
-int check_collision(Vaisseau *v, Liste asteroids)
-{
-    while (asteroids)
-    {
-        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
-        float posxV = v->mouv->posX;
-        float posxA = ((Asteroid *)asteroids->object)->mouv->posX;
-        float posyV = v->mouv->posY;
-        float posyA = ((Asteroid *)asteroids->object)->mouv->posY;
-        float l = sqrt(pow(posxV - posxA, 2) + pow(posyV - posyA, 2));
-        printf("dist : %f\n", l);
-        printf("taille ast : %f\n", ast_tmp->taille);
-        printf("taille v : %f\n", v->taille);
-        printf("taille sum : %f\n", v->taille + ast_tmp->taille);
-        if (l < v->taille + ast_tmp->taille / 2)
-        {
-            return true;
-        }
-        asteroids = asteroids->next;
-    }
-    return false;
 }
