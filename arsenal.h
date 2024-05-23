@@ -2,6 +2,7 @@
 #define ARSENAL_H
 #include <SDL2/SDL.h>
 #include "vaisseau.h"
+#include "asteroid.h"
 
 typedef struct projectile
 {
@@ -71,8 +72,9 @@ extern void draw_bullets(SDL_Renderer *renderer, Bullet **bullets);
 // Cleanup all bullets
 extern void cleanup_bullets(Bullet **bullets);
 
-//handle projectiles
-extern void handle_bullet_firing(Clavier* keyboard, Vaisseau* ship, SDL_Renderer* renderer, Bullet **bullets);
+// handle projectiles
+extern void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Bullet **bullets);
 
+extern int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bullet **bullets);
 
 #endif // ARSENAL_H

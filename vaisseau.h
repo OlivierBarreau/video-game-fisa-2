@@ -25,6 +25,5 @@ void delete_vaisseau(Vaisseau *v);
 
 extern Direction_arrow *create_direction_arrow();
 extern void update_direction_arrow(Direction_arrow *d, Vaisseau *v);
-extern int check_collision(Vaisseau *v, Liste asteroids);
 
 #endif // VAISSEAU_H

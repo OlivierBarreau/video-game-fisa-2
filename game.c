@@ -136,7 +136,7 @@ int main(int argc, char *argv[])
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
 
         window_refresh(graphic);
-        if (check_collision(ship, env->asteroids))
+        if (check_collision(ship, env->asteroids, projectiles, bullets))
         {
             printf("game over");
             break;
