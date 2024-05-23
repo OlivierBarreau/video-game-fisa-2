@@ -41,6 +41,21 @@ controlleur.o : controlleur.c controlleur.h
 run:
 	./game
 
+install:
+	sudo apt update
+#	SDL
+	sudo apt install libsdl2-dev
+#	SDL_Image
+	sudo apt install libsdl2-image-dev
+#	SDL_mixer
+	sudo apt install libsdl2-mixer-dev
+
+uninstall:
+	sudo apt remove libsdl2-dev
+	sudo apt remove libsdl2-image-dev
+	sudo apt remove libsdl2-mixer-dev
+	sudo apt autoremove
+
 clean: 
 	rm -f *.o
 
