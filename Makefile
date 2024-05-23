@@ -2,7 +2,7 @@ CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
 game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o -lSDL2 -lSDL2_image -lm -o game
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o -lSDL2 -lSDL2_mixer -lSDL2_image -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
 
 game.o: game.c
