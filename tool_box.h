@@ -15,9 +15,10 @@
 #define COOLDOWN 3         // cooldown in seconds
 #define MISSILE_LIFETIME 6 // lifetime of a projectile in seconds
 #define MAX_MISSILE 5      // Maximum number of projectiles
+#define missile_acceleration 1000.0f
 
 #define max_bullets 100
-#define bullets_cooldown 0.5
+#define bullets_cooldown 0.1
 #define bullets_speed 500.0f
 
 #define window_Hight 800
