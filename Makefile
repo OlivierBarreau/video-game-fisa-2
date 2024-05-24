@@ -1,8 +1,8 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o -lSDL2 -lSDL2_mixer -lSDL2_image -lm -o game
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
 
 game.o: game.c
@@ -37,6 +37,9 @@ tool_box.o : tool_box.c tool_box.h
 
 controlleur.o : controlleur.c controlleur.h
 	$(CC) $(CFLAGS) -c controlleur.c `sdl2-config --cflags --libs`
+
+camera.o : camera.c camera.h
+	$(CC) $(CFLAGS) -c camera.c `sdl2-config --cflags --libs`
 
 run:
 	./game
