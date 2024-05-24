@@ -14,6 +14,7 @@ Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic 
     Camera *camera = calloc(1, sizeof(Camera));
     camera->env = set_env_offset(vaisseau, environnement, graphic);
     camera->vaisseau = set_vaisseau_offset(vaisseau, graphic);
+
     return camera;
 }
 
@@ -25,11 +26,15 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
      Environnement *env_camera = calloc(1, sizeof(Environnement));
 
      Liste asteroids = environnement->asteroids;
+     int i = 0;
 
-     while(asteroids)
+     while(i != 10)
      {
         
         Asteroid *asteroid_camera = calloc(1, sizeof(Asteroid));
+        asteroid_camera->mouv = calloc(1, sizeof(Mouvement));
+        
+
         set_mouvement_offset(asteroid_camera->mouv, ((Asteroid *)asteroids->object)->mouv, vaisseau, graphic);
         asteroid_camera->dommage = ((Asteroid *)asteroids->object)->dommage;
         asteroid_camera->taille = ((Asteroid *)asteroids->object)->taille;
@@ -39,6 +44,7 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
 
         liste_insert(asteroid_camera, env_camera->asteroids);
         asteroids = asteroids->next;
+        i++;
      }
 
 
@@ -52,9 +58,11 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
 
 Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 {
+
     Vaisseau *vaisseau_camera = calloc(1, sizeof(Vaisseau));
     float center_x = graphic->long_fenetre/2;
     float center_y = graphic->haut_fenetre/2;
+    vaisseau_camera->mouv = calloc(1, sizeof(Mouvement));
     vaisseau_camera->mouv->posX = center_x;
     vaisseau_camera->mouv->posY = center_y;
 
@@ -96,5 +104,20 @@ void set_mouvement_offset(Mouvement *object_camera, Mouvement *object,Vaisseau *
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic)
 {
     camera->env = set_env_offset(vaisseau, environnement, graphic);
-    camera->vaisseau = set_vaisseau_offset(vaisseau, graphic);
+}
+
+void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
+{
+    float center_x = graphic->long_fenetre/2;
+    float center_y = graphic->haut_fenetre/2;
+    vaisseau->mouv->posX = center_x;
+    vaisseau->mouv->posY = center_y;
+}
+
+
+void delete_camera(Camera *camera)
+{
+    delete_vaisseau(camera->vaisseau);
+    environnement_delete(camera->env);
+    free(camera);
 }

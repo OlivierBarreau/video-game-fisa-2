@@ -16,6 +16,7 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
 Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic);
 void set_mouvement_offset(Mouvement *object_camera, Mouvement *object,Vaisseau *vaisseau, Graphic *graphic);
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic);
+void delete_camera(Camera *camera);
 
 
 #endif
