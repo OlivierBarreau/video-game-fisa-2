@@ -72,7 +72,7 @@ void update_aste_rec_table(Liste asteroids, Graphic *graphic)
     }
     else
     {
-        updateTab(asteroids, graphic->ast_tab);
+        update_rect_table(asteroids, graphic->ast_tab);
     }
 }
 
@@ -94,8 +94,6 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
 
             graphic->ast_tab[cmpt].x = x;
             graphic->ast_tab[cmpt].y = y;
-            printf("%f\n", graphic->ast_tab[cmpt].w);
-            // ast->taille = graphic->ast_tab[cmpt].w / 2;
 
             if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, NULL,
                                  SDL_FLIP_NONE) != 0)
@@ -139,7 +137,7 @@ SDL_Rect *create_rect_table(Liste asteroids)
     return tab;
 }
 
-void updateTab(Liste asteroids, SDL_Rect *tab)
+void update_rect_table(Liste asteroids, SDL_Rect *tab)
 {
     int nb_asteroid = liste_length(asteroids);
     tab = realloc(tab, nb_asteroid * sizeof(SDL_Rect));

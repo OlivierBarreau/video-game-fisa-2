@@ -17,6 +17,7 @@ typedef struct projectile
 
     int masse;
     int taille;
+    int fire_power;
 
     SDL_Texture *texture;
 } Projectile;
@@ -35,6 +36,7 @@ typedef struct bullet
 
     int masse;
     int taille;
+    int fire_power;
 
     SDL_Texture *texture;
 } Bullet;

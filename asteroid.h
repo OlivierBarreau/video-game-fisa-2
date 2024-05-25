@@ -15,10 +15,11 @@ typedef struct asteroid
     Mouvement *mouv;
     int masse;
     int texture_id;
+    int live_point;
 } Asteroid;
 
 /*Créer une instance de type Asteroid*/
-extern Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, int texture_id);
+extern Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, int texture_id, int live_point);
 
 /*Créer aléatoirement une liste d'instance de type Astéroid*/
 extern Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisseau,

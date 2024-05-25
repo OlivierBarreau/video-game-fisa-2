@@ -9,6 +9,8 @@ typedef struct vaisseau
     Mouvement *mouv;
     int masse;
     int taille;
+    float Thrust;
+    float Angular_thrust;
 } Vaisseau;
 
 typedef struct direction_arrow

@@ -2,7 +2,7 @@
 #include <stdio.h>
 
 /*Créer une case*/
-Case *case_create(Element obj, Liste previous, Liste next)
+Case *create_case(Element obj, Liste previous, Liste next)
 {
     Case *ca = calloc(1, sizeof(Case));
     if (!ca)
@@ -17,7 +17,7 @@ Case *case_create(Element obj, Liste previous, Liste next)
  * We can not free the object because it has his own delete
  *function to desallocate all his variable before
  */
-Case *case_delete(Case *unecase)
+Case *delete_case(Case *unecase)
 {
     Case *c = (Case *)NULL;
     if (unecase)
@@ -33,7 +33,7 @@ Case *case_delete(Case *unecase)
     Renvoie le pointeur de cette case qui est considéré comme une liste*/
 Liste liste_create()
 {
-    Liste l = case_create(NULL, (Case *)NULL, (Case *)NULL);
+    Liste l = create_case(NULL, (Case *)NULL, (Case *)NULL);
     return l;
 }
 
@@ -108,12 +108,12 @@ Element get_liste_object(Liste l)
 }
 
 /*Supprime la case et renvoie le pointeur de la prochaine case*/
-Liste liste_delete_case(Liste liste)
+Liste delete_liste_case(Liste liste)
 {
     if (liste)
     {
         Liste next = liste->next;
-        case_delete(liste);
+        delete_case(liste);
         return next;
     }
     return liste;
@@ -122,7 +122,7 @@ Liste liste_delete_case(Liste liste)
 /*Supprime la liste
     - Se positionne en tête de liste
     - Supprime une à une les cases de la liste*/
-Liste liste_delete(Liste liste)
+Liste delete_liste(Liste liste)
 {
     if (liste)
     {
@@ -130,7 +130,7 @@ Liste liste_delete(Liste liste)
 
         while (liste)
         {
-            liste = liste_delete_case(liste);
+            liste = delete_liste_case(liste);
         }
     }
     return (Case *)NULL;
@@ -142,7 +142,7 @@ Liste liste_delete(Liste liste)
     - Instanciation de la variable object de la case avec le pointeur de l'objet
     - Renvoie le pointeur de la première case de la liste
 */
-Liste liste_insert(Element objet, Liste liste)
+Liste insert_liste(Element objet, Liste liste)
 {
     Liste l = liste_create();
 
