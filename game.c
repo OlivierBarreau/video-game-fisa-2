@@ -22,7 +22,6 @@ int main(int argc, char *argv[])
     Controlleur *controlleur = NULL;
     Direction_arrow *arrow = NULL;
     SDL_Event event;
-    
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
@@ -79,24 +78,25 @@ int main(int argc, char *argv[])
     arrowRect.w = 30;  // Arrow width
     arrowRect.h = 150; // Arrow height
 
-
     Mix_AllocateChannels(10); // Allouer 3 canaux
     int channel = 1;
 
-    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0) {
+    if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
+    {
         printf("Erreur d'initialisation de SDL_mixer : %s\n", Mix_GetError());
     }
 
     // Charge la musique de fond
     Mix_Chunk *bg_sound = Mix_LoadWAV("interstellar.wav");
-    if (!bg_sound) {
+    if (!bg_sound)
+    {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
 
     Mix_PlayChannel(0, bg_sound, 2);
     Mix_Volume(0, MIX_MAX_VOLUME);
 
-        // Charger les sons des missiles
+    // Charger les sons des missiles
     Mix_Chunk *missile3 = Mix_LoadWAV("rocket.wav");
     if (!missile3)
     {
@@ -108,7 +108,6 @@ int main(int argc, char *argv[])
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
-
 
     // Boucle principale
     int running = 1;
@@ -133,26 +132,50 @@ int main(int argc, char *argv[])
                     controlleur->clavier->right = 1;
                 if (event.key.keysym.sym == SDLK_SPACE)
                 {
-                // Charger le son du missile (WAV)
-                Mix_PlayChannel(4, missile3, 0);
-                if (channel == 0) channel = 1; 
+                    // Charger le son du missile (WAV)
+                    Mix_PlayChannel(4, missile3, 0);
+                    if (channel == 0)
+                        channel = 1;
                     // Create and add a new projectile if space bar is pressed
                     Projectile *newProjectile = create_projectile(ship, graphic->renderer);
                     if (newProjectile != NULL)
                     {
                         add_projectile(newProjectile, projectiles);
                     }
-            
-                
                 }
 
                 if (event.key.keysym.sym == SDLK_DOWN)
                 {
-                Mix_PlayChannel(2 + (channel % 2), missile2, 0);
-                channel++; // Cycle through channels 1-29
-                controlleur->clavier->down = 1; // Track down key state
-                
+                    Mix_PlayChannel(2 + (channel % 2), missile2, 0);
+                    channel++;                      // Cycle through channels 1-29
+                    controlleur->clavier->down = 1; // Track down key state
                 }
+
+                if (event.key.keysym.sym == SDLK_w)
+                {
+                    // change ship thrust to 50 if 500 and 500 if 50
+                    if (ship->Thrust == 500)
+                    {
+                        ship->Thrust = 50;
+                    }
+                    else
+                    {
+                        ship->Thrust = 500;
+                    }
+                }
+                if (event.key.keysym.sym == SDLK_x)
+                {
+                    // change ship thrust to 6 if 3 and 3 if 6
+                    if (ship->Angular_thrust == 3)
+                    {
+                        ship->Angular_thrust = 6;
+                    }
+                    else
+                    {
+                        ship->Angular_thrust = 3;
+                    }
+                }
+
                 break;
 
             case SDL_KEYUP:
@@ -170,8 +193,6 @@ int main(int argc, char *argv[])
                 break;
             }
         }
-
-
 
         // Update the ship's position before drawing
         environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);

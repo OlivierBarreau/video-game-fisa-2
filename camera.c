@@ -19,12 +19,11 @@ Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic 
     return camera;
 }
 
-
-//Crée le nouvel environnement avec les nouvelles positions des asteroids par rapport
-// à celle du vaisseau centré sur la fenêtre
+// Crée le nouvel environnement avec les nouvelles positions des asteroids par rapport
+//  à celle du vaisseau centré sur la fenêtre
 Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic)
 {
-     Environnement *env_camera = calloc(1, sizeof(Environnement));
+    Environnement *env_camera = calloc(1, sizeof(Environnement));
 
      Liste asteroids = environnement->asteroids;
      env_camera->asteroids =  liste_create();
@@ -44,7 +43,7 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
         asteroid_camera->png = ((Asteroid *)asteroids->object)->png;
         asteroid_camera->masse = ((Asteroid *)asteroids->object)->masse;
 
-        liste_insert(asteroid_camera, env_camera->asteroids); 
+        insert_liste(asteroid_camera, env_camera->asteroids);
         asteroids = asteroids->next;
      }
 
@@ -188,7 +187,7 @@ void set_mouvement_offset(Mouvement *object_camera, Mouvement *object,Vaisseau *
     float center_y = graphic->haut_fenetre/2;
 
 
-    //distance du vaisseau par rapport au centre
+    // distance du vaisseau par rapport au centre
     float vaisseau_offset_x = center_x - vaisseau->mouv->posX;
     float vaisseau_offset_y = center_y - vaisseau->mouv->posY;
     
@@ -229,7 +228,6 @@ void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
     vaisseau->mouv->posX = center_x;
     vaisseau->mouv->posY = center_y;
 }
-
 
 void delete_camera(Camera *camera)
 {

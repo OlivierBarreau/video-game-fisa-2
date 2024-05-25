@@ -19,6 +19,8 @@ Projectile *create_projectile(Vaisseau *v, SDL_Renderer *renderer)
     p->angle = v->mouv->angle;
     p->time_alive = 0;
     p->active = 1; // Mark the projectile as active
+    p->taille = 100;
+    p->fire_power = 4;
 
     // Set the speed of the projectile based on the ship's current speed and angle
     p->speedX = v->mouv->speedX + cos(v->mouv->angle) * MISSILE_SPEED;
@@ -145,6 +147,8 @@ Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer)
     b->angle = v->mouv->angle;
     b->time_alive = 0;
     b->active = 1; // Mark the bullet as active
+    b->taille = 30;
+    b->fire_power = 1;
 
     // Set the speed of the bullet based on the ship's current speed and angle
     b->speedX = v->mouv->speedX + cos(v->mouv->angle) * bullets_speed;
@@ -259,36 +263,59 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
 {
     while (asteroids)
     {
+        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
+        float posxA = ast_tmp->mouv->posX;
+        float posyA = ast_tmp->mouv->posY;
+
         // Projectiles
-        for (int i = 0; i < sizeof(projectiles); i++)
+        for (int i = 0; i < MAX_MISSILE; i++)
         {
-            // take into account the tip of the misile in the colision calculation. Displace the angle by n pixels in the facing direction
-            float posxV = v->mouv->posX + cos(v->mouv->angle) * v->taille;
-            float posxA = ((Projectile *)projectiles)->posX;
-            float posyV = v->mouv->posY - sin(v->mouv->angle) * v->taille;
-            float posyA = ((Projectile *)projectiles)->posY;
-            float l = sqrt(pow(posxV - posxA, 2) + pow(posyV - posyA, 2));
-            if (l < v->taille)
+            Projectile *p = projectiles[i];
+            if (p == NULL || !p->active)
             {
-                asteroid_destroy(asteroids);
-                projectiles[i]->time_alive = 999;
+                continue;
+            }
+
+            float posxM = p->posX;
+            float posyM = p->posY;
+            float l = sqrt(pow(posxM - posxA, 2) + pow(posyM - posyA, 2));
+
+            if (l < ast_tmp->taille + p->taille / 2)
+            {
+                ast_tmp->live_point -= p->fire_power;
+                p->time_alive = 999;
             }
         }
-        // bullets
-        // for (int i = 0; i < sizeof(bullets); i++)
-        // {
-        // }
 
-        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
+        // bullets
+        for (int i = 0; i < max_bullets; i++)
+        {
+            Bullet *b = bullets[i];
+            if (b == NULL || !b->active)
+            {
+                continue;
+            }
+
+            float posxM = b->posX;
+            float posyM = b->posY;
+            float l = sqrt(pow(posxM - posxA, 2) + pow(posyM - posyA, 2));
+
+            if (l < ast_tmp->taille + b->taille / 2)
+            {
+                ast_tmp->live_point -= b->fire_power;
+                b->time_alive = 999;
+            }
+        }
+
         float posxV = v->mouv->posX;
-        float posxA = ((Asteroid *)asteroids->object)->mouv->posX;
+        // float posxA = ((Asteroid *)asteroids->object)->mouv->posX;
         float posyV = v->mouv->posY;
-        float posyA = ((Asteroid *)asteroids->object)->mouv->posY;
+        // float posyA = ((Asteroid *)asteroids->object)->mouv->posY;
         float l = sqrt(pow(posxV - posxA, 2) + pow(posyV - posyA, 2));
-        printf("dist : %f\n", l);
-        printf("taille ast : %f\n", ast_tmp->taille);
-        printf("taille v : %f\n", v->taille);
-        printf("taille sum : %f\n", v->taille + ast_tmp->taille);
+        // printf("dist : %f\n", l);
+        // printf("taille ast : %f\n", ast_tmp->taille);
+        // printf("taille v : %f\n", v->taille);
+        // printf("taille sum : %f\n", v->taille + ast_tmp->taille);
         if (l < v->taille + ast_tmp->taille / 2)
         {
             return true;

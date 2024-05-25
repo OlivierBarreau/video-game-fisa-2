@@ -19,16 +19,16 @@ typedef Case *Liste;
 Element get_liste_object(Liste liste);
 
 /*Créer une case de la liste*/
-extern Case *case_create(Element el, Liste previous, Liste next);
+extern Case *create_case(Element el, Liste previous, Liste next);
 
 /*Supprimer la case*/
-extern Case *case_delete(Case *unecase);
+extern Case *delete_case(Case *unecase);
 
 /*Créer la liste*/
 extern Liste liste_create();
 
 /*Insérer dans la liste*/
-extern Liste liste_insert(Element objet, Liste liste);
+extern Liste insert_liste(Element objet, Liste liste);
 
 /*Renvoie la case précédente de la liste*/
 extern Liste liste_previous(Liste liste);
@@ -37,7 +37,7 @@ extern Liste liste_previous(Liste liste);
 extern Liste liste_next(Liste liste);
 
 /*Supprimer la liste*/
-extern Liste liste_delete(Liste liste);
+extern Liste delete_liste(Liste liste);
 
 extern Liste liste_head(Liste liste);
 
@@ -45,6 +45,6 @@ extern Liste liste_tail(Liste liste);
 
 extern int liste_length(Liste liste);
 
-extern Liste liste_delete_case(Liste liste);
+extern Liste delete_liste_case(Liste liste);
 
 #endif

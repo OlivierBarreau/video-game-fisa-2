@@ -37,7 +37,7 @@ Mouvement *create_a_mouvement(double posX, double posY, double direction, double
     return de;
 }
 
-Mouvement *mouvement_delete(Mouvement *mouv)
+Mouvement *delete_mouvement(Mouvement *mouv)
 {
     if (mouv)
     {
@@ -51,7 +51,7 @@ Mouvement *mouvement_delete(Mouvement *mouv)
     return (Mouvement *)NULL;
 }
 
-void mouvement_update(Mouvement *mouv)
+void update_mouvement(Mouvement *mouv)
 {
     double temps = 0.050; // secondes
     if (mouv)

@@ -21,7 +21,7 @@ extern void graphic_delete(Graphic *graphic);
 extern void rectangle_draw(SDL_Renderer *renderer, int squareX, int squareY, int square_w, int square_h);
 extern void window_refresh(Graphic *graphic);
 extern void ast_liste_draw(Liste asteroids, Graphic *graphic);
-extern void updateTab(Liste asteroids, SDL_Rect *tab);
+extern void update_rect_table(Liste asteroids, SDL_Rect *tab);
 extern SDL_Rect *create_rect_table(Liste asteroids);
 
 #endif // AFFICHAGE_H

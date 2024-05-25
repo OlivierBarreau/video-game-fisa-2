@@ -33,7 +33,7 @@ Background *background_delete(Background *background)
         if (background->image_path)
             free(background->image_path);
         if (background->mouv)
-            mouvement_delete(background->mouv);
+            delete_mouvement(background->mouv);
         free(background);
     }
     return (Background *)NULL;
