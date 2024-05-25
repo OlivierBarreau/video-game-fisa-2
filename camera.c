@@ -27,7 +27,7 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
      Environnement *env_camera = calloc(1, sizeof(Environnement));
 
      Liste asteroids = environnement->asteroids;
-
+     env_camera->asteroids =  liste_create();
 
      while(asteroids)
      {
@@ -44,15 +44,15 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
         asteroid_camera->png = ((Asteroid *)asteroids->object)->png;
         asteroid_camera->masse = ((Asteroid *)asteroids->object)->masse;
 
-        liste_insert(asteroid_camera, env_camera->asteroids);
+        liste_insert(asteroid_camera, env_camera->asteroids); 
         asteroids = asteroids->next;
      }
 
 
      env_camera->fond = environnement->fond;
      env_camera->nb_asteroid = environnement->nb_asteroid;
-     env_camera->asteroids = environnement->asteroids;
-     
+   
+    
      return env_camera;
 
 }
@@ -234,7 +234,6 @@ void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 void delete_camera(Camera *camera)
 {
     delete_vaisseau(camera->vaisseau);
-    environnement_delete(camera->env);
     free(camera);
 }
 
