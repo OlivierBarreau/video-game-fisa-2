@@ -7,6 +7,7 @@
 #include "arsenal.h"
 #include "controlleur.h"
 #include <SDL_mixer.h>
+#include "camera.h"
 
 int main(int argc, char *argv[])
 {
@@ -22,6 +23,9 @@ int main(int argc, char *argv[])
     Controlleur *controlleur = NULL;
     Direction_arrow *arrow = NULL;
     SDL_Event event;
+
+    //mode camera on
+    int mode = 1;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
@@ -108,6 +112,10 @@ int main(int argc, char *argv[])
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
+
+    //Initialisation camera
+    Camera *camera = create_camera(ship, env, graphic, projectiles, bullets);
+
 
     // Boucle principale
     int running = 1;
@@ -198,7 +206,6 @@ int main(int argc, char *argv[])
         environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
-
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
 
         window_refresh(graphic);
@@ -216,9 +223,8 @@ int main(int argc, char *argv[])
         shipRect.x = (int)(ship->mouv->posX) - shipRect.w / 2; // Adjust if the ship's position represents its center
         shipRect.y = (int)(ship->mouv->posY) - shipRect.h / 2; // Adjust accordingly
 
-        // Draw the ship image with correct rotation
-        // Adjust dstRect for ship to center the ship image
-        draw_vaisseau(graphic, monImage, ship);
+
+
 
         // OLD:
         /// SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
@@ -229,19 +235,45 @@ int main(int argc, char *argv[])
         // Adjust dstRect2 for direction arrow to center the arrow image similarly
         // Draw the direction arrow image with correct rotation
         // Adjust dstRect2 for direction arrow to center the arrow image similarly
+       
+
+       
+            // Update and draw projectiles
+        update_projectiles(deltaTime, projectiles);
+        update_bullets(deltaTime, bullets);
+
+       if(mode == 1)
+       {
+         // Draw the ship image with correct rotation
+        // Adjust dstRect for ship to center the ship image
+        //update_camera(camera, ship, env, graphic, projectiles, bullets);
+        update_direction_arrow(arrow, camera->vaisseau);
+        printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
+        update_camera(camera, ship, env, graphic, projectiles, bullets);
+        draw_vaisseau(graphic, monImage, camera->vaisseau);
+        SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
+        SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
+        SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+        draw_projectiles(graphic->renderer, camera->projectiles);
+        draw_bullets(graphic->renderer, camera->bullets);
+        environnement_draw(camera->env, graphic);
+   
+       }
+       else{
+        // Draw the ship image with correct rotation
+        // Adjust dstRect for ship to center the ship image
+        draw_vaisseau(graphic, monImage, ship);
         SDL_Rect dstRect2 = {(int)(ship->mouv->posX) - arrowRect.w / 2, (int)(ship->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
         SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
         SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
-
-        // Update and draw projectiles
-        update_projectiles(deltaTime, projectiles);
         draw_projectiles(graphic->renderer, projectiles);
-
-        // Update and draw bullets
-        update_bullets(deltaTime, bullets);
         draw_bullets(graphic->renderer, bullets);
-
         environnement_draw(env, graphic);
+        }
+        
+        
+        
+
 
         // Update the screen with everything that's been drawn
         SDL_RenderPresent(graphic->renderer);

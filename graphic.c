@@ -7,7 +7,8 @@
 Graphic *graphic_create(int long_fenetre, int haut_fenetre)
 {
     Graphic *graphic = calloc(1, sizeof(Graphic));
-
+    graphic->long_fenetre = long_fenetre;
+    graphic->haut_fenetre = haut_fenetre;
     // Initialisation de SDL
     if (SDL_Init(SDL_INIT_VIDEO) != 0)
     {
