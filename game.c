@@ -144,6 +144,13 @@ int main(int argc, char *argv[])
                     }
                 }
 
+                if (event.key.keysym.sym == SDLK_DOWN)
+                {
+                    Mix_PlayChannel(2 + (channel % 2), missile2, 0);
+                    channel++;                      // Cycle through channels 1-29
+                    controlleur->clavier->down = 1; // Track down key state
+                }
+
                 if (event.key.keysym.sym == SDLK_w)
                 {
                     // change ship thrust to 50 if 500 and 500 if 50

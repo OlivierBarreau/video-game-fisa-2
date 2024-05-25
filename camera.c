@@ -8,7 +8,6 @@
 #include "graphic.h"
 #include "camera.h"
 
-
 Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic)
 {
     Camera *camera = calloc(1, sizeof(Camera));
@@ -18,22 +17,20 @@ Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic 
     return camera;
 }
 
-
-//Crée le nouvel environnement avec les nouvelles positions des asteroids par rapport
-// à celle du vaisseau centré sur la fenêtre
+// Crée le nouvel environnement avec les nouvelles positions des asteroids par rapport
+//  à celle du vaisseau centré sur la fenêtre
 Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic)
 {
-     Environnement *env_camera = calloc(1, sizeof(Environnement));
+    Environnement *env_camera = calloc(1, sizeof(Environnement));
 
-     Liste asteroids = environnement->asteroids;
-     int i = 0;
+    Liste asteroids = environnement->asteroids;
+    int i = 0;
 
-     while(i != 10)
-     {
-        
+    while (i != 10)
+    {
+
         Asteroid *asteroid_camera = calloc(1, sizeof(Asteroid));
         asteroid_camera->mouv = calloc(1, sizeof(Mouvement));
-        
 
         set_mouvement_offset(asteroid_camera->mouv, ((Asteroid *)asteroids->object)->mouv, vaisseau, graphic);
         asteroid_camera->dommage = ((Asteroid *)asteroids->object)->dommage;
@@ -42,26 +39,24 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
         asteroid_camera->png = ((Asteroid *)asteroids->object)->png;
         asteroid_camera->masse = ((Asteroid *)asteroids->object)->masse;
 
-        liste_insert(asteroid_camera, env_camera->asteroids);
+        insert_liste(asteroid_camera, env_camera->asteroids);
         asteroids = asteroids->next;
         i++;
-     }
+    }
 
+    env_camera->fond = environnement->fond;
+    env_camera->nb_asteroid = environnement->nb_asteroid;
+    env_camera->asteroids = environnement->asteroids;
 
-     env_camera->fond = environnement->fond;
-     env_camera->nb_asteroid = environnement->nb_asteroid;
-     env_camera->asteroids = environnement->asteroids;
-     
-     return env_camera;
-
+    return env_camera;
 }
 
 Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 {
 
     Vaisseau *vaisseau_camera = calloc(1, sizeof(Vaisseau));
-    float center_x = graphic->long_fenetre/2;
-    float center_y = graphic->haut_fenetre/2;
+    float center_x = graphic->long_fenetre / 2;
+    float center_y = graphic->haut_fenetre / 2;
     vaisseau_camera->mouv = calloc(1, sizeof(Mouvement));
     vaisseau_camera->mouv->posX = center_x;
     vaisseau_camera->mouv->posY = center_y;
@@ -72,13 +67,12 @@ Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
     return vaisseau_camera;
 }
 
-
-void set_mouvement_offset(Mouvement *object_camera, Mouvement *object,Vaisseau *vaisseau, Graphic *graphic)
+void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Vaisseau *vaisseau, Graphic *graphic)
 {
-    float center_x = graphic->long_fenetre/2;
-    float center_y = graphic->haut_fenetre/2;
+    float center_x = graphic->long_fenetre / 2;
+    float center_y = graphic->haut_fenetre / 2;
 
-    //distance du vaisseau par rapport au centre
+    // distance du vaisseau par rapport au centre
     float vaisseau_offset_x = center_x - vaisseau->mouv->posX;
     float vaisseau_offset_y = center_y - vaisseau->mouv->posY;
 
@@ -97,9 +91,7 @@ void set_mouvement_offset(Mouvement *object_camera, Mouvement *object,Vaisseau *
     object_camera->direction = object->direction;
     object_camera->vitesse = object->vitesse;
     object_camera->vitesse_rotation = object->vitesse_rotation;
-
-} 
-
+}
 
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic)
 {
@@ -108,12 +100,11 @@ void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnem
 
 void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 {
-    float center_x = graphic->long_fenetre/2;
-    float center_y = graphic->haut_fenetre/2;
+    float center_x = graphic->long_fenetre / 2;
+    float center_y = graphic->haut_fenetre / 2;
     vaisseau->mouv->posX = center_x;
     vaisseau->mouv->posY = center_y;
 }
-
 
 void delete_camera(Camera *camera)
 {
