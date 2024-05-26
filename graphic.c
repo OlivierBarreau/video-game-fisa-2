@@ -236,7 +236,7 @@ SDL_Texture **create_ast_textures(Graphic *graphic, char *png[], int length)
 
 void set_graphic_ast_textures(Graphic *graphic, char *png[])
 {
-    int taille = 6;
+    int taille = 5;
     graphic->ast_textures = create_ast_textures(graphic, png, taille);
 }
 

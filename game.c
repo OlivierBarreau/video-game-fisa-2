@@ -60,8 +60,8 @@ int main(void)
 
     int nb_asteroid = 10;
     char *fond_img_path = "";
-    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
-                            "asteroid_5.png", "asteroid_6.png"};
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
+                            "asteroid_5.png"};
     set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
