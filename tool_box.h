@@ -14,14 +14,16 @@
 #define MISSILE_SPEED 400.0f
 #define COOLDOWN 3         // cooldown in seconds
 #define MISSILE_LIFETIME 6 // lifetime of a projectile in seconds
-#define MAX_MISSILE 5      // Maximum number of projectiles
-#define missile_acceleration 1000.0f
+#define LIFEBAR_LIFETIME 3
+#define MAX_MISSILE 5 // Maximum number of projectiles
+#define MISSILE_ACCELERATION 1000.0f
+#define DELTATIME 0.016f
 
-#define max_bullets 100
-#define bullets_cooldown 0.1
-#define bullets_speed 500.0f
+#define MAX_BULLETS 100
+#define BULLETS_COOLDOWN 0.1
+#define BULLETS_SPEED 500.0f
 
-#define window_Hight 800
-#define window_Width 600
+#define WINDOW_HEIGHT 800
+#define WINDOW_WIDTH 600
 
 #endif // TOOL_BOX_H

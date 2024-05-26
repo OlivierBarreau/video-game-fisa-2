@@ -3,6 +3,7 @@
 #include <time.h>
 #include <math.h>
 #include <stdio.h>
+#include "tool_box.h"
 
 #define PI 3.14159265358979323846
 
@@ -13,7 +14,7 @@ double random_double(double min, double max)
 
 /*Création d'un astéroide
     Renvoie le pointeur de l'astéroide*/
-Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, int texture_id, int live_point)
+Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, int texture_id, int life_point)
 {
     Asteroid *asteroid = calloc(1, sizeof(Asteroid));
     asteroid->png = png;
@@ -21,7 +22,9 @@ Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, i
     asteroid->dommage = dommage;
     asteroid->mouv = mouv;
     asteroid->texture_id = texture_id;
-    asteroid->live_point = live_point;
+    asteroid->life_point = life_point;
+    asteroid->show_lifebar = false;
+    asteroid->lifebar_time_alive = 0;
     return asteroid;
 }
 
@@ -54,7 +57,7 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
     double direction = 0;
     int taille_aste = 0;
     double vitesse = 0;
-    int live_point = 0;
+    int life_point = 0;
 
     // Déterminer la direction de l'astéroide en fonction de sa postion
     double direction_inter[2] = {0, 0};
@@ -124,37 +127,37 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
         case 0:
             dommage = 20;
             taille_aste = 20;
-            live_point = 2;
+            life_point = 2;
             break;
 
         case 1:
             dommage = 40;
             taille_aste = 30;
-            live_point = 4;
+            life_point = 4;
             break;
 
         case 2:
             dommage = 60;
             taille_aste = 40;
-            live_point = 6;
+            life_point = 6;
             break;
 
         case 3:
             dommage = 80;
             taille_aste = 50;
-            live_point = 8;
+            life_point = 8;
             break;
         case 4:
             dommage = 100;
             taille_aste = 60;
-            live_point = 10;
+            life_point = 10;
             break;
         }
         aste_png = png[ast_id];
 
         // Asteroid déplacement
         Mouvement *de = create_a_mouvement(x, y, direction, vitesse, vitesse_rot, 0);
-        Asteroid *aste = create_asteroid(aste_png, taille_aste, dommage, de, ast_id, live_point);
+        Asteroid *aste = create_asteroid(aste_png, taille_aste, dommage, de, ast_id, life_point);
         if (de && aste)
         {
             liste = insert_liste(aste, liste);
@@ -183,8 +186,8 @@ Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisseau,
     double x_intervalle[] = {0, long_fenetre};
     double y_intervalle[] = {0, haut_fenetre};
     double space_btw_env = 100;
-    double safezone_inter_x[] = {vaisseau->mouv->posX - vaisseau->taille - space_btw_env, vaisseau->mouv->posX + vaisseau->taille - space_btw_env};
-    double safezone_inter_y[] = {vaisseau->mouv->posY - vaisseau->taille - space_btw_env, vaisseau->mouv->posY + vaisseau->taille - space_btw_env};
+    double safezone_inter_x[] = {vaisseau->mouv->posX - vaisseau->taille - space_btw_env, vaisseau->mouv->posX + vaisseau->taille + space_btw_env};
+    double safezone_inter_y[] = {vaisseau->mouv->posY - vaisseau->taille - space_btw_env, vaisseau->mouv->posY + vaisseau->taille + space_btw_env};
 
     bool is_inside_w = true;
 
@@ -281,6 +284,16 @@ void asteroid_update(Asteroid *asteroid)
 {
     if (asteroid)
     {
+        if (asteroid->show_lifebar)
+        {
+            asteroid->lifebar_time_alive += DELTATIME;
+        }
+        if (asteroid->lifebar_time_alive > LIFEBAR_LIFETIME)
+        {
+            asteroid->show_lifebar = false;
+            asteroid->lifebar_time_alive = 0;
+        }
+
         update_mouvement(asteroid->mouv);
     }
 }
@@ -321,15 +334,15 @@ Liste check_existance(Liste liste)
     {
         Liste head;
         Asteroid *ast = liste->object;
-        double deltaX = /*fabs(*/ ast->mouv->posX /*)*/;
-        double deltaY = /*fabs(*/ ast->mouv->posY /*)*/;
-        if (ast->live_point <= 0)
+        double deltaX = ast->mouv->posX;
+        double deltaY = ast->mouv->posY;
+        if (ast->life_point <= 0)
         {
             head = asteroid_destroy(liste);
             return head;
         }
 
-        if (deltaX < -50 || deltaX > 1350 || deltaY > 700 || deltaY < -50)
+        if (deltaX < -50 || deltaX > 1350 || deltaY > 1000 || deltaY < -50)
         {
             head = asteroid_destroy(liste);
             return head;

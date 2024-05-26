@@ -66,8 +66,8 @@ void update_projectile(Projectile *p, float deltaTime)
     // Update the projectile's position based on its speed
     p->posX += p->speedX * deltaTime;
     p->posY += p->speedY * deltaTime;
-    p->speedX += p->speedX + missile_acceleration * cos(p->angle) * deltaTime;
-    p->speedY += p->speedY - missile_acceleration * sin(p->angle) * deltaTime;
+    p->speedX += p->speedX + MISSILE_ACCELERATION * cos(p->angle) * deltaTime;
+    p->speedY += p->speedY - MISSILE_ACCELERATION * sin(p->angle) * deltaTime;
 
     // Update the projectile's time alive
     p->time_alive += deltaTime;
@@ -84,8 +84,8 @@ void update_projectiles(float deltaTime, Projectile **projectiles)
             projectiles[i]->posY += projectiles[i]->speedY * deltaTime;
 
             // increase projectile speed
-            projectiles[i]->speedX += cos(projectiles[i]->angle) * missile_acceleration * deltaTime;
-            projectiles[i]->speedY -= sin(projectiles[i]->angle) * missile_acceleration * deltaTime;
+            projectiles[i]->speedX += cos(projectiles[i]->angle) * MISSILE_ACCELERATION * deltaTime;
+            projectiles[i]->speedY -= sin(projectiles[i]->angle) * MISSILE_ACCELERATION * deltaTime;
 
             projectiles[i]->time_alive += deltaTime;
             if (projectiles[i]->time_alive >= MISSILE_LIFETIME)
@@ -151,8 +151,8 @@ Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer)
     b->fire_power = 1;
 
     // Set the speed of the bullet based on the ship's current speed and angle
-    b->speedX = v->mouv->speedX + cos(v->mouv->angle) * bullets_speed;
-    b->speedY = v->mouv->speedY - sin(v->mouv->angle) * bullets_speed;
+    b->speedX = v->mouv->speedX + cos(v->mouv->angle) * BULLETS_SPEED;
+    b->speedY = v->mouv->speedY - sin(v->mouv->angle) * BULLETS_SPEED;
 
     // Load the bullet image
     SDL_Surface *tempSurface = SDL_LoadBMP("images/bullet.bmp"); // Ensure this path is correct
@@ -178,7 +178,7 @@ Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer)
 // function to add a new bullet to the array
 void add_bullet(Bullet *b, Bullet **bullets)
 {
-    for (int i = 0; i < max_bullets; i++)
+    for (int i = 0; i < MAX_BULLETS; i++)
     {
         if (bullets[i] == NULL)
         {
@@ -192,7 +192,7 @@ void add_bullet(Bullet *b, Bullet **bullets)
 // Update all active bullets
 void update_bullets(float deltaTime, Bullet **bullets)
 {
-    for (int i = 0; i < max_bullets; i++)
+    for (int i = 0; i < MAX_BULLETS; i++)
     {
         if (bullets[i] != NULL && bullets[i]->active)
         {
@@ -216,7 +216,7 @@ void update_bullets(float deltaTime, Bullet **bullets)
 // Draw all active bullets
 void draw_bullets(SDL_Renderer *renderer, Bullet **bullets)
 {
-    for (int i = 0; i < max_bullets; i++)
+    for (int i = 0; i < MAX_BULLETS; i++)
     {
         if (bullets[i] != NULL && bullets[i]->active)
         {
@@ -229,7 +229,7 @@ void draw_bullets(SDL_Renderer *renderer, Bullet **bullets)
 // Cleanup all bullets
 void cleanup_bullets(Bullet **bullets)
 {
-    for (int i = 0; i < max_bullets; i++)
+    for (int i = 0; i < MAX_BULLETS; i++)
     {
         if (bullets[i] != NULL)
         {
@@ -247,7 +247,7 @@ void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rende
     if (keyboard->down)
     {
         Uint32 currentTime = SDL_GetTicks(); // Get current time in milliseconds
-        if (currentTime - lastBulletTime >= bullets_cooldown * 1000)
+        if (currentTime - lastBulletTime >= BULLETS_COOLDOWN * 1000)
         {
             Bullet *newBullet = create_bullet(ship, renderer);
             if (newBullet != NULL)
@@ -282,13 +282,14 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
 
             if (l < ast_tmp->taille + p->taille / 2)
             {
-                ast_tmp->live_point -= p->fire_power;
+                ast_tmp->life_point -= p->fire_power;
+                ast_tmp->show_lifebar = true;
                 p->time_alive = 999;
             }
         }
 
         // bullets
-        for (int i = 0; i < max_bullets; i++)
+        for (int i = 0; i < MAX_BULLETS; i++)
         {
             Bullet *b = bullets[i];
             if (b == NULL || !b->active)
@@ -302,20 +303,15 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
 
             if (l < ast_tmp->taille + b->taille / 2)
             {
-                ast_tmp->live_point -= b->fire_power;
+                ast_tmp->life_point -= b->fire_power;
+                ast_tmp->show_lifebar = true;
                 b->time_alive = 999;
             }
         }
 
         float posxV = v->mouv->posX;
-        // float posxA = ((Asteroid *)asteroids->object)->mouv->posX;
         float posyV = v->mouv->posY;
-        // float posyA = ((Asteroid *)asteroids->object)->mouv->posY;
         float l = sqrt(pow(posxV - posxA, 2) + pow(posyV - posyA, 2));
-        // printf("dist : %f\n", l);
-        // printf("taille ast : %f\n", ast_tmp->taille);
-        // printf("taille v : %f\n", v->taille);
-        // printf("taille sum : %f\n", v->taille + ast_tmp->taille);
         if (l < v->taille + ast_tmp->taille / 2)
         {
             return true;
