@@ -1,6 +1,67 @@
 #include "controlleur.h"
 #include "tool_box.h"
 
+
+
+
+// void handleEvents_game(bool* quit_pntr, vue *current_view, Controlleur *controlleur) {
+//     while (SDL_PollEvent(&event) != 0) {
+//         if (event.type == SDL_QUIT) {
+//             *quit_pntr = true;
+//         } 
+
+//         else if (current_view->game == 1 && event.type == SDL_KEYDOWN ) {
+//             if (event.key.keysym.sym == SDLK_ESCAPE) {
+//                 current_view->game = 0;
+//                 current_view->pause_menu = 1;
+//             }
+//         }
+
+//         switch (event.type)
+//             {
+//             case SDL_KEYDOWN:
+//                 // Process key down events here...
+//                 if (event.key.keysym.sym == SDLK_UP)
+//                     controlleur->clavier->up = 1;
+//                 if (event.key.keysym.sym == SDLK_LEFT)
+//                     controlleur->clavier->left = 1;
+//                 if (event.key.keysym.sym == SDLK_RIGHT)
+//                     controlleur->clavier->right = 1;
+//                 if (event.key.keysym.sym == SDLK_SPACE)
+//                 {
+//                     // Create and add a new projectile if space bar is pressed
+//                     Projectile *newProjectile = create_projectile(ship, graphic->renderer);
+//                     if (newProjectile != NULL)
+//                     {
+//                         add_projectile(newProjectile, projectiles);
+//                     }
+//                 }
+//                 if (event.key.keysym.sym == SDLK_DOWN)
+//                 {
+//                     // Create and add a new bullet if space bar is pressed
+//                     Bullet *newBullet = create_bullet(ship, graphic->renderer);
+//                     if (newBullet != NULL)
+//                     {
+//                         add_bullet(newBullet, bullets);
+//                     }
+//                 }
+//                 break;
+//             case SDL_KEYUP:
+//                 // Process key up events here...
+//                 if (event.key.keysym.sym == SDLK_UP)
+//                     controlleur->clavier->up = 0;
+//                 if (event.key.keysym.sym == SDLK_LEFT)
+//                     controlleur->clavier->left = 0;
+//                 if (event.key.keysym.sym == SDLK_RIGHT)
+//                     controlleur->clavier->right = 0;
+//                 break;
+//             }
+
+//     }
+// }
+
+
+
 Clavier *create_clavier()
 {
     Clavier *c = malloc(sizeof(Clavier));

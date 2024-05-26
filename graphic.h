@@ -2,7 +2,10 @@
 #define AFFICHAGE_H
 #include <SDL.h>
 #include <SDL_image.h>
+#include <SDL2/SDL_ttf.h>
 #include "liste.h"
+
+
 
 typedef struct graphic
 {
@@ -11,6 +14,7 @@ typedef struct graphic
     int long_fenetre;
     int haut_fenetre;
     SDL_Rect *ast_tab;
+    TTF_Font *font;
     // SDL_Texture *ast_texture;
 } Graphic;
 

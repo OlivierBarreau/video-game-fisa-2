@@ -3,6 +3,7 @@
 #include "mouvement.h"
 #include "tool_box.h"
 
+
 // Function to create and initialize a projectile based on the ship's current state
 Projectile *create_projectile(Vaisseau *v, SDL_Renderer *renderer)
 {

@@ -3,6 +3,8 @@
 #include <SDL2/SDL.h>
 #include "vaisseau.h"
 
+
+
 typedef struct projectile
 {
     float posX;

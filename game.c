@@ -6,10 +6,11 @@
 #include "graphic.h"
 #include "arsenal.h"
 #include "controlleur.h"
+#include "menu.h"
 
 int main(int argc, char *argv[])
 {
-    printf("%d; %s\n", argc, *argv);
+    printf("%d;%s\n", argc, *argv);
 
     srand(time(NULL));
     int long_fenetre = 1350;
@@ -22,11 +23,24 @@ int main(int argc, char *argv[])
     Direction_arrow *arrow = NULL;
     SDL_Event event;
 
+    // TextTexture * textTexture = NULL;
+    SDL_Rect startRect = {100, 100, 60 * 10, 100};
+    SDL_Rect restartRect = {100, 100, 60 * 7, 100};
+    SDL_Rect resumeRect = {100, 100, 60 * 6, 100};
+    SDL_Rect exitRect = {100, 300, 60 * 9, 100};
+    TextTexture * textTextures = NULL;
+    vue * current_view = NULL;
+
+    
+
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
 
     graphic = graphic_create(long_fenetre, haut_fenetre);
-
+    if (!graphic) {
+    printf("Failed to create graphic.\n");
+    return -1;
+}
     SDL_Surface *image = SDL_LoadBMP("images/vaisseau.bmp");
     if (!image)
     {
@@ -34,6 +48,11 @@ int main(int argc, char *argv[])
         return -1;
     }
     SDL_Texture *monImage = SDL_CreateTextureFromSurface(graphic->renderer, image); // La texture monImage contient maintenant l'image importée
+    if (!monImage) {
+    printf("Erreur de création de texture : %s", SDL_GetError());
+    SDL_FreeSurface(image);
+    return -1;
+}
     SDL_FreeSurface(image);                                                         // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
     SDL_Surface *image2 = SDL_LoadBMP("images/direction_arrow.bmp");
@@ -44,16 +63,39 @@ int main(int argc, char *argv[])
     }
 
     SDL_Texture *monImage2 = SDL_CreateTextureFromSurface(graphic->renderer, image2); // La texture monImage contient maintenant l'image importée
-
+if (!monImage2) {
+    printf("Erreur de création de texture : %s", SDL_GetError());
     SDL_FreeSurface(image2);
-    printf("test\n");
+    return -1;
+}
+    SDL_FreeSurface(image2);
     // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
 
     // Create a ship, keyboard state, and direction arrow
-    ship = create_vaisseau(); // Create a ship
-    keyboard = create_clavier();
-    controlleur = create_controlleur(keyboard); // Create a keyboard state
-    arrow = create_direction_arrow();           // Create a direction arrow
+ship = create_vaisseau();
+if (!ship) {
+    printf("Failed to create ship.\n");
+    return -1;
+}
+
+keyboard = create_clavier();
+if (!keyboard) {
+    printf("Failed to create keyboard.\n");
+    return -1;
+}
+
+controlleur = create_controlleur(keyboard);
+if (!controlleur) {
+    printf("Failed to create controlleur.\n");
+    return -1;
+}
+
+arrow = create_direction_arrow();
+if (!arrow) {
+    printf("Failed to create arrow.\n");
+    return -1;
+}
+
 
     int nb_asteroid = 20;
     char *fond_img_path = "";
@@ -61,8 +103,16 @@ int main(int argc, char *argv[])
                             "asteroid_5.png", "asteroid_6.png"};
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
-    env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre,
-                               haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter, graphic);
+env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter, graphic);
+if (!env) {
+    printf("Failed to create environment.\n");
+    return -1;
+}
+    // Load textures...
+    textTextures = load_all_text_texture(graphic);
+
+    // Initialies views
+    current_view = init_views();
 
     float deltaTime = 0.016f; // Time step for the simulation, approximately 60 frames per second
 
@@ -76,18 +126,41 @@ int main(int argc, char *argv[])
     arrowRect.w = 30;  // Arrow width
     arrowRect.h = 150; // Arrow height
 
-    // Boucle principale
-    int running = 1;
-    while (running)
-    {
-        // Gestion des événements
-        while (SDL_PollEvent(&event))
-        {
-            switch (event.type)
+
+    bool is_menu_rendered = false;
+    
+
+    bool quit = false; // Declare quit variable here
+    bool* quit_pntr = &quit;
+
+    while (!quit) {
+        if (current_view -> game == 0){ //si on est dans une des vues du menu
+            handleEvents_menu(quit_pntr, current_view,startRect,exitRect,resumeRect,restartRect); //check event in the main menu
+            if (!is_menu_rendered) {
+                printf("menu is not rendered\n");
+                render_menu(graphic->font, current_view,textTextures,startRect,exitRect,resumeRect,restartRect,graphic->renderer); //render the main menu
+                is_menu_rendered = true;
+            }
+            SDL_Delay(16);
+        }
+        if (current_view -> game == 1){
+            is_menu_rendered = false;
+            // handleEvents_game(quit_pntr, current_view, controlleur);
+            while (SDL_PollEvent(&event) != 0) {
+        if (event.type == SDL_QUIT) {
+            *quit_pntr = true;
+        } 
+
+        else if (current_view->game == 1 && event.type == SDL_KEYDOWN ) {
+            if (event.key.keysym.sym == SDLK_ESCAPE) {
+                current_view->game = 0;
+                current_view->pause_menu = 1;
+                //*quit_pntr = true;
+            }
+        }
+
+        switch (event.type)
             {
-            case SDL_QUIT: // Quitter la fenetre
-                running = 0;
-                break;
             case SDL_KEYDOWN:
                 // Process key down events here...
                 if (event.key.keysym.sym == SDLK_UP)
@@ -125,9 +198,9 @@ int main(int argc, char *argv[])
                     controlleur->clavier->right = 0;
                 break;
             }
-        }
 
-        // Update the ship's position before drawing
+    }
+            // Update the ship's position before drawing
         environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
@@ -171,8 +244,10 @@ int main(int argc, char *argv[])
 
         // Delay to limit frame rate
         SDL_Delay(16);
+        }
     }
 
+    printf("fin prgrm");
     // Cleanup
     delete_vaisseau(ship);
     environnement_delete(env);
@@ -180,6 +255,8 @@ int main(int argc, char *argv[])
     free(arrow);
     cleanup_projectiles(projectiles);
     cleanup_bullets(bullets);
+    destroyTextures(textTextures);
     graphic_delete(graphic);
+    
     return EXIT_SUCCESS;
 }

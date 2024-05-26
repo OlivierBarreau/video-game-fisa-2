@@ -32,6 +32,18 @@ Graphic *graphic_create(int long_fenetre, int haut_fenetre)
         SDL_Quit();
     }
 
+    if (TTF_Init() == -1) { //pour les textes
+        printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError());
+        return false;
+    }
+
+    // Load font
+    graphic->font = TTF_OpenFont("police/slkscr.ttf", 8);
+    if (!graphic->font) {
+        printf("Failed to load font! SDL_ttf Error: %s\n", TTF_GetError());
+        return false;
+    }
+
     return graphic;
 }
 
@@ -96,7 +108,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
+            //printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
