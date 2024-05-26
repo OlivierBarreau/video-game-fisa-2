@@ -1,6 +1,7 @@
 #include "controlleur.h"
 #include "tool_box.h"
 
+// Créer un clavier avec les touches initialisées à 0
 Clavier *create_clavier()
 {
     Clavier *c = calloc(1, sizeof(Clavier));
@@ -19,11 +20,13 @@ Clavier *create_clavier()
     return c;
 }
 
+// Libérer la mémoire allouée pour le clavier
 void delete_clavier(Clavier *c)
 {
     if (c)
         free(c);
 }
+
 
 Controlleur *create_controlleur(Clavier *clavier)
 {

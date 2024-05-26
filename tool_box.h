@@ -10,6 +10,7 @@
 // Define constants for thrust and angular thrust
 #define THRUST 500.0f
 #define ANGULAR_THRUST 3.0f
+#define MAX_SPEED 500.0f
 
 #define MISSILE_SPEED 400.0f
 #define COOLDOWN 3         // cooldown in seconds
