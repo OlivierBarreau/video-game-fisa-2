@@ -178,16 +178,10 @@ if (!env) {
                         add_projectile(newProjectile, projectiles);
                     }
                 }
-                if (event.key.keysym.sym == SDLK_DOWN)
-                {
-                    // Create and add a new bullet if space bar is pressed
-                    Bullet *newBullet = create_bullet(ship, graphic->renderer);
-                    if (newBullet != NULL)
-                    {
-                        add_bullet(newBullet, bullets);
-                    }
-                }
+                if (event.key.keysym.sym == SDLK_DOWN) controlleur->clavier->down = 1; // Track down key state
+
                 break;
+
             case SDL_KEYUP:
                 // Process key up events here...
                 if (event.key.keysym.sym == SDLK_UP)
@@ -196,6 +190,10 @@ if (!env) {
                     controlleur->clavier->left = 0;
                 if (event.key.keysym.sym == SDLK_RIGHT)
                     controlleur->clavier->right = 0;
+                
+                if (event.key.keysym.sym == SDLK_DOWN) 
+                    controlleur->clavier->down = 0; 
+
                 break;
             }
 
@@ -204,6 +202,8 @@ if (!env) {
         environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, graphic);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
+
+        handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
 
         window_refresh(graphic);
 
@@ -217,9 +217,13 @@ if (!env) {
 
         // Draw the ship image with correct rotation
         // Adjust dstRect for ship to center the ship image
-        SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
-        SDL_Point center = {64, 64};                                                               // Rotation center exactly in the middle of dstRect
-        SDL_RenderCopyEx(graphic->renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+        draw_vaisseau(graphic, monImage, ship);
+
+        //OLD:
+        ///SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
+        ///SDL_Point center = {64, 64};                                                               // Rotation center exactly in the middle of dstRect
+        ///SDL_RenderCopyEx(graphic->renderer, monImage, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+
 
         // Draw the direction arrow image with correct rotation
         // Adjust dstRect2 for direction arrow to center the arrow image similarly

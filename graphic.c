@@ -164,3 +164,17 @@ void updateTab(Liste asteroids, SDL_Rect *tab)
         asteroids = asteroids->next;
     }
 }
+
+void draw_vaisseau(Graphic* graphique, SDL_Texture* shipTexture, Vaisseau* ship) {
+    SDL_Rect shipRect;
+    shipRect.w = 128; // Ship width
+    shipRect.h = 128; // Ship height
+
+    // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
+    double angleInDegrees = ship->mouv->angle * (180.0 / 3.14);
+
+    // Set ship rectangle position to be the center of the ship
+    SDL_Rect dstRect = { (int)(ship->mouv->posX) - shipRect.w / 2, (int)(ship->mouv->posY) - shipRect.h / 2, shipRect.w, shipRect.h };
+    SDL_Point center = { shipRect.w / 2, shipRect.h / 2 }; // Rotation center exactly in the middle of dstRect
+    SDL_RenderCopyEx(graphique->renderer, shipTexture, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+}
