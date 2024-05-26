@@ -5,6 +5,40 @@
 #include "environnement.h"
 #include "tool_box.h"
 
+void drawCircle(SDL_Renderer *renderer, double centerX, double centerY, int radius)
+{
+    int x = radius - 1;
+    int y = 0;
+    int dx = 1;
+    int dy = 1;
+    int err = dx - (radius << 1);
+
+    while (x >= y)
+    {
+        SDL_RenderDrawPoint(renderer, centerX + x, centerY + y);
+        SDL_RenderDrawPoint(renderer, centerX + y, centerY + x);
+        SDL_RenderDrawPoint(renderer, centerX - y, centerY + x);
+        SDL_RenderDrawPoint(renderer, centerX - x, centerY + y);
+        SDL_RenderDrawPoint(renderer, centerX - x, centerY - y);
+        SDL_RenderDrawPoint(renderer, centerX - y, centerY - x);
+        SDL_RenderDrawPoint(renderer, centerX + y, centerY - x);
+        SDL_RenderDrawPoint(renderer, centerX + x, centerY - y);
+
+        if (err <= 0)
+        {
+            y++;
+            err += dy;
+            dy += 2;
+        }
+        if (err > 0)
+        {
+            x--;
+            dx += 2;
+            err += dx - (radius << 1);
+        }
+    }
+}
+
 Graphic *create_graphic(int long_fenetre, int haut_fenetre)
 {
     Graphic *graphic = calloc(1, sizeof(Graphic));
@@ -91,25 +125,25 @@ void draw_ast_liste(Liste asteroids, Graphic *graphic)
         {
             double x = ast->mouv->posX;
             double y = ast->mouv->posY;
-            // int taille = ast->taille;
             double angle = ast->mouv->angle;
             int texture_id = ast->texture_id;
 
-            graphic->ast_tab[cmpt].x = x;
-            graphic->ast_tab[cmpt].y = y;
+            graphic->ast_tab[cmpt].x = x - graphic->ast_tab[cmpt].w / 2;
+            graphic->ast_tab[cmpt].y = y - graphic->ast_tab[cmpt].h / 2;
 
             if (ast->show_lifebar)
             {
-                draw_life_bar(graphic->renderer, x, y, ast->taille, ast->life_point);
+                draw_life_bar(graphic->renderer, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, ast->taille, ast->life_point);
             }
 
-            if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, NULL,
+            SDL_Point center = {graphic->ast_tab[cmpt].w / 2, graphic->ast_tab[cmpt].h / 2}; // Rotation center exactly in the middle of dstRect
+
+            if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, &center,
                                  SDL_FLIP_NONE) != 0)
             {
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            // printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
@@ -230,6 +264,5 @@ void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int l
     SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_Rect rect = {x, y - taille / 2, life_point * (bar_w / 10), bar_h};
     SDL_RenderFillRect(renderer, &rect);
-
     draw_rectangle(renderer, x, y - taille / 2, bar_w, bar_h);
 }
