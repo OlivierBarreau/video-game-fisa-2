@@ -8,6 +8,7 @@
 #include "controlleur.h"
 #include <SDL_mixer.h>
 #include "camera.h"
+#include <SDL2/SDL_ttf.h>
 
 int main(int argc, char *argv[])
 {
@@ -25,11 +26,20 @@ int main(int argc, char *argv[])
     SDL_Event event;
 
     //mode camera on
-    int mode = 1;
+    int mode = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
+    TTF_Init();
 
+
+     const char *button_text_on = "Camera On";
+    const char *button_text_off = "Camera Off";
+        TTF_Font *font = TTF_OpenFont("Roboto-Regular.ttf", 24);
+        if (!font)
+        {
+            printf("Erreur de chargement de la police : %s\n", TTF_GetError());
+        }
     graphic = graphic_create(long_fenetre, haut_fenetre);
 
     SDL_Surface *image = SDL_LoadBMP("images/vaisseau.bmp");
@@ -200,6 +210,23 @@ int main(int argc, char *argv[])
 
                 break;
             }
+
+            if (event.type == SDL_MOUSEBUTTONDOWN)
+            {
+                int x, y;
+                SDL_GetMouseState(&x, &y);
+                if (x > 30 && x < 200 && y > 30 && y < 70)
+                {
+                    if (mode == 1)
+                    {
+                        mode = 0;
+                    }
+                    else
+                    {
+                        mode = 1;
+                    }
+                }
+            }
         }
 
         // Update the ship's position before drawing
@@ -241,9 +268,26 @@ int main(int argc, char *argv[])
             // Update and draw projectiles
         update_projectiles(deltaTime, projectiles);
         update_bullets(deltaTime, bullets);
+        
 
+        SDL_Surface *surface_on = TTF_RenderText_Solid(font, button_text_on, (SDL_Color){255, 255, 255, 255});
+        SDL_Texture *texture_on = SDL_CreateTextureFromSurface(graphic->renderer, surface_on);
+
+        SDL_Surface *surface_off = TTF_RenderText_Solid(font, button_text_off, (SDL_Color){255, 255, 255, 255});
+        SDL_Texture *texture_off = SDL_CreateTextureFromSurface(graphic->renderer, surface_off);
+
+
+
+        //i want to draw button text to lock or unlock camera on screen
+        SDL_Rect source = {0, 0, 200, 100};
+        SDL_Rect destination = {50, 50, 200, 100};
+
+        SDL_Rect dstRect_off = {30, 30, surface_off->w, surface_off->h};
+        SDL_Rect dstRect_on = {30, 30, surface_on->w, surface_on->h};
+      
        if(mode == 1)
        {
+              SDL_RenderCopy(graphic->renderer, texture_on, &source, &dstRect_on);
          // Draw the ship image with correct rotation
         // Adjust dstRect for ship to center the ship image
         //update_camera(camera, ship, env, graphic, projectiles, bullets);
@@ -260,6 +304,7 @@ int main(int argc, char *argv[])
    
        }
        else{
+        SDL_RenderCopy(graphic->renderer, texture_off, &source, &dstRect_off);
         // Draw the ship image with correct rotation
         // Adjust dstRect for ship to center the ship image
         draw_vaisseau(graphic, monImage, ship);
@@ -272,9 +317,6 @@ int main(int argc, char *argv[])
         }
         
         
-        
-
-
         // Update the screen with everything that's been drawn
         SDL_RenderPresent(graphic->renderer);
         // Delay to limit frame rate
