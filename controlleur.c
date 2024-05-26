@@ -64,7 +64,7 @@
 
 Clavier *create_clavier()
 {
-    Clavier *c = malloc(sizeof(Clavier));
+    Clavier *c = calloc(1, sizeof(Clavier));
     if (c == NULL)
     {
         fprintf(stderr, "Erreur lors de l'allocation de mémoire pour le clavier\n");

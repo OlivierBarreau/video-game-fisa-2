@@ -15,8 +15,8 @@ Vaisseau *create_vaisseau()
     Mouvement *mouv = calloc(1, sizeof(Mouvement));
     v->mouv = mouv;
     // Initialiser les attributs du vaisseau
-    v->mouv->posX = window_Width / 2;
-    v->mouv->posY = window_Hight / 2;
+    v->mouv->posX = WINDOW_WIDTH / 2;
+    v->mouv->posY = WINDOW_HEIGHT / 2;
     v->mouv->speedX = 0;
     v->mouv->speedY = 0;
     v->mouv->accelerationX = 0;
@@ -28,6 +28,7 @@ Vaisseau *create_vaisseau()
     v->mouv->angularSpeed = 0;
     v->mouv->angle = 0;
     v->masse = 1;
+    v->taille = 136 / 4;
     return v;
 }
 
@@ -95,7 +96,7 @@ void delete_vaisseau(Vaisseau *v)
 
 Direction_arrow *create_direction_arrow()
 {
-    Direction_arrow *d = malloc(sizeof(Direction_arrow));
+    Direction_arrow *d = calloc(1, sizeof(Direction_arrow));
     if (d == NULL)
     {
         fprintf(stderr, "Erreur lors de l'allocation de mémoire pour la direction_arrow\n");
