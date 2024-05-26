@@ -121,7 +121,7 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
         direction = random_double(direction_inter[0], direction_inter[1]);
         char *aste_png;
 
-        int ast_id = rand() % 4;
+        int ast_id = rand() % 5;
         switch (ast_id)
         {
         case 0:

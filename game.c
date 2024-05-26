@@ -9,10 +9,8 @@
 #include <SDL_mixer.h>
 #include "camera.h"
 
-int main(int argc, char *argv[])
+int main(void)
 {
-    printf("%d; %s\n", argc, *argv);
-
     srand(time(NULL));
     int long_fenetre = 1350;
     int haut_fenetre = 700;
@@ -62,8 +60,8 @@ int main(int argc, char *argv[])
 
     int nb_asteroid = 10;
     char *fond_img_path = "";
-    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
-                            "asteroid_5.png", "asteroid_6.png"};
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
+                            "asteroid_5.png"};
     set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
@@ -242,7 +240,7 @@ int main(int argc, char *argv[])
             // Adjust dstRect for ship to center the ship image
             // update_camera(camera, ship, env, graphic, projectiles, bullets);
             update_direction_arrow(arrow, camera->vaisseau);
-            printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
+            // printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
             update_camera(camera, ship, env, graphic, projectiles, bullets);
             draw_vaisseau(graphic, monImage, camera->vaisseau);
             SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship

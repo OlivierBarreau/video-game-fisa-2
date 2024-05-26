@@ -34,9 +34,9 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
         Asteroid *asteroid_camera = calloc(1, sizeof(Asteroid));
         asteroid_camera->mouv = calloc(1, sizeof(Mouvement));
 
-        printf("asteroid->mouv->posX %f\n", ((Asteroid *)asteroids->object)->mouv->posX);
+        // printf("asteroid->mouv->posX %f\n", ((Asteroid *)asteroids->object)->mouv->posX);
         set_mouvement_offset(asteroid_camera->mouv, ((Asteroid *)asteroids->object)->mouv, vaisseau, graphic);
-        printf("asteroid_camera->mouv->posX %f\n", asteroid_camera->mouv->posX);
+        // printf("asteroid_camera->mouv->posX %f\n", asteroid_camera->mouv->posX);
         asteroid_camera->dommage = ((Asteroid *)asteroids->object)->dommage;
         asteroid_camera->taille = ((Asteroid *)asteroids->object)->taille;
         asteroid_camera->texture_id = ((Asteroid *)asteroids->object)->texture_id;
@@ -72,10 +72,10 @@ Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
     vaisseau_camera->mouv->angularAcceleration = vaisseau->mouv->angularAcceleration;
     vaisseau_camera->mouv->angularForce = vaisseau->mouv->angularForce;
     vaisseau_camera->mouv->angularSpeed = vaisseau->mouv->angularSpeed;
-    printf("center_x %f\n", center_x);
-    printf("vaisseau_camera->mouv->posX %f\n", vaisseau_camera->mouv->posX);
-    printf("vaisseau->mouv->posX %f\n", vaisseau->mouv->posX);
-    printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
+    // printf("center_x %f\n", center_x);
+    // printf("vaisseau_camera->mouv->posX %f\n", vaisseau_camera->mouv->posX);
+    // printf("vaisseau->mouv->posX %f\n", vaisseau->mouv->posX);
+    // printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
 
     vaisseau_camera->masse = vaisseau->masse;
     vaisseau_camera->taille = vaisseau->taille;
@@ -101,7 +101,7 @@ Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, Vais
 
     projectile_camera->posX = projectile->posX + vaisseau_offset_x;
     projectile_camera->posY = projectile->posY + vaisseau_offset_y;
-    printf("projectile_camera->posX %f\n", projectile_camera->posX);
+    // printf("projectile_camera->posX %f\n", projectile_camera->posX);
     projectile_camera->texture = projectile->texture;
     projectile_camera->masse = projectile->masse;
     projectile_camera->active = projectile->active;
@@ -227,8 +227,8 @@ void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
 
-    printf("center_x %f\n", center_x);
-    printf("vaisseau->mouv->posX %f\n", vaisseau->mouv->posX);
+    // printf("center_x %f\n", center_x);
+    // printf("vaisseau->mouv->posX %f\n", vaisseau->mouv->posX);
     vaisseau->mouv->posX = center_x;
     vaisseau->mouv->posY = center_y;
 }
