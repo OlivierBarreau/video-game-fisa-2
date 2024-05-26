@@ -15,8 +15,8 @@ Vaisseau *create_vaisseau()
     Mouvement *mouv = calloc(1, sizeof(Mouvement));
     v->mouv = mouv;
     // Initialiser les attributs du vaisseau
-    v->mouv->posX = window_Width / 2;
-    v->mouv->posY = window_Hight / 2;
+    v->mouv->posX = WINDOW_WIDTH / 2;
+    v->mouv->posY = WINDOW_HEIGHT / 2;
     v->mouv->speedX = 0;
     v->mouv->speedY = 0;
     v->mouv->accelerationX = 0;

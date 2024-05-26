@@ -10,10 +10,8 @@
 #include "camera.h"
 #include <SDL2/SDL_ttf.h>
 
-int main(int argc, char *argv[])
+int main(void)
 {
-    printf("%d; %s\n", argc, *argv);
-
     srand(time(NULL));
     int long_fenetre = 1350;
     int haut_fenetre = 700;
@@ -29,7 +27,9 @@ int main(int argc, char *argv[])
     int mode = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
-    Bullet *bullets[max_bullets] = {NULL};         // Array of bullets pointers
+    Bullet *bullets[MAX_BULLETS] = {NULL};         // Array of bullets pointers
+
+        // Array of bullets pointers
     TTF_Init();
 
 
@@ -40,7 +40,7 @@ int main(int argc, char *argv[])
         {
             printf("Erreur de chargement de la police : %s\n", TTF_GetError());
         }
-    graphic = graphic_create(long_fenetre, haut_fenetre);
+     graphic = create_graphic(long_fenetre, haut_fenetre);
 
     SDL_Surface *image = SDL_LoadBMP("images/vaisseau.bmp");
     if (!image)
@@ -72,8 +72,8 @@ int main(int argc, char *argv[])
 
     int nb_asteroid = 10;
     char *fond_img_path = "";
-    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.svg", "asteroid_4.png",
-                            "asteroid_5.png", "asteroid_6.png"};
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
+                            "asteroid_5.png"};
     set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
@@ -101,7 +101,7 @@ int main(int argc, char *argv[])
     }
 
     // Charge la musique de fond
-    Mix_Chunk *bg_sound = Mix_LoadWAV("interstellar.wav");
+    Mix_Chunk *bg_sound = Mix_LoadWAV("sons/interstellar.wav");
     if (!bg_sound)
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
@@ -111,21 +111,20 @@ int main(int argc, char *argv[])
     Mix_Volume(0, MIX_MAX_VOLUME);
 
     // Charger les sons des missiles
-    Mix_Chunk *missile3 = Mix_LoadWAV("rocket.wav");
+    Mix_Chunk *missile3 = Mix_LoadWAV("sons/rocket.wav");
     if (!missile3)
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
 
-    Mix_Chunk *missile2 = Mix_LoadWAV("laser_gun.wav");
+    Mix_Chunk *missile2 = Mix_LoadWAV("sons/laser_gun.wav");
     if (!missile2)
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
 
-    //Initialisation camera
+    // Initialisation camera
     Camera *camera = create_camera(ship, env, graphic, projectiles, bullets);
-
 
     // Boucle principale
     int running = 1;
@@ -235,7 +234,7 @@ int main(int argc, char *argv[])
         update_direction_arrow(arrow, ship);
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
 
-        window_refresh(graphic);
+        refresh_window(graphic);
         if (check_collision(ship, env->asteroids, projectiles, bullets))
         {
             printf("game over");
@@ -243,15 +242,12 @@ int main(int argc, char *argv[])
         }
 
         // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
-        double angleInDegrees = ship->mouv->angle * (180.0 / M_PI);
+        // double angleInDegrees = ship->mouv->angle * (180.0 / M_PI);
         double angleInDegrees2 = arrow->angle * (180.0 / M_PI);
 
         // Set ship rectangle position to be the center of the ship
         shipRect.x = (int)(ship->mouv->posX) - shipRect.w / 2; // Adjust if the ship's position represents its center
         shipRect.y = (int)(ship->mouv->posY) - shipRect.h / 2; // Adjust accordingly
-
-
-
 
         // OLD:
         /// SDL_Rect dstRect = {(int)(ship->mouv->posX) - 64, (int)(ship->mouv->posY) - 64, 128, 128}; // Centering the 128x128 ship image
@@ -262,10 +258,8 @@ int main(int argc, char *argv[])
         // Adjust dstRect2 for direction arrow to center the arrow image similarly
         // Draw the direction arrow image with correct rotation
         // Adjust dstRect2 for direction arrow to center the arrow image similarly
-       
 
-       
-            // Update and draw projectiles
+        // Update and draw projectiles
         update_projectiles(deltaTime, projectiles);
         update_bullets(deltaTime, bullets);
         
@@ -300,7 +294,7 @@ int main(int argc, char *argv[])
         SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
         draw_projectiles(graphic->renderer, camera->projectiles);
         draw_bullets(graphic->renderer, camera->bullets);
-        environnement_draw(camera->env, graphic);
+           draw_environnement(camera->env, graphic);
    
        }
        else{
@@ -313,7 +307,7 @@ int main(int argc, char *argv[])
         SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
         draw_projectiles(graphic->renderer, projectiles);
         draw_bullets(graphic->renderer, bullets);
-        environnement_draw(env, graphic);
+        draw_environnement(env, graphic);
         }
         
         
@@ -330,7 +324,7 @@ int main(int argc, char *argv[])
     free(arrow);
     cleanup_projectiles(projectiles);
     cleanup_bullets(bullets);
-    graphic_delete(graphic);
+    delete_graphic(graphic);
     Mix_FreeChunk(missile3);
     Mix_FreeChunk(missile2);
     Mix_FreeChunk(bg_sound);

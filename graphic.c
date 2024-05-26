@@ -3,12 +3,48 @@
 #include "graphic.h"
 #include "asteroid.h"
 #include "environnement.h"
+#include "tool_box.h"
 
-Graphic *graphic_create(int long_fenetre, int haut_fenetre)
+void drawCircle(SDL_Renderer *renderer, double centerX, double centerY, int radius)
+{
+    int x = radius - 1;
+    int y = 0;
+    int dx = 1;
+    int dy = 1;
+    int err = dx - (radius << 1);
+
+    while (x >= y)
+    {
+        SDL_RenderDrawPoint(renderer, centerX + x, centerY + y);
+        SDL_RenderDrawPoint(renderer, centerX + y, centerY + x);
+        SDL_RenderDrawPoint(renderer, centerX - y, centerY + x);
+        SDL_RenderDrawPoint(renderer, centerX - x, centerY + y);
+        SDL_RenderDrawPoint(renderer, centerX - x, centerY - y);
+        SDL_RenderDrawPoint(renderer, centerX - y, centerY - x);
+        SDL_RenderDrawPoint(renderer, centerX + y, centerY - x);
+        SDL_RenderDrawPoint(renderer, centerX + x, centerY - y);
+
+        if (err <= 0)
+        {
+            y++;
+            err += dy;
+            dy += 2;
+        }
+        if (err > 0)
+        {
+            x--;
+            dx += 2;
+            err += dx - (radius << 1);
+        }
+    }
+}
+
+Graphic *create_graphic(int long_fenetre, int haut_fenetre)
 {
     Graphic *graphic = calloc(1, sizeof(Graphic));
     graphic->long_fenetre = long_fenetre;
     graphic->haut_fenetre = haut_fenetre;
+
     // Initialisation de SDL
     if (SDL_Init(SDL_INIT_VIDEO) != 0)
     {
@@ -36,7 +72,7 @@ Graphic *graphic_create(int long_fenetre, int haut_fenetre)
     return graphic;
 }
 
-void graphic_delete(Graphic *graphic)
+void delete_graphic(Graphic *graphic)
 {
     graphic->long_fenetre = 0;
     graphic->haut_fenetre = 0;
@@ -52,17 +88,17 @@ void graphic_delete(Graphic *graphic)
     SDL_Quit();
 }
 
-void rectangle_draw(SDL_Renderer *renderer, int squareX, int squareY, int square_w, int square_h)
+void draw_rectangle(SDL_Renderer *renderer, int posX, int posY, int square_w, int square_h)
 {
-    SDL_Rect rect = {squareX - 1 / 2, squareY - 1 / 2, square_w, square_h};
-    SDL_SetRenderDrawColor(renderer, 255, 255, 145, 255);
+    SDL_Rect rect = {posX - 1 / 2, posY - 1 / 2, square_w, square_h};
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
     SDL_RenderDrawRect(renderer, &rect);
 }
 
-void environnement_draw(Environnement *env, Graphic *graphic)
+void draw_environnement(Environnement *env, Graphic *graphic)
 {
     Liste ast_liste = (Liste)env->asteroids;
-    ast_liste_draw(ast_liste, graphic);
+    draw_ast_liste(ast_liste, graphic);
 }
 
 void update_aste_rec_table(Liste asteroids, Graphic *graphic)
@@ -77,7 +113,7 @@ void update_aste_rec_table(Liste asteroids, Graphic *graphic)
     }
 }
 
-void ast_liste_draw(Liste asteroids, Graphic *graphic)
+void draw_ast_liste(Liste asteroids, Graphic *graphic)
 {
     update_aste_rec_table(asteroids, graphic);
     int cmpt = 0;
@@ -89,20 +125,25 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
         {
             double x = ast->mouv->posX;
             double y = ast->mouv->posY;
-            // int taille = ast->taille;
             double angle = ast->mouv->angle;
             int texture_id = ast->texture_id;
 
-            graphic->ast_tab[cmpt].x = x;
-            graphic->ast_tab[cmpt].y = y;
+            graphic->ast_tab[cmpt].x = x - graphic->ast_tab[cmpt].w / 2;
+            graphic->ast_tab[cmpt].y = y - graphic->ast_tab[cmpt].h / 2;
 
-            if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, NULL,
+            if (ast->show_lifebar)
+            {
+                draw_life_bar(graphic->renderer, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, ast->taille, ast->life_point);
+            }
+
+            SDL_Point center = {graphic->ast_tab[cmpt].w / 2, graphic->ast_tab[cmpt].h / 2}; // Rotation center exactly in the middle of dstRect
+
+            if (SDL_RenderCopyEx(graphic->renderer, graphic->ast_textures[texture_id], NULL, &graphic->ast_tab[cmpt], angle, &center,
                                  SDL_FLIP_NONE) != 0)
             {
                 SDL_Log("ERREUR > %s\n", SDL_GetError());
                 exit(EXIT_FAILURE);
             }
-            // printf("aste %d: %p ; x : %d, y : %d, taille : %d\n", cmpt, ast_tmp, graphic->ast_tab[cmpt].x, graphic->ast_tab[cmpt].y, graphic->ast_tab[cmpt].w);
         }
 
         ast_tmp = ast_tmp->next;
@@ -110,7 +151,7 @@ void ast_liste_draw(Liste asteroids, Graphic *graphic)
     }
 }
 
-void window_refresh(Graphic *graphic)
+void refresh_window(Graphic *graphic)
 {
     SDL_SetRenderDrawColor(graphic->renderer, 0, 0, 0, SDL_ALPHA_OPAQUE);
     SDL_RenderClear(graphic->renderer);
@@ -159,7 +200,7 @@ void update_rect_table(Liste asteroids, SDL_Rect *tab)
     }
 }
 
-SDL_Texture **ast_texture_create(Graphic *graphic, char *png[], int length)
+SDL_Texture **create_ast_textures(Graphic *graphic, char *png[], int length)
 {
     SDL_Surface *picture = NULL;
     SDL_Texture *texture = NULL;
@@ -195,9 +236,10 @@ SDL_Texture **ast_texture_create(Graphic *graphic, char *png[], int length)
 
 void set_graphic_ast_textures(Graphic *graphic, char *png[])
 {
-    int taille = 6;
-    graphic->ast_textures = ast_texture_create(graphic, png, taille);
+    int taille = 5;
+    graphic->ast_textures = create_ast_textures(graphic, png, taille);
 }
+
 void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
 {
     SDL_Rect shipRect;
@@ -213,4 +255,14 @@ void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
     SDL_Rect dstRect = {(int)(ship->mouv->posX) - shipRect.w / 2, (int)(ship->mouv->posY) - shipRect.h / 2, shipRect.w, shipRect.h};
     SDL_Point center = {shipRect.w / 2, shipRect.h / 2}; // Rotation center exactly in the middle of dstRect
     SDL_RenderCopyEx(graphique->renderer, shipTexture, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+}
+
+void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int life_point)
+{
+    int bar_w = 30; // Largeur
+    int bar_h = 5;  // Hauteur
+    SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
+    SDL_Rect rect = {x, y - taille / 2, life_point * (bar_w / 10), bar_h};
+    SDL_RenderFillRect(renderer, &rect);
+    draw_rectangle(renderer, x, y - taille / 2, bar_w, bar_h);
 }
