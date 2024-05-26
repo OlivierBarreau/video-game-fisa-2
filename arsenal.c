@@ -186,7 +186,6 @@ Bullet *create_bullet(Vaisseau *v, SDL_Renderer *renderer)
     b->taille = 30;
     b->fire_power = 1;
 
-
     b->speedX = v->mouv->speedX + cos(v->mouv->angle) * BULLETS_SPEED;
     b->speedY = v->mouv->speedY - sin(v->mouv->angle) * BULLETS_SPEED;
 
@@ -222,7 +221,7 @@ void add_bullet(Bullet *b, Bullet **bullets)
             return;
         }
     }
-    //fprintf(stderr, "Reached maximum bullet limit.\n");
+    // fprintf(stderr, "Reached maximum bullet limit.\n");
 }
 
 // Met à jour toutes les balles actives
@@ -311,7 +310,7 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
     // Parcourir tous les astéroïdes
     while (asteroids)
     {
-        //récupérer les coordonnées de l'astéroïde
+        // récupérer les coordonnées de l'astéroïde
         Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
         float posxA = ast_tmp->mouv->posX;
         float posyA = ast_tmp->mouv->posY;

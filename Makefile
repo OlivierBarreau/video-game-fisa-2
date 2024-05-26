@@ -1,8 +1,8 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lm -o game
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o menu.o
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o menu.o -lSDL2 -lSDL2_mixer -lSDL2_image -lSDL2_ttf -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
 
 game.o: game.c
@@ -41,6 +41,9 @@ controlleur.o : controlleur.c controlleur.h
 camera.o : camera.c camera.h
 	$(CC) $(CFLAGS) -c camera.c `sdl2-config --cflags --libs`
 
+menu.o: menu.c menu.h
+	$(CC) $(CFLAGS) -c  menu.c `sdl2-config --cflags --libs`
+
 run:
 	./game
 
@@ -52,6 +55,8 @@ install:
 	sudo apt install libsdl2-image-dev
 #	SDL_mixer
 	sudo apt install libsdl2-mixer-dev
+#	font
+	sudo apt install libsdl2-ttf-dev
 
 uninstall:
 	sudo apt remove libsdl2-dev

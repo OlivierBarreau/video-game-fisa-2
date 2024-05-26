@@ -2,7 +2,6 @@
 #include <stdio.h>
 #include "graphic.h"
 #include "asteroid.h"
-#include "environnement.h"
 #include "tool_box.h"
 
 void drawCircle(SDL_Renderer *renderer, double centerX, double centerY, int radius)
@@ -67,6 +66,20 @@ Graphic *create_graphic(int long_fenetre, int haut_fenetre)
         fprintf(stderr, "Erreur SDL_CreateRenderer : %s\n", SDL_GetError());
         SDL_DestroyWindow(graphic->window);
         SDL_Quit();
+    }
+
+    if (TTF_Init() == -1)
+    { // pour les textes
+        printf("SDL_ttf could not initialize! SDL_ttf Error: %s\n", TTF_GetError());
+        return false;
+    }
+
+    // Load font
+    graphic->font = TTF_OpenFont("police/slkscr.ttf", 8);
+    if (!graphic->font)
+    {
+        printf("Failed to load font! SDL_ttf Error: %s\n", TTF_GetError());
+        return false;
     }
 
     return graphic;
@@ -265,4 +278,15 @@ void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int l
     SDL_Rect rect = {x, y - taille / 2, life_point * (bar_w / 10), bar_h};
     SDL_RenderFillRect(renderer, &rect);
     draw_rectangle(renderer, x, y - taille / 2, bar_w, bar_h);
+}
+
+TextTexture *load_all_text_texture(Graphic *graphic)
+{
+    TextTexture *textTextures = calloc(1, sizeof(TextTexture));
+    SDL_Color textColor = {255, 255, 255, 255};
+    textTextures->exitTexture = loadTextTexture("EXIT GAME", textColor, graphic->font, graphic->renderer);
+    textTextures->restartTexture = loadTextTexture("RESTART", textColor, graphic->font, graphic->renderer);
+    textTextures->pauseTexture = loadTextTexture("RESUME", textColor, graphic->font, graphic->renderer);
+    textTextures->startTexture = loadTextTexture("START GAME", textColor, graphic->font, graphic->renderer);
+    return textTextures;
 }

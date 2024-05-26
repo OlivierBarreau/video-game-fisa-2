@@ -1,6 +1,8 @@
 #if !defined(CONTROLLEUR_H)
 #define CONTROLLEUR_H
 #include <SDL.h>
+#include "menu.h"
+
 
 typedef struct clavier
 {
@@ -22,5 +24,6 @@ extern Clavier *create_clavier();
 extern void delete_clavier(Clavier *c);
 extern Controlleur *create_controlleur(Clavier *clavier);
 extern void delete_controlleur(Controlleur *c);
+extern void handleEvents_game(bool* quit_pntr, vue *current_view, Controlleur *controlleur);
 
 #endif // CONTROLLEUR_H
