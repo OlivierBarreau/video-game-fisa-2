@@ -42,6 +42,9 @@ Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, 
         asteroid_camera->texture_id = ((Asteroid *)asteroids->object)->texture_id;
         asteroid_camera->png = ((Asteroid *)asteroids->object)->png;
         asteroid_camera->masse = ((Asteroid *)asteroids->object)->masse;
+        asteroid_camera->life_point = ((Asteroid *)asteroids->object)->life_point;
+        asteroid_camera->lifebar_time_alive = ((Asteroid *)asteroids->object)->lifebar_time_alive;
+        asteroid_camera->show_lifebar = ((Asteroid *)asteroids->object)->show_lifebar;
 
         insert_liste(asteroid_camera, env_camera->asteroids);
         asteroids = asteroids->next;
