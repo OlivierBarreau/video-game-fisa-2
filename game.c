@@ -24,7 +24,8 @@ int main(void)
     SDL_Event event;
 
     //mode camera on
-    int mode = 0;
+    int mode = 1;
+    int one_tour = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[MAX_BULLETS] = {NULL};         // Array of bullets pointers
@@ -281,7 +282,8 @@ int main(void)
       
        if(mode == 1)
        {
-              SDL_RenderCopy(graphic->renderer, texture_on, &source, &dstRect_on);
+       
+        SDL_RenderCopy(graphic->renderer, texture_on, &source, &dstRect_on);
          // Draw the ship image with correct rotation
         // Adjust dstRect for ship to center the ship image
         //update_camera(camera, ship, env, graphic, projectiles, bullets);
@@ -292,12 +294,14 @@ int main(void)
         SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
         SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
         SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+         printf("mode on");
         draw_projectiles(graphic->renderer, camera->projectiles);
         draw_bullets(graphic->renderer, camera->bullets);
-           draw_environnement(camera->env, graphic);
+        draw_environnement(camera->env, graphic);
    
        }
        else{
+         printf("mode off");
         SDL_RenderCopy(graphic->renderer, texture_off, &source, &dstRect_off);
         // Draw the ship image with correct rotation
         // Adjust dstRect for ship to center the ship image
@@ -308,6 +312,13 @@ int main(void)
         draw_projectiles(graphic->renderer, projectiles);
         draw_bullets(graphic->renderer, bullets);
         draw_environnement(env, graphic);
+        }
+
+        one_tour++;
+
+        if(one_tour == 1)
+        {
+            mode = 0;
         }
         
         
