@@ -148,7 +148,7 @@ void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rend
 {
     static Uint32 lastmissileTime = 0;
 
-    if (keyboard->space)
+    if (keyboard->space && ship->missiles_restant > 0)
     {
         Uint32 currentTime = SDL_GetTicks(); // le temps actuel en millisecondes
         // Vérifier si le temps écoulé depuis le dernier tir est supérieur au temps de recharge des missiles
@@ -159,6 +159,7 @@ void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rend
             {
                 add_projectile(newProjectile, projectiles);
                 lastmissileTime = currentTime; // Mettre à jour le temps du dernier tir
+                ship->missiles_restant--;
             }
         }
     }
@@ -287,7 +288,7 @@ void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rende
 {
     static Uint32 lastBulletTime = 0;
 
-    if (keyboard->down)
+    if (keyboard->down && ship->balles_restantes > 0)
     {
         Uint32 currentTime = SDL_GetTicks(); // le temps actuel en millisecondes
         // Vérifier si le temps écoulé depuis le dernier tir est supérieur au temps de recharge des balles
@@ -298,6 +299,7 @@ void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rende
             {
                 add_bullet(newBullet, bullets);
                 lastBulletTime = currentTime; // Mettre à jour le temps du dernier tir
+                ship->balles_restantes--;
             }
         }
     }

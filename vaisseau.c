@@ -29,6 +29,9 @@ Vaisseau *create_vaisseau()
     v->mouv->angle = 0;
     v->masse = 1;
     v->taille = 136 / 4;
+
+    v->missiles_restant = MAX_MISSILE;
+    v->balles_restantes = MAX_BULLETS;
     return v;
 }
 
