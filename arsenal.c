@@ -143,6 +143,27 @@ void cleanup_projectiles(Projectile **projectiles)
     }
 }
 
+// Fonction pour gérer le tir des balles
+void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Projectile **projectiles)
+{
+    static Uint32 lastmissileTime = 0;
+
+    if (keyboard->space)
+    {
+        Uint32 currentTime = SDL_GetTicks(); // le temps actuel en millisecondes
+        // Vérifier si le temps écoulé depuis le dernier tir est supérieur au temps de recharge des missiles
+        if (currentTime - lastmissileTime >= MISSILE_COOLDOWN * 1000)
+        {
+            Projectile *newProjectile = create_projectile(ship, renderer);
+            if (newProjectile != NULL)
+            {
+                add_projectile(newProjectile, projectiles);
+                lastmissileTime = currentTime; // Mettre à jour le temps du dernier tir
+            }
+        }
+    }
+}
+
 // Balles
 
 // Fonction pour créer et initialiser une balle en fonction de l'état actuel du vaisseau

@@ -141,12 +141,9 @@ int main(void)
                     Mix_PlayChannel(4, missile3, 0);
                     if (channel == 0)
                         channel = 1;
-                    // Create and add a new projectile if space bar is pressed
-                    Projectile *newProjectile = create_projectile(ship, graphic->renderer);
-                    if (newProjectile != NULL)
-                    {
-                        add_projectile(newProjectile, projectiles);
-                    }
+
+
+                    controlleur->clavier->space = 1;
                 }
 
                 if (event.key.keysym.sym == SDLK_DOWN)
@@ -195,6 +192,9 @@ int main(void)
                 if (event.key.keysym.sym == SDLK_DOWN)
                     controlleur->clavier->down = 0;
 
+                if (event.key.keysym.sym == SDLK_SPACE)
+                    controlleur->clavier->space = 0;
+
                 break;
             }
         }
@@ -204,6 +204,7 @@ int main(void)
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
+        handle_missile_firing(controlleur->clavier, ship, graphic->renderer, projectiles);
 
         refresh_window(graphic);
         if (check_collision(ship, env->asteroids, projectiles, bullets))
