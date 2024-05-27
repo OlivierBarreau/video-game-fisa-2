@@ -1,9 +1,17 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lSDL2_ttf -lm -o game
+
+
+test: test_game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o
+	$(CC) test_game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lcunit -lm -o test
+
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o 
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o  -lSDL2 -lSDL2_mixer -lSDL2_image -lcunit -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
+
+
+
 
 game.o: game.c
 	$(CC) $(CFLAGS) -c game.c `sdl2-config --cflags --libs`
@@ -41,6 +49,9 @@ controlleur.o : controlleur.c controlleur.h
 camera.o : camera.c camera.h
 	$(CC) $(CFLAGS) -c camera.c `sdl2-config --cflags --libs`
 
+test_game.o  : test_game.c
+	$(CC) $(CFLAGS) -c test_game.c `sdl2-config --cflags --libs`
+
 run:
 	./game
 
@@ -52,11 +63,14 @@ install:
 	sudo apt install libsdl2-image-dev
 #	SDL_mixer
 	sudo apt install libsdl2-mixer-dev
+#	CUnit
+	sudo apt install libcunit1-dev
 
 uninstall:
 	sudo apt remove libsdl2-dev
 	sudo apt remove libsdl2-image-dev
 	sudo apt remove libsdl2-mixer-dev
+	sudo apt remove libcunit1-dev
 	sudo apt autoremove
 
 clean: 
