@@ -47,6 +47,13 @@ menu.o: menu.c menu.h
 run:
 	./game
 
+install_mac:
+	brew update
+	brew install sdl2_mixer
+	brew install sdl2_image
+	brew install sdl2_ttf
+
+
 install:
 	sudo apt update
 #	SDL

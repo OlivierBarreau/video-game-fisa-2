@@ -10,8 +10,16 @@
 #include <SDL_mixer.h>
 #include "camera.h"
 
-int main(void)
-{
+void reset_game(Vaisseau ** ship,Environnement * env,Projectile * projectils,Bullet * bullets,Controlleur ** controller,Clavier **keyboard) {
+    delete_vaisseau(*ship);
+    *ship = NULL;
+    *ship = create_vaisseau();
+
+    *keyboard = NULL; 
+}  
+
+
+int main(void) {
     srand(time(NULL));
     int long_fenetre = 1350;
     int haut_fenetre = 700;
@@ -176,6 +184,7 @@ int main(void)
 
     while (!quit)
     {
+        
         if (current_view->game == 0)
         {                                                                                             // si on est dans une des vues du menu
             handleEvents_menu(quit_pntr, current_view, startRect, exitRect, resumeRect, restartRect); // check event in the main menu
@@ -275,7 +284,6 @@ int main(void)
                         controlleur->clavier->left = 0;
                     if (event.key.keysym.sym == SDLK_RIGHT)
                         controlleur->clavier->right = 0;
-
                     if (event.key.keysym.sym == SDLK_DOWN)
                         controlleur->clavier->down = 0;
                     break;
@@ -290,8 +298,15 @@ int main(void)
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
             {
-                printf("game over");
-                break;
+                printf("game over\n");
+                current_view->game = 0;
+                current_view->death_menu = 1;
+                reset_game(&ship,env,projectiles,bullets,controlleur,keyboard);
+                
+                environnement_delete(env);
+                env = NULL;
+                env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
+
             }
 
             // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
@@ -350,7 +365,7 @@ int main(void)
             // Delay to limit frame rate
             SDL_Delay(16);
 
-            printf("%d\n", quit);
+            //printf("%d\n", quit);
         }
     }
     printf("fin prgrm");
