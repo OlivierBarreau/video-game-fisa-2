@@ -29,6 +29,10 @@ Vaisseau *create_vaisseau()
     v->mouv->angle = 0;
     v->masse = 1;
     v->taille = 136 / 4;
+
+    v->nb_asteroid_destroyed = 0;
+    v->time_alive = 0;
+    v->score = 0;
     return v;
 }
 
@@ -80,6 +84,8 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     v->mouv->forceX = 0;
     v->mouv->forceY = 0;
     v->mouv->angularForce = 0; // Reset the angular force as well
+
+    v->time_alive += deltaTime;
 }
 
 void delete_vaisseau(Vaisseau *v)

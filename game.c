@@ -298,6 +298,7 @@ int main(void) {
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
             {
+                int score_final = ship->score*v->time_alive;
                 printf("game over\n");
                 current_view->game = 0;
                 current_view->death_menu = 1;
