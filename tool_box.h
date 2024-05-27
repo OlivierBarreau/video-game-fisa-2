@@ -9,7 +9,7 @@
 
 // Define constants for thrust and angular thrust
 #define THRUST 500.0f
-#define ANGULAR_THRUST 3.0f
+#define ANGULAR_THRUST 6.0f
 #define MAX_SPEED 500.0f
 
 #define MISSILE_SPEED 400.0f
@@ -29,6 +29,6 @@
 #define WINDOW_HEIGHT 800
 #define WINDOW_WIDTH 600
 
-#define constante_gravitationnelle 100
+#define constante_gravitationnelle 1000
 
 #endif // TOOL_BOX_H

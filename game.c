@@ -292,11 +292,7 @@ int main(void)
                         if (channel == 0)
                             channel = 1;
                         // Create and add a new projectile if space bar is pressed
-                        Projectile *newProjectile = create_projectile(ship, graphic->renderer);
-                        if (newProjectile != NULL)
-                        {
-                            add_projectile(newProjectile, projectiles);
-                        }
+                        controlleur->clavier->space = 1;
                     }
 
                     if (event.key.keysym.sym == SDLK_DOWN)
@@ -304,31 +300,6 @@ int main(void)
                         Mix_PlayChannel(2 + (channel % 2), missile2, 0);
                         channel++;                      // Cycle through channels 1-29
                         controlleur->clavier->down = 1; // Track down key state
-                    }
-
-                    if (event.key.keysym.sym == SDLK_w)
-                    {
-                        // change ship thrust to 50 if 500 and 500 if 50
-                        if (ship->Thrust == 500)
-                        {
-                            ship->Thrust = 50;
-                        }
-                        else
-                        {
-                            ship->Thrust = 500;
-                        }
-                    }
-                    if (event.key.keysym.sym == SDLK_x)
-                    {
-                        // change ship thrust to 6 if 3 and 3 if 6
-                        if (ship->Angular_thrust == 3)
-                        {
-                            ship->Angular_thrust = 6;
-                        }
-                        else
-                        {
-                            ship->Angular_thrust = 3;
-                        }
                     }
 
                     break;
@@ -343,6 +314,8 @@ int main(void)
                         controlleur->clavier->right = 0;
                     if (event.key.keysym.sym == SDLK_DOWN)
                         controlleur->clavier->down = 0;
+                    if (event.key.keysym.sym == SDLK_SPACE)
+                        controlleur->clavier->space = 0;
                     break;
                 }
             }
@@ -403,7 +376,7 @@ int main(void)
             update_bullets(deltaTime, bullets);
             free(missilesAmontTexture);
             missilesAmontTexture = NULL;
-            missilesAmontTexture = load_missile_amount_texture(graphic, 5, 99);
+            missilesAmontTexture = load_missile_amount_texture(graphic, ship->missiles_restant , ship->balles_restantes);
 
             if (mode == 1)
             {

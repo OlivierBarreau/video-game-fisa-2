@@ -147,7 +147,6 @@ void cleanup_projectiles(Projectile **projectiles)
 void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Projectile **projectiles)
 {
     static Uint32 lastmissileTime = 0;
-
     if (keyboard->space && ship->missiles_restant > 0)
     {
         Uint32 currentTime = SDL_GetTicks(); // le temps actuel en millisecondes
