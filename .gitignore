@@ -1,0 +1,10 @@
+/include
+/lib
+.vscode/
+draft.txt
+app
+app2
+app3
+/bin
+game
+/*.o
