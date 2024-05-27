@@ -44,11 +44,11 @@ Environnement *environnement_delete(Environnement *env)
 }
 
 void environnement_update(Environnement *env, char **png, int long_fenetre,
-                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
+                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau)
 {
     if (env)
     {
         env->asteroids = asteroid_liste_update(env->asteroids, env->nb_asteroid, png, long_fenetre,
-                                               haut_fenetre, vit_rot_inter, vitesse_inter);
+                                               haut_fenetre, vit_rot_inter, vitesse_inter, vaisseau, env->datatime);
     }
 }

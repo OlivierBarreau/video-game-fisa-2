@@ -190,9 +190,10 @@ Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisseau,
     double safezone_inter_y[] = {vaisseau->mouv->posY - vaisseau->taille - space_btw_env, vaisseau->mouv->posY + vaisseau->taille + space_btw_env};
 
     bool is_inside_w = true;
-
-    liste = insert_n_asteroid_rand(liste, nb_asteroid, png, x_intervalle, y_intervalle,
-                                   safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter, is_inside_w);
+    
+ 
+        liste = insert_n_asteroid_rand(liste, nb_asteroid, png, x_intervalle, y_intervalle,
+                                       safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter, is_inside_w);
 
     return liste_head(liste);
 }
@@ -300,7 +301,7 @@ void asteroid_update(Asteroid *asteroid)
 
 /*Met à jour la position des astéroides de la liste*/
 Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_fenetre,
-                            int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
+                            int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau, float datatime)
 {
     if (liste)
     {
@@ -313,22 +314,21 @@ Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_f
         {
             Liste next = liste->next;
             asteroid_update((Asteroid *)liste->object);
-            head = check_existance(liste);
-
+            head = check_existance(liste, vaisseau);
             liste = next;
         }
 
         if (head)
         {
             head = asteroid_fill_liste(head, nb_asteroid, png, long_fenetre, haut_fenetre,
-                                       vit_rot_inter, vitesse_inter);
+                                       vit_rot_inter, vitesse_inter, vaisseau, datatime);
             return head;
         }
     }
     return liste;
 }
 
-Liste check_existance(Liste liste)
+Liste check_existance(Liste liste, Vaisseau *vaisseau)
 {
     if (liste)
     {
@@ -342,8 +342,9 @@ Liste check_existance(Liste liste)
             return head;
         }
 
-        if (deltaX < -50 || deltaX > 1350 || deltaY > 1000 || deltaY < -50)
+        if (deltaX < vaisseau->mouv->posX - 1000  || deltaX > vaisseau->mouv->posX + 1000 || deltaY > vaisseau->mouv->posY + 1000  || deltaY < vaisseau->mouv->posY - 1000)
         {
+            printf("destruction reelle\n");
             head = asteroid_destroy(liste);
             return head;
         }
@@ -358,7 +359,7 @@ Liste check_existance(Liste liste)
  * Renvoie la tête de la liste
  */
 Liste asteroid_fill_liste(Liste head, int nb_asteroid, char **png, int long_fenetre,
-                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter)
+                          int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau, float datatime)
 {
     int l_length = liste_length(head);
     Liste head_tmp = NULL;
@@ -367,12 +368,20 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, char **png, int long_fene
     {
         int delta = nb_asteroid - l_length;
 
-        double x_intervalle[] = {-50, long_fenetre + 50};
-        double y_intervalle[] = {-50, haut_fenetre + 50};
+        double x_intervalle[] = {-50 + vaisseau->mouv->posX - long_fenetre/2, vaisseau->mouv->posX + long_fenetre/2 + 50};
+        double y_intervalle[] = {-50 + vaisseau->mouv->posY - haut_fenetre/2, vaisseau->mouv->posY + haut_fenetre/2 + 50};
 
-        double safezone_inter_x[] = {0, long_fenetre};
-        double safezone_inter_y[] = {0, haut_fenetre};
+        double safezone_inter_x[] = {vaisseau->mouv->posX - long_fenetre/2, vaisseau->mouv->posX + long_fenetre/2};
+        double safezone_inter_y[] = {vaisseau->mouv->posY - haut_fenetre/2, vaisseau->mouv->posY + haut_fenetre/2};
         bool is_inside_w = false;
+
+        printf("x_intervalle %f %f\n", x_intervalle[0], x_intervalle[1]);
+        printf("y_intervalle %f %f\n", y_intervalle[0], y_intervalle[1]);
+
+         
+    
+    
+
 
         head = insert_n_asteroid_rand(head, delta, png, x_intervalle, y_intervalle,
                                       safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter,
@@ -380,7 +389,9 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, char **png, int long_fene
     }
 
     if (head_tmp)
+    {
         return head_tmp;
+    }
 
     return head;
 }

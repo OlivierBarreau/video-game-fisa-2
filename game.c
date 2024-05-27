@@ -34,7 +34,7 @@ int main(void)
     TTF_Init();
 
 
-     const char *button_text_on = "Camera On";
+    const char *button_text_on = "Camera On";
     const char *button_text_off = "Camera Off";
         TTF_Font *font = TTF_OpenFont("Roboto-Regular.ttf", 24);
         if (!font)
@@ -71,7 +71,7 @@ int main(void)
     controlleur = create_controlleur(keyboard); // Create a keyboard state
     arrow = create_direction_arrow();           // Create a direction arrow
 
-    int nb_asteroid = 10;
+    int nb_asteroid = 30;
     char *fond_img_path = "";
     char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
                             "asteroid_5.png"};
@@ -230,7 +230,7 @@ int main(void)
         }
 
         // Update the ship's position before drawing
-        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
+        environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, ship);
         update_vaisseau(ship, controlleur, deltaTime);
         update_direction_arrow(arrow, ship);
         handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
