@@ -7,7 +7,7 @@ Notre jeu est le jeu astéroïde.
 ### Bibliothèques et dépendances nécessaires :
 
 - **Mac :** `make install_mac`
-- **Windows :** `make install`
+- **Linux :** `make install`
 
 ### Compilation et création de l'exécutable du jeu:
 
@@ -30,7 +30,7 @@ Notre jeu est le jeu astéroïde.
 ### Déinstallation des bibliothèques et dépendances :
 
 - **Mac :** `make uninstall_mac`
-- **Windows :** `make uninstall`
+- **Linux :** `make uninstall`
 
 ---
 
