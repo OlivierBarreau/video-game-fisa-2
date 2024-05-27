@@ -32,6 +32,9 @@ Vaisseau *create_vaisseau()
 
     v->missiles_restant = MAX_MISSILE;
     v->balles_restantes = MAX_BULLETS;
+    v->nb_asteroid_destroyed = 0;
+    v->time_alive = 0;
+    v->score = 0;
     return v;
 }
 
@@ -77,7 +80,7 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     v->mouv->speedX += (v->mouv->forceX / v->masse) * deltaTime;
     v->mouv->speedY += (v->mouv->forceY / v->masse) * deltaTime;
 
-    //si la vitesse dépasse la vitesse maximale, on la remet à la vitesse maximale
+    // si la vitesse dépasse la vitesse maximale, on la remet à la vitesse maximale
     if (v->mouv->speedX > MAX_SPEED)
     {
         v->mouv->speedX = MAX_SPEED;
@@ -94,7 +97,9 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     // remettre les forces à 0 pour la prochaine frame
     v->mouv->forceX = 0;
     v->mouv->forceY = 0;
-    v->mouv->angularForce = 0;
+    v->mouv->angularForce = 0; // Reset the angular force as well
+
+    v->time_alive += deltaTime;
 }
 
 // Fonction pour detruire le vaisseau
@@ -110,7 +115,7 @@ void delete_vaisseau(Vaisseau *v)
     }
 }
 
-//fonction pour créer la fleche de la direction du mouvement du vaisseau
+// fonction pour créer la fleche de la direction du mouvement du vaisseau
 Direction_arrow *create_direction_arrow()
 {
     Direction_arrow *d = calloc(1, sizeof(Direction_arrow));
@@ -127,7 +132,7 @@ Direction_arrow *create_direction_arrow()
     return d;
 }
 
-//fonction pour mettre à jour la flèche de direction
+// fonction pour mettre à jour la flèche de direction
 void update_direction_arrow(Direction_arrow *d, Vaisseau *v)
 {
     // Mettre à jour la position de la flèche de direction pour qu'elle soit à la position du vaisseau
@@ -147,7 +152,7 @@ void update_direction_arrow(Direction_arrow *d, Vaisseau *v)
     }
 }
 
-//fonction pour detruires la flèche de direction
+// fonction pour detruires la flèche de direction
 void delete_direction_arrow(Direction_arrow *d)
 {
     if (d)

@@ -34,7 +34,7 @@ void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, B
 int main(void)
 {
     srand(time(NULL));
-    int long_fenetre = 1350;
+    int long_fenetre = 1280;
     int haut_fenetre = 700;
     Graphic *graphic = NULL;
     Environnement *env = NULL;
@@ -49,12 +49,20 @@ int main(void)
     SDL_Rect restartRect = {100, 100, 60 * 7, 100};
     SDL_Rect resumeRect = {100, 100, 60 * 6, 100};
     SDL_Rect exitRect = {100, 300, 60 * 9, 100};
+    SDL_Rect GAME_over_FRECT = {800, 100, 60 * 4, 100};
+    SDL_Rect game_OVER_LRECT = {800, 200, 60 * 4, 100};
+
+    SDL_Rect big_munitionts = {1130, 30, 11 * 10, 20};
+    SDL_Rect small_munitionts = {1130, 70, 12 * 10, 20};
+
     TextTexture *textTextures = NULL;
+    Missile_quantity *missilesAmontTexture = NULL;
     vue *current_view = NULL;
 
     // mode camera on
     int mode = 1;
     int one_tour = 0;
+    int score_final = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[MAX_BULLETS] = {NULL};         // Array of bullets pointers
@@ -214,8 +222,15 @@ int main(void)
             handleEvents_menu(quit_pntr, current_view, startRect, exitRect); // check event in the main menu
             if (!is_menu_rendered)
             {
-                printf("menu is not rendered\n");
-                render_menu(current_view, textTextures, startRect, exitRect, resumeRect, restartRect, graphic->renderer); // render the main menu
+                // printf("menu is not rendered\n");
+
+                char score_txt[100];
+                sprintf(score_txt, "Score : %d", score_final);
+                SDL_Rect score_Rect = {740, 330, 30 * strlen(score_txt), 50};
+                SDL_Color textColor = {255, 255, 255, 255};
+                textTextures->score = loadTextTexture(score_txt, textColor, graphic->font, graphic->renderer);
+                render_menu(current_view, textTextures, startRect, exitRect, resumeRect, restartRect, GAME_over_FRECT, game_OVER_LRECT, score_Rect, graphic->renderer); // render the main menu
+
                 is_menu_rendered = true;
             }
             SDL_Delay(16);
@@ -341,15 +356,15 @@ int main(void)
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
             {
+                printf("ship>score %d\n", ship->score);
+                printf("ship>time_alive %f\n", ship->time_alive);
+                score_final = round(ship->score + (ship->time_alive) * 20);
 
+                printf("game over, score final : %d\n", score_final);
                 current_view->game = 0;
                 current_view->death_menu = 1;
 
                 reset_game(&ship, env, projectiles, bullets, controlleur, graphic);
-
-                // environnement_delete(env);
-                // env = NULL;
-                // env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
             }
 
             // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
@@ -386,6 +401,9 @@ int main(void)
             // Update and draw projectiles
             update_projectiles(deltaTime, projectiles);
             update_bullets(deltaTime, bullets);
+            free(missilesAmontTexture);
+            missilesAmontTexture = NULL;
+            missilesAmontTexture = load_missile_amount_texture(graphic, 5, 99);
 
             if (mode == 1)
             {
@@ -399,6 +417,8 @@ int main(void)
                 SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
                 SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
                 SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
+                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
                 draw_projectiles(graphic->renderer, camera->projectiles);
                 draw_bullets(graphic->renderer, camera->bullets);
                 draw_environnement(camera->env, graphic);
@@ -412,6 +432,8 @@ int main(void)
                 SDL_Rect dstRect2 = {(int)(ship->mouv->posX) - arrowRect.w / 2, (int)(ship->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
                 SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
                 SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
+                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
                 draw_projectiles(graphic->renderer, projectiles);
                 draw_bullets(graphic->renderer, bullets);
                 draw_environnement(env, graphic);

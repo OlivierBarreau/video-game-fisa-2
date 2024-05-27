@@ -338,6 +338,9 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
 
                 // Désactiver le missile
                 p->time_alive = 999;
+
+                v->score += 100;
+                v->nb_asteroid_destroyed++;
             }
         }
 
@@ -361,6 +364,9 @@ int check_collision(Vaisseau *v, Liste asteroids, Projectile **projectiles, Bull
                 ast_tmp->life_point -= b->fire_power;
                 ast_tmp->show_lifebar = true;
                 b->time_alive = 999;
+
+                v->score += 100;
+                v->nb_asteroid_destroyed++;
             }
         }
 
