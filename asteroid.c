@@ -25,6 +25,11 @@ Asteroid *create_asteroid(char *png, int taille, int dommage, Mouvement *mouv, i
     asteroid->life_point = life_point;
     asteroid->show_lifebar = false;
     asteroid->lifebar_time_alive = 0;
+
+    //vitesse du x et y
+    asteroid->mouv->speedX = asteroid->mouv->vitesse * cos(asteroid->mouv->direction);
+    asteroid->mouv->speedY = asteroid->mouv->vitesse * sin(asteroid->mouv->direction);
+
     return asteroid;
 }
 
@@ -280,7 +285,7 @@ Liste asteroid_liste_delete_2(Liste liste)
 }
 
 /*Met à jour la position de l'astéroide*/
-void asteroid_update(Asteroid *asteroid)
+void asteroid_update(Asteroid *asteroid, Liste liste)
 {
     if (asteroid)
     {
@@ -294,7 +299,7 @@ void asteroid_update(Asteroid *asteroid)
             asteroid->lifebar_time_alive = 0;
         }
 
-        update_mouvement(asteroid->mouv);
+        update_mouvement(asteroid->mouv, liste);
     }
 }
 
@@ -312,7 +317,7 @@ Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_f
         while (liste)
         {
             Liste next = liste->next;
-            asteroid_update((Asteroid *)liste->object);
+            asteroid_update((Asteroid *)liste->object, liste);
             head = check_existance(liste);
 
             liste = next;

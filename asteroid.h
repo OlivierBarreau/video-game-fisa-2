@@ -40,7 +40,7 @@ extern Liste asteroid_l_del_next(Liste liste);
 extern Liste asteroid_liste_delete(Liste liste);
 
 /*Met à jour une astéroide*/
-extern void asteroid_update(Asteroid *asteroid);
+extern void asteroid_update(Asteroid *asteroid, Liste liste);
 
 /*Met à jour la liste des astéroides*/
 extern Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_fenetre,
