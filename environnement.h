@@ -20,6 +20,6 @@ extern Environnement *environnement_create(char *fond_img_path, char **ast_img_p
 extern Environnement *environnement_delete(Environnement *env);
 
 extern void environnement_update(Environnement *env, char **png, int long_fenetre,
-                                 int haut_fenetre, double *vit_rot_inter, int *vitesse_inter);
+                                 int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau);
 
 #endif

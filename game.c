@@ -9,17 +9,19 @@
 #include "menu.h"
 #include <SDL_mixer.h>
 #include "camera.h"
+#include <SDL2/SDL_ttf.h>
 
-void reset_game(Vaisseau ** ship,Environnement * env,Projectile * projectils,Bullet * bullets,Controlleur ** controller,Clavier **keyboard) {
+void reset_game(Vaisseau **ship, Environnement *env, Projectile *projectils, Bullet *bullets, Controlleur **controller, Clavier **keyboard)
+{
     delete_vaisseau(*ship);
     *ship = NULL;
     *ship = create_vaisseau();
 
-    *keyboard = NULL; 
-}  
+    *keyboard = NULL;
+}
 
-
-int main(void) {
+int main(void)
+{
     srand(time(NULL));
     int long_fenetre = 1350;
     int haut_fenetre = 700;
@@ -40,7 +42,8 @@ int main(void) {
     vue *current_view = NULL;
 
     // mode camera on
-    int mode = 0;
+    int mode = 1;
+    int one_tour = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
     Bullet *bullets[MAX_BULLETS] = {NULL};         // Array of bullets pointers
@@ -51,6 +54,16 @@ int main(void) {
         printf("Failed to create graphic.\n");
         return -1;
     }
+
+    TTF_Init();
+    const char *button_text_on = "Camera On";
+    const char *button_text_off = "Camera Off";
+    TTF_Font *font = TTF_OpenFont("Roboto-Regular.ttf", 24);
+    if (!font)
+    {
+        printf("Erreur de chargement de la police : %s\n", TTF_GetError());
+    }
+
     SDL_Surface *image = SDL_LoadBMP("images/vaisseau.bmp");
     if (!image)
     {
@@ -184,7 +197,7 @@ int main(void) {
 
     while (!quit)
     {
-        
+
         if (current_view->game == 0)
         {                                                                                             // si on est dans une des vues du menu
             handleEvents_menu(quit_pntr, current_view, startRect, exitRect, resumeRect, restartRect); // check event in the main menu
@@ -287,10 +300,24 @@ int main(void) {
                     if (event.key.keysym.sym == SDLK_DOWN)
                         controlleur->clavier->down = 0;
                     break;
+                case SDL_MOUSEBUTTONDOWN:
+                    int x, y;
+                    SDL_GetMouseState(&x, &y);
+                    if (x > 30 && x < 200 && y > 30 && y < 70)
+                    {
+                        if (mode == 1)
+                        {
+                            mode = 0;
+                        }
+                        else
+                        {
+                            mode = 1;
+                        }
+                    }
                 }
             }
             // Update the ship's position before drawing
-            environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter);
+            environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, ship);
             update_vaisseau(ship, controlleur, deltaTime);
             update_direction_arrow(arrow, ship);
             handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
@@ -302,12 +329,11 @@ int main(void) {
                 printf("game over\n");
                 current_view->game = 0;
                 current_view->death_menu = 1;
-                reset_game(&ship,env,projectiles,bullets,controlleur,keyboard);
-                
+                reset_game(&ship, env, projectiles, bullets, controlleur, keyboard);
+
                 environnement_delete(env);
                 env = NULL;
                 env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
-
             }
 
             // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
@@ -328,17 +354,31 @@ int main(void) {
             // Draw the direction arrow image with correct rotation
             // Adjust dstRect2 for direction arrow to center the arrow image similarly
 
+            SDL_Surface *surface_on = TTF_RenderText_Solid(font, button_text_on, (SDL_Color){255, 255, 255, 255});
+            SDL_Texture *texture_on = SDL_CreateTextureFromSurface(graphic->renderer, surface_on);
+
+            SDL_Surface *surface_off = TTF_RenderText_Solid(font, button_text_off, (SDL_Color){255, 255, 255, 255});
+            SDL_Texture *texture_off = SDL_CreateTextureFromSurface(graphic->renderer, surface_off);
+
+            // i want to draw button text to lock or unlock camera on screen
+            SDL_Rect source = {0, 0, 200, 100};
+            SDL_Rect destination = {50, 50, 200, 100};
+
+            SDL_Rect dstRect_off = {30, 30, surface_off->w, surface_off->h};
+            SDL_Rect dstRect_on = {30, 30, surface_on->w, surface_on->h};
+
             // Update and draw projectiles
             update_projectiles(deltaTime, projectiles);
             update_bullets(deltaTime, bullets);
 
             if (mode == 1)
             {
+
+                SDL_RenderCopy(graphic->renderer, texture_on, &source, &dstRect_on);
                 // Draw the ship image with correct rotation
                 // Adjust dstRect for ship to center the ship image
                 // update_camera(camera, ship, env, graphic, projectiles, bullets);
                 update_direction_arrow(arrow, camera->vaisseau);
-                // printf("graphic->long_fenetre %d\n", graphic->long_fenetre);
                 update_camera(camera, ship, env, graphic, projectiles, bullets);
                 draw_vaisseau(graphic, monImage, camera->vaisseau);
                 SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
@@ -346,10 +386,12 @@ int main(void) {
                 SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
                 draw_projectiles(graphic->renderer, camera->projectiles);
                 draw_bullets(graphic->renderer, camera->bullets);
-                draw_environnement(env, graphic);
+                draw_environnement(camera->env, graphic);
             }
             else
             {
+                printf("mode off");
+                SDL_RenderCopy(graphic->renderer, texture_off, &source, &dstRect_off);
                 // Draw the ship image with correct rotation
                 // Adjust dstRect for ship to center the ship image
                 draw_vaisseau(graphic, monImage, ship);
@@ -361,12 +403,17 @@ int main(void) {
                 draw_environnement(env, graphic);
             }
 
+            one_tour++;
+
+            if (one_tour == 1)
+            {
+                mode = 0;
+            }
+
             // Update the screen with everything that's been drawn
             SDL_RenderPresent(graphic->renderer);
             // Delay to limit frame rate
             SDL_Delay(16);
-
-            //printf("%d\n", quit);
         }
     }
     printf("fin prgrm");
