@@ -348,7 +348,6 @@ Liste check_existance(Liste liste, Vaisseau *vaisseau)
 
         if (deltaX < vaisseau->mouv->posX - 1000 || deltaX > vaisseau->mouv->posX + 1000 || deltaY > vaisseau->mouv->posY + 1000 || deltaY < vaisseau->mouv->posY - 1000)
         {
-            printf("destruction reelle\n");
             head = asteroid_destroy(liste);
             return head;
         }
@@ -378,9 +377,6 @@ Liste asteroid_fill_liste(Liste head, int nb_asteroid, char **png, int long_fene
         double safezone_inter_x[] = {vaisseau->mouv->posX - long_fenetre / 2, vaisseau->mouv->posX + long_fenetre / 2};
         double safezone_inter_y[] = {vaisseau->mouv->posY - haut_fenetre / 2, vaisseau->mouv->posY + haut_fenetre / 2};
         bool is_inside_w = false;
-
-        printf("x_intervalle %f %f\n", x_intervalle[0], x_intervalle[1]);
-        printf("y_intervalle %f %f\n", y_intervalle[0], y_intervalle[1]);
 
         head = insert_n_asteroid_rand(head, delta, png, x_intervalle, y_intervalle,
                                       safezone_inter_x, safezone_inter_y, vit_rot_inter, vitesse_inter,

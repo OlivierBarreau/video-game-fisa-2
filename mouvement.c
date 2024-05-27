@@ -58,7 +58,7 @@ Mouvement *delete_mouvement(Mouvement *mouv)
 
 void update_mouvement(Mouvement *mouv, Liste asteroids)
 {
-    const double epsilon = 0.01; // small value to avoid extreme forces
+    const double epsilon = 0.01;  // small value to avoid extreme forces
     const double max_force = 500; // maximum force to avoid extreme acceleration
     mouv->forceX = 0;
     mouv->forceY = 0;
@@ -75,7 +75,8 @@ void update_mouvement(Mouvement *mouv, Liste asteroids)
         double force = ast_tmp->taille * 2 * constante_gravitationnelle / distance_squared;
 
         // Cap the force to a maximum value
-        if (force > max_force) {
+        if (force > max_force)
+        {
             force = max_force;
         }
 
@@ -85,9 +86,6 @@ void update_mouvement(Mouvement *mouv, Liste asteroids)
 
         mouv->forceX += forceX;
         mouv->forceY += forceY;
-
-        printf("forceX: %f\n", mouv->forceX);
-        printf("forceY: %f\n", mouv->forceY);
 
         asteroids = asteroids->next;
     }
@@ -102,11 +100,6 @@ void update_mouvement(Mouvement *mouv, Liste asteroids)
         // Update the position of the asteroid
         mouv->posX += mouv->speedX * temps;
         mouv->posY += mouv->speedY * temps;
-
-        printf("posX: %f\n", mouv->posX);
-        printf("posY: %f\n", mouv->posY);
-        printf("speedX: %f\n", mouv->speedX);
-        printf("speedY: %f\n", mouv->speedY);
 
         mouv->angle += mouv->vitesse_rotation;
     }

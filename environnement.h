@@ -10,9 +10,12 @@ typedef struct environnement
     Background *fond;
     Liste asteroids; // Liste d'astéroides
     int nb_asteroid;
+    char **ast_img_paths;
+    double *vit_rot_inter;
+    int *vitesse_inter;
 } Environnement;
 
-extern Environnement *environnement_create(char *fond_img_path, char **ast_img_path,
+extern Environnement *environnement_create(char *fond_img_path, char **ast_img_paths,
                                            Vaisseau *vaisseau, int long_fenetre, int haut_fenetre,
                                            int nb_asteroid, double *vit_rot_inter, int *vitesse_inter);
 

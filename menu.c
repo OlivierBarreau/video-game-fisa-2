@@ -47,12 +47,11 @@ SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer)
     return texture;
 }
 
-void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect)
+void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect)
 {
     SDL_Event event;
     while (SDL_PollEvent(&event) != 0)
     {
-        // printf("test");
         if (event.type == SDL_QUIT)
         {
             *quit_pntr = true;
@@ -65,7 +64,6 @@ void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, S
                 mouseY >= startRect.y && mouseY <= startRect.y + startRect.h)
             { // If we click on Start or Resume game
                 // Handle start button click (e.g., start the game)
-                printf("Start/Resume/Resart button clicked!\n");
                 current_view->main_menu = 0;
                 current_view->pause_menu = 0;
                 current_view->death_menu = 0;
@@ -116,7 +114,7 @@ void destroyTextures(TextTexture *textTexture)
 }
 
 // Peut etre changer les Rect en pointeur
-void render_menu(TTF_Font *font, vue *current_view, TextTexture *textTextures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Renderer *renderer)
+void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Renderer *renderer)
 {
 
     // Clear screen

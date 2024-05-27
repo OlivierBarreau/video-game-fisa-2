@@ -38,8 +38,8 @@ extern SDL_Rect exitRect;
 extern SDL_Event event;
 
 extern void destroyTextures(TextTexture *textTexture);
-extern void render_menu(TTF_Font *gFont, vue *current_view, TextTexture *textTexture, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Renderer *renderer);
-extern void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect);
+extern void render_menu(vue *current_view, TextTexture *textTexture, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Renderer *renderer);
+extern void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect);
 extern SDL_Texture *loadTextTexture(const char *text, SDL_Color color, TTF_Font *gFont, SDL_Renderer *renderer);
 extern SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer);
 extern vue *init_views();

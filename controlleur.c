@@ -102,3 +102,24 @@ void delete_controlleur(Controlleur *c)
         free(c);
     }
 }
+
+void reset_clavier(Clavier *c)
+{
+    if (c)
+    {
+        c->up = 0;
+        c->down = 0;
+        c->left = 0;
+        c->right = 0;
+        c->space = 0;
+        c->escape = 0;
+    }
+}
+
+void reset_controlleur(Controlleur *c)
+{
+    if (c)
+    {
+        reset_clavier(c->clavier);
+    }
+}

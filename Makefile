@@ -53,6 +53,11 @@ install_mac:
 	brew install sdl2_image
 	brew install sdl2_ttf
 
+uninstall_mac:
+	brew update
+	brew uninstall sdl2_mixer
+	brew uninstall sdl2_image
+	brew uninstall sdl2_ttf
 
 install:
 	sudo apt update

@@ -3,21 +3,32 @@
 #include "environnement.h"
 #include "asteroid.h"
 #include "vaisseau.h"
-#include "graphic.h"
-#include "arsenal.h"
 #include "controlleur.h"
 #include "menu.h"
 #include <SDL_mixer.h>
 #include "camera.h"
 #include <SDL2/SDL_ttf.h>
 
-void reset_game(Vaisseau **ship, Environnement *env, Projectile *projectils, Bullet *bullets, Controlleur **controller, Clavier **keyboard)
+void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, Bullet **bullets,
+                Controlleur *controller, Graphic *graphic)
 {
     delete_vaisseau(*ship);
-    *ship = NULL;
+    reset_controlleur(controller);
+    cleanup_projectiles(projectiles);
+    cleanup_bullets(bullets);
+
     *ship = create_vaisseau();
 
-    *keyboard = NULL;
+    // Sauvegarde des anciennes valeurs de env
+    char *fond_path = env->fond->image_path;
+    char **aste_img_tab = env->ast_img_paths;
+    int nb_asteroid = env->nb_asteroid;
+    double *vit_rot_inter = env->vit_rot_inter;
+    int *vitesse_inter = env->vitesse_inter;
+
+    env = environnement_delete(env);
+    env = environnement_create(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
+                               nb_asteroid, vit_rot_inter, vitesse_inter);
 }
 
 int main(void)
@@ -199,12 +210,12 @@ int main(void)
     {
 
         if (current_view->game == 0)
-        {                                                                                             // si on est dans une des vues du menu
-            handleEvents_menu(quit_pntr, current_view, startRect, exitRect, resumeRect, restartRect); // check event in the main menu
+        {                                                                    // si on est dans une des vues du menu
+            handleEvents_menu(quit_pntr, current_view, startRect, exitRect); // check event in the main menu
             if (!is_menu_rendered)
             {
                 printf("menu is not rendered\n");
-                render_menu(graphic->font, current_view, textTextures, startRect, exitRect, resumeRect, restartRect, graphic->renderer); // render the main menu
+                render_menu(current_view, textTextures, startRect, exitRect, resumeRect, restartRect, graphic->renderer); // render the main menu
                 is_menu_rendered = true;
             }
             SDL_Delay(16);
@@ -228,6 +239,24 @@ int main(void)
                         current_view->game = 0;
                         current_view->pause_menu = 1;
                         //*quit_pntr = true;
+                    }
+                }
+
+                if (event.type == SDL_MOUSEBUTTONDOWN)
+                {
+                    int x = -1;
+                    int y = -1;
+                    SDL_GetMouseState(&x, &y);
+                    if (x > 30 && x < 200 && y > 30 && y < 70)
+                    {
+                        if (mode == 1)
+                        {
+                            mode = 0;
+                        }
+                        else
+                        {
+                            mode = 1;
+                        }
                     }
                 }
 
@@ -300,20 +329,6 @@ int main(void)
                     if (event.key.keysym.sym == SDLK_DOWN)
                         controlleur->clavier->down = 0;
                     break;
-                case SDL_MOUSEBUTTONDOWN:
-                    int x, y;
-                    SDL_GetMouseState(&x, &y);
-                    if (x > 30 && x < 200 && y > 30 && y < 70)
-                    {
-                        if (mode == 1)
-                        {
-                            mode = 0;
-                        }
-                        else
-                        {
-                            mode = 1;
-                        }
-                    }
                 }
             }
             // Update the ship's position before drawing
@@ -326,14 +341,15 @@ int main(void)
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
             {
-                printf("game over\n");
+
                 current_view->game = 0;
                 current_view->death_menu = 1;
-                reset_game(&ship, env, projectiles, bullets, controlleur, keyboard);
 
-                environnement_delete(env);
-                env = NULL;
-                env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
+                reset_game(&ship, env, projectiles, bullets, controlleur, graphic);
+
+                // environnement_delete(env);
+                // env = NULL;
+                // env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
             }
 
             // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
@@ -362,7 +378,7 @@ int main(void)
 
             // i want to draw button text to lock or unlock camera on screen
             SDL_Rect source = {0, 0, 200, 100};
-            SDL_Rect destination = {50, 50, 200, 100};
+            // SDL_Rect destination = {50, 50, 200, 100};
 
             SDL_Rect dstRect_off = {30, 30, surface_off->w, surface_off->h};
             SDL_Rect dstRect_on = {30, 30, surface_on->w, surface_on->h};
@@ -373,7 +389,6 @@ int main(void)
 
             if (mode == 1)
             {
-
                 SDL_RenderCopy(graphic->renderer, texture_on, &source, &dstRect_on);
                 // Draw the ship image with correct rotation
                 // Adjust dstRect for ship to center the ship image
@@ -390,7 +405,6 @@ int main(void)
             }
             else
             {
-                printf("mode off");
                 SDL_RenderCopy(graphic->renderer, texture_off, &source, &dstRect_off);
                 // Draw the ship image with correct rotation
                 // Adjust dstRect for ship to center the ship image
@@ -416,7 +430,7 @@ int main(void)
             SDL_Delay(16);
         }
     }
-    printf("fin prgrm");
+
     // Cleanup
     delete_vaisseau(ship);
     environnement_delete(env);
@@ -432,3 +446,20 @@ int main(void)
     delete_graphic(graphic);
     return EXIT_SUCCESS;
 }
+
+// void quit()
+// {
+//     delete_vaisseau(ship);
+//     environnement_delete(env);
+//     delete_controlleur(controlleur);
+//     free(arrow);
+//     cleanup_projectiles(projectiles);
+//     cleanup_bullets(bullets);
+//     destroyTextures(textTextures);
+//     Mix_FreeChunk(missile3);
+//     Mix_FreeChunk(missile2);
+//     Mix_FreeChunk(bg_sound);
+//     Mix_CloseAudio();
+//     delete_graphic(graphic);
+//     return EXIT_SUCCESS;
+// }
