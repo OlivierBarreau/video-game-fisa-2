@@ -288,5 +288,25 @@ TextTexture *load_all_text_texture(Graphic *graphic)
     textTextures->restartTexture = loadTextTexture("RESTART", textColor, graphic->font, graphic->renderer);
     textTextures->pauseTexture = loadTextTexture("RESUME", textColor, graphic->font, graphic->renderer);
     textTextures->startTexture = loadTextTexture("START GAME", textColor, graphic->font, graphic->renderer);
+    textTextures->GAME_over = loadTextTexture("GAME", textColor, graphic->font, graphic->renderer);
+    textTextures->game_OVER = loadTextTexture("OVER", textColor, graphic->font, graphic->renderer);
+
     return textTextures;
 }
+
+Missile_quantity *load_missile_amount_texture(Graphic *graphic, int big, int small)
+{
+    Missile_quantity *missilesTextures = calloc(1, sizeof(Missile_quantity));
+    SDL_Color textColor = {255, 255, 255, 255};
+    char big_missiles[17];
+    sprintf(big_missiles, "Rockets : %d", big);
+    char small_missiles[19];
+    sprintf(small_missiles, "Bullets : %d", small);
+
+    missilesTextures->bigMissileTexture = loadTextTexture(big_missiles, textColor, graphic->font, graphic->renderer);
+    missilesTextures->smallMissileTexture = loadTextTexture(small_missiles, textColor, graphic->font, graphic->renderer);
+    return missilesTextures;
+}
+
+
+

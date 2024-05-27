@@ -86,8 +86,8 @@ void update_mouvement(Mouvement *mouv, Liste asteroids)
         mouv->forceX += forceX;
         mouv->forceY += forceY;
 
-        printf("forceX: %f\n", mouv->forceX);
-        printf("forceY: %f\n", mouv->forceY);
+        //printf("forceX: %f\n", mouv->forceX);
+        //printf("forceY: %f\n", mouv->forceY);
 
         asteroids = asteroids->next;
     }
@@ -103,10 +103,10 @@ void update_mouvement(Mouvement *mouv, Liste asteroids)
         mouv->posX += mouv->speedX * temps;
         mouv->posY += mouv->speedY * temps;
 
-        printf("posX: %f\n", mouv->posX);
-        printf("posY: %f\n", mouv->posY);
-        printf("speedX: %f\n", mouv->speedX);
-        printf("speedY: %f\n", mouv->speedY);
+        //printf("posX: %f\n", mouv->posX);
+        //printf("posY: %f\n", mouv->posY);
+        //printf("speedX: %f\n", mouv->speedX);
+        //printf("speedY: %f\n", mouv->speedY);
 
         mouv->angle += mouv->vitesse_rotation;
     }

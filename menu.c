@@ -107,7 +107,21 @@ void destroyTextures(TextTexture *textTexture)
         SDL_DestroyTexture(textTexture->pauseTexture);
         textTexture->pauseTexture = NULL;
     }
-
+    if (textTexture->game_OVER != NULL)
+    {
+        SDL_DestroyTexture(textTexture->game_OVER);
+        textTexture->game_OVER = NULL;
+    }
+    if (textTexture->GAME_over != NULL)
+    {
+        SDL_DestroyTexture(textTexture->GAME_over);
+        textTexture->GAME_over = NULL;
+    }
+    if (textTexture->score != NULL)
+    {
+        SDL_DestroyTexture(textTexture->score);
+        textTexture->score = NULL;
+    }
     // Quit SDL_ttf
     TTF_Quit();
 
@@ -116,7 +130,7 @@ void destroyTextures(TextTexture *textTexture)
 }
 
 // Peut etre changer les Rect en pointeur
-void render_menu(TTF_Font *font, vue *current_view, TextTexture *textTextures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Renderer *renderer)
+void render_menu(TTF_Font *font, vue *current_view, TextTexture *textTextures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect,SDL_Rect GAME_over_FRECT,SDL_Rect game_OVER_LRECT,SDL_Rect score_Rect, SDL_Renderer *renderer)
 {
 
     // Clear screen
@@ -147,11 +161,19 @@ void render_menu(TTF_Font *font, vue *current_view, TextTexture *textTextures, S
         // Render buttons if textures are not already loaded
         SDL_RenderCopy(renderer, textTextures->restartTexture, NULL, &restartRect);
         SDL_RenderCopy(renderer, textTextures->exitTexture, NULL, &exitRect);
+        
+        SDL_RenderCopy(renderer, textTextures->score, NULL, &score_Rect);
+        SDL_RenderCopy(renderer, textTextures->GAME_over, NULL, &GAME_over_FRECT);
+        SDL_RenderCopy(renderer, textTextures->game_OVER, NULL, &game_OVER_LRECT);
+
     }
 
     // Update screen
     SDL_RenderPresent(renderer);
 }
+
+
+
 
 vue *init_views()
 {
