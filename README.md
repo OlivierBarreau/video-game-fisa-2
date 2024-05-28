@@ -32,7 +32,7 @@ Notre jeu est le jeu astéroïde.
 ### Menu du jeu
 
 Voici le menu de départ:
-![Cat](images/menu)
+![Cat](images/menu.png)
 
 Avec la souris,
 
@@ -55,10 +55,10 @@ Avec la souris,
 Il y a deux modes de jeu:
 
 - Avec la camera
-  ![Cat](images/fenetre_de_jeu_camera_on)
+  ![Cat](images/fenetre_de_jeu_camera_on.png)
 
 - Sans la caméra
-  ![Cat](images/fenetre_de_jeu_camera_off)
+  ![Cat](images/fenetre_de_jeu_camera_off.png)
 
 ## Déinstallation
 
