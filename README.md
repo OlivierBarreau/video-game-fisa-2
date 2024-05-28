@@ -27,6 +27,41 @@ Notre jeu est le jeu astéroïde.
 
 - `make run`
 
+## Règles du jeu
+
+### Menu du jeu
+
+Voici le menu de départ:
+![Cat](images/menu)
+
+Avec la souris,
+
+- cliquer sur "Start Game" pour commencer à jouer
+
+- cliquer sur "Resume" pour continuer à jouer
+  ![Cat](images/menu_resume.png)
+
+- cliquer sur "Restart" pour recommencer à jouer
+  ![Cat](images/menu_restart.png)
+
+- cliquer sur "Exit Game" pour quitter le jeu
+
+### Les commandes
+
+![Cat](images/clavier_indication.png)
+
+### Modes de jeu
+
+Il y a deux modes de jeu:
+
+- Avec la camera
+  ![Cat](images/fenetre_de_jeu_camera_on)
+
+- Sans la caméra
+  ![Cat](images/fenetre_de_jeu_camera_off)
+
+## Déinstallation
+
 ### Déinstallation des bibliothèques et dépendances :
 
 - **Mac :** `make uninstall_mac`
