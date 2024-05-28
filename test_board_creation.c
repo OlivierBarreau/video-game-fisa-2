@@ -37,12 +37,11 @@ void read_key_press(int *angle, int *pointeur_shipX, int *pointeur_shipY, SDL_Ke
         break;
     case SDLK_LEFT:
         etat_clavier->left = 1;
-        printf("%d\n", *angle);
+
         break;
     case SDLK_RIGHT:
         etat_clavier->right = 1;
 
-        printf("%d\n", *angle);
         break;
     case SDLK_SPACE:
         *pointeur_shipX = 320;
@@ -63,12 +62,11 @@ void read_key_release(int *angle, SDL_Keycode key, Keyboard_state *etat_clavier)
         break;
     case SDLK_LEFT:
         etat_clavier->left = 0;
-        printf("%d\n", *angle);
+
         break;
     case SDLK_RIGHT:
         etat_clavier->right = 0;
 
-        printf("%d\n", *angle);
         break;
     default:
         break;

@@ -11,6 +11,11 @@ typedef struct vaisseau
     int taille;
     float Thrust;
     float Angular_thrust;
+    int missiles_restant;
+    int balles_restantes;
+    int nb_asteroid_destroyed;
+    float time_alive;
+    int score;
 } Vaisseau;
 
 typedef struct direction_arrow

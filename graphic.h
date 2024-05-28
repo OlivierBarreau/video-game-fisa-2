@@ -2,9 +2,11 @@
 #define AFFICHAGE_H
 #include <SDL.h>
 #include <SDL_image.h>
+#include <SDL_ttf.h>
 #include "liste.h"
 #include "environnement.h"
 #include "vaisseau.h"
+#include "menu.h"
 
 typedef struct graphic
 {
@@ -13,6 +15,7 @@ typedef struct graphic
     int long_fenetre;
     int haut_fenetre;
     SDL_Rect *ast_tab;
+    TTF_Font *font;
     SDL_Texture **ast_textures;
 } Graphic;
 
@@ -31,5 +34,8 @@ extern void update_rect_table(Liste asteroids, SDL_Rect *tab);
 
 extern void set_graphic_ast_textures(Graphic *graphic, char *png[]);
 extern void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int life_point);
+
+extern TextTexture *load_all_text_texture(Graphic *graphic);
+extern Missile_quantity *load_missile_amount_texture(Graphic *graphic, int big, int small);
 
 #endif // AFFICHAGE_H

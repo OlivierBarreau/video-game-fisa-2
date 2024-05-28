@@ -1,5 +1,6 @@
 #include "mouvement.h"
 #include "tool_box.h"
+#include "asteroid.h"
 
 /*Effectuer une rotation d'un angle donné*/
 void rotate(Mouvement *mouv, double angle)
@@ -50,14 +51,56 @@ Mouvement *delete_mouvement(Mouvement *mouv)
     }
     return (Mouvement *)NULL;
 }
+#include <math.h>
+#include <stdio.h>
+#include <math.h>
+#include <stdio.h>
 
-void update_mouvement(Mouvement *mouv)
+void update_mouvement(Mouvement *mouv, Liste asteroids)
 {
-    double temps = 0.050; // secondes
+    const double epsilon = 0.01;  // small value to avoid extreme forces
+    const double max_force = 500; // maximum force to avoid extreme acceleration
+    mouv->forceX = 0;
+    mouv->forceY = 0;
+
+    // Calculate the Force to apply to the asteroid based on the gravitational pull of the other asteroids
+    while (asteroids)
+    {
+        Asteroid *ast_tmp = ((Asteroid *)asteroids->object);
+
+        double dx = ast_tmp->mouv->posX - mouv->posX;
+        double dy = ast_tmp->mouv->posY - mouv->posY;
+        double distance_squared = dx * dx + dy * dy + epsilon; // Add epsilon to avoid extreme forces
+
+        double force = ast_tmp->taille * 2 * constante_gravitationnelle / distance_squared;
+
+        // Cap the force to a maximum value
+        if (force > max_force)
+        {
+            force = max_force;
+        }
+
+        double distance = sqrt(distance_squared);
+        double forceX = force * (dx / distance);
+        double forceY = force * (dy / distance);
+
+        mouv->forceX += forceX;
+        mouv->forceY += forceY;
+
+        asteroids = asteroids->next;
+    }
+
+    double temps = 0.050; // seconds
     if (mouv)
     {
-        mouv->posX += mouv->vitesse * temps * cos(mouv->direction);
-        mouv->posY += mouv->vitesse * temps * sin(mouv->direction);
+        // Update the speed of the asteroid
+        mouv->speedX += mouv->forceX * temps;
+        mouv->speedY += mouv->forceY * temps;
+
+        // Update the position of the asteroid
+        mouv->posX += mouv->speedX * temps;
+        mouv->posY += mouv->speedY * temps;
+
         mouv->angle += mouv->vitesse_rotation;
     }
 }

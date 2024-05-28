@@ -1,17 +1,12 @@
 CFLAGS = -std=c99 -Wall -Wextra -pedantic
 CC = gcc
 
-
-
 test: test_game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o
-	$(CC) test_game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lcunit -lm -o test
+	$(CC) test_game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o -lSDL2 -lSDL2_mixer -lSDL2_image -lSDL2_ttf -lcunit -lm -o test
 
-game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o 
-	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o  -lSDL2 -lSDL2_mixer -lSDL2_image -lcunit -lm -o game
+game: game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o menu.o
+	$(CC) game.o vaisseau.o environnement.o asteroid.o background.o liste.o arsenal.o mouvement.o tool_box.o controlleur.o graphic.o camera.o menu.o -lSDL2 -lSDL2_mixer -lSDL2_image -lSDL2_ttf -lcunit -lm -o game
 #   compilateur source (lien vers une librairie) (Sortie)  
-
-
-
 
 game.o: game.c
 	$(CC) $(CFLAGS) -c game.c `sdl2-config --cflags --libs`
@@ -51,9 +46,24 @@ camera.o : camera.c camera.h
 
 test_game.o  : test_game.c
 	$(CC) $(CFLAGS) -c test_game.c `sdl2-config --cflags --libs`
+	
+menu.o: menu.c menu.h
+	$(CC) $(CFLAGS) -c  menu.c `sdl2-config --cflags --libs`
 
 run:
 	./game
+
+install_mac:
+	brew update
+	brew install sdl2_mixer
+	brew install sdl2_image
+	brew install sdl2_ttf
+
+uninstall_mac:
+	brew update
+	brew uninstall sdl2_mixer
+	brew uninstall sdl2_image
+	brew uninstall sdl2_ttf
 
 install:
 	sudo apt update
@@ -65,6 +75,8 @@ install:
 	sudo apt install libsdl2-mixer-dev
 #	CUnit
 	sudo apt install libcunit1-dev
+#	font
+	sudo apt install libsdl2-ttf-dev
 
 uninstall:
 	sudo apt remove libsdl2-dev
