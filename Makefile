@@ -78,11 +78,15 @@ install:
 #	font
 	sudo apt install libsdl2-ttf-dev
 
+# SDL_ttf 
+	sudo apt install libsdl2-ttf-dev
+
 uninstall:
 	sudo apt remove libsdl2-dev
 	sudo apt remove libsdl2-image-dev
 	sudo apt remove libsdl2-mixer-dev
 	sudo apt remove libcunit1-dev
+	sudo apt remove libsdl2-ttf-dev
 	sudo apt autoremove
 
 clean: 
