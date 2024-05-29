@@ -106,6 +106,12 @@ Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, Vais
     projectile_camera->active = projectile->active;
     projectile_camera->angle = projectile->angle;
     projectile_camera->taille = projectile->taille;
+    projectile_camera->fire_power = projectile->fire_power;
+    projectile_camera->speedX = projectile->speedX;
+    projectile_camera->speedY = projectile->speedY;
+    projectile_camera->time_alive = projectile->time_alive;
+
+
 
     return projectile_camera;
 }
@@ -160,6 +166,8 @@ Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, Vaisseau *vaisseau, 
     bullet_camera->taille = bullet->taille;
     bullet_camera->time_alive = bullet->time_alive;
 
+
+
     return bullet_camera;
 }
 
@@ -212,6 +220,12 @@ void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Vaisseau 
     object_camera->direction = object->direction;
     object_camera->vitesse = object->vitesse;
     object_camera->vitesse_rotation = object->vitesse_rotation;
+
+    object_camera->forceX = object->forceX;
+    object_camera->forceY = object->forceY;
+
+
+
 }
 
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, Projectile **projectiles, Bullet **bullets, float posX, float posY)

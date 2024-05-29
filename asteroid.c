@@ -213,13 +213,22 @@ Liste asteroid_destroy(Liste liste)
     {
         Liste previous = liste->previous;
         Liste next = liste->next;
-
+        printf("%p\n", previous);
+        printf("%p\n", next);
         if (previous)
+        {
             previous->next = next;
+        }
+
+            
         if (next)
+        {
             next->previous = previous;
+        }
         delete_asteroid((Asteroid *)liste->object);
         delete_liste_case(liste);
+      
+       
         // Return head of list
         if (previous)
         {
