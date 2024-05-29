@@ -23,15 +23,12 @@ void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, B
     char *fond_path = env->fond->image_path;
     char **aste_img_tab = env->ast_img_paths;
     int nb_asteroid = env->nb_asteroid;
-    printf("nbaste : %d\n", nb_asteroid);
-
     double *vit_rot_inter = env->vit_rot_inter;
     int *vitesse_inter = env->vitesse_inter;
 
     env = environnement_delete(env);
     env = environnement_create(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
                                nb_asteroid, vit_rot_inter, vitesse_inter);
-    printf("liste_length : %d\n", liste_length(env->asteroids));
 }
 
 int main(void)
