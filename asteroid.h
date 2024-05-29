@@ -32,18 +32,18 @@ extern Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisse
 extern Asteroid *delete_asteroid(Asteroid *asteroid);
 
 /**/
-extern Liste asteroid_destroy(Liste liste);
+extern Liste destroy_asteroid(Liste liste);
 
 extern Liste asteroid_l_del_next(Liste liste);
 
 /*Supprime la liste des asteroides*/
-extern Liste asteroid_liste_delete(Liste liste);
+extern Liste delete_asteroid_liste(Liste liste);
 
 /*Met à jour une astéroide*/
-extern void asteroid_update(Asteroid *asteroid, Liste liste);
+extern void update_asteroid(Asteroid *asteroid, Liste liste);
 
 /*Met à jour la liste des astéroides*/
-extern Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_fenetre,
+extern Liste update_asteroid_liste(Liste liste, int nb_asteroid, char **png, int long_fenetre,
                                    int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau);
 
 extern Liste check_existance(Liste liste, Vaisseau *vaisseau);

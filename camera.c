@@ -11,28 +11,28 @@
 Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, Projectile **projectiles, Bullet **bullets, float posX, float posY)
 {
     Camera *camera = calloc(1, sizeof(Camera));
-    camera->env = set_env_offset(vaisseau, environnement, graphic, posX, posY);
+    camera->env = set_env_offset(environnement, graphic, posX, posY);
     camera->vaisseau = set_vaisseau_offset(vaisseau, graphic, posX, posY);
-    camera->projectiles = set_projectiles_offset(projectiles, graphic, vaisseau, posX, posY);
-    camera->bullets = set_bullets_offset(bullets, graphic, vaisseau, posX, posY);
+    camera->projectiles = set_projectiles_offset(projectiles, graphic, posX, posY);
+    camera->bullets = set_bullets_offset(bullets, graphic, posX, posY);
     return camera;
 }
 
 // Crée le nouvel environnement avec les nouvelles positions des asteroids par rapport
 //  à celle du vaisseau centré sur la fenêtre
-Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, float posX, float posY)
+Environnement *set_env_offset(Environnement *environnement, Graphic *graphic, float posX, float posY)
 {
     Environnement *env_camera = calloc(1, sizeof(Environnement));
 
     Liste asteroids = environnement->asteroids;
-    env_camera->asteroids = liste_create();
+    env_camera->asteroids = create_liste();
 
     while (asteroids)
     {
         Asteroid *asteroid_camera = calloc(1, sizeof(Asteroid));
         asteroid_camera->mouv = calloc(1, sizeof(Mouvement));
 
-        set_mouvement_offset(asteroid_camera->mouv, ((Asteroid *)asteroids->object)->mouv, vaisseau, graphic, posX, posY);
+        set_mouvement_offset(asteroid_camera->mouv, ((Asteroid *)asteroids->object)->mouv, graphic, posX, posY);
         asteroid_camera->dommage = ((Asteroid *)asteroids->object)->dommage;
         asteroid_camera->taille = ((Asteroid *)asteroids->object)->taille;
         asteroid_camera->texture_id = ((Asteroid *)asteroids->object)->texture_id;
@@ -60,7 +60,6 @@ Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic, float posX, 
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
 
-
     float camera_offset_x = vaisseau->mouv->posX - posX;
     float camera_offset_y = vaisseau->mouv->posY - posY;
 
@@ -83,7 +82,7 @@ Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic, float posX, 
     return vaisseau_camera;
 }
 
-Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY)
+Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, float posX, float posY)
 {
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
@@ -111,12 +110,10 @@ Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, Vais
     projectile_camera->speedY = projectile->speedY;
     projectile_camera->time_alive = projectile->time_alive;
 
-
-
     return projectile_camera;
 }
 
-Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY)
+Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, float posX, float posY)
 {
     Projectile **projectiles_camera = (Projectile **)calloc(MAX_MISSILE, sizeof(Projectile *));
     if (projectiles_camera == NULL)
@@ -130,7 +127,7 @@ Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, 
         if (projectiles[i] != NULL)
         {
             Projectile *projectile_camera = (Projectile *)calloc(1, sizeof(Projectile));
-            projectile_camera = set_projectile_offset(projectiles[i], graphic, vaisseau, posX, posY);
+            projectile_camera = set_projectile_offset(projectiles[i], graphic, posX, posY);
             if (projectile_camera != NULL)
             {
                 add_projectile(projectile_camera, projectiles_camera);
@@ -140,7 +137,7 @@ Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, 
     return projectiles_camera;
 }
 
-Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY)
+Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, float posX, float posY)
 {
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
@@ -148,7 +145,6 @@ Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, Vaisseau *vaisseau, 
     // Distance du vaisseau par rapport au centre
     float camera_offset_x = center_x - posX;
     float camera_offset_y = center_y - posY;
-
 
     Bullet *bullet_camera = (Bullet *)calloc(1, sizeof(Bullet));
     if (bullet_camera == NULL)
@@ -166,12 +162,10 @@ Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, Vaisseau *vaisseau, 
     bullet_camera->taille = bullet->taille;
     bullet_camera->time_alive = bullet->time_alive;
 
-
-
     return bullet_camera;
 }
 
-Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY)
+Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, float posX, float posY)
 {
     Bullet **bullets_camera = (Bullet **)calloc(MAX_BULLETS, sizeof(Bullet *));
     if (bullets_camera == NULL)
@@ -185,7 +179,7 @@ Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, Vaisseau *vaisse
         if (bullets[i] != NULL)
         {
             Bullet *bullet_camera = (Bullet *)calloc(1, sizeof(Bullet));
-            bullet_camera = set_bullet_offset(bullets[i], graphic, vaisseau, posX, posY);
+            bullet_camera = set_bullet_offset(bullets[i], graphic, posX, posY);
             if (bullet_camera != NULL)
             {
                 add_bullet(bullet_camera, bullets_camera);
@@ -195,7 +189,7 @@ Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, Vaisseau *vaisse
     return bullets_camera;
 }
 
-void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Vaisseau *vaisseau, Graphic *graphic, float posX, float posY)
+void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Graphic *graphic, float posX, float posY)
 {
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
@@ -223,20 +217,17 @@ void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Vaisseau 
 
     object_camera->forceX = object->forceX;
     object_camera->forceY = object->forceY;
-
-
-
 }
 
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, Projectile **projectiles, Bullet **bullets, float posX, float posY)
 {
-    camera->env = set_env_offset(vaisseau, environnement, graphic, posX, posY);
+    camera->env = set_env_offset(environnement, graphic, posX, posY);
     camera->vaisseau = set_vaisseau_offset(vaisseau, graphic, posX, posY);
-    camera->projectiles = set_projectiles_offset(projectiles, graphic, vaisseau, posX, posY);
-    camera->bullets = set_bullets_offset(bullets, graphic, vaisseau, posX, posY);
+    camera->projectiles = set_projectiles_offset(projectiles, graphic, posX, posY);
+    camera->bullets = set_bullets_offset(bullets, graphic, posX, posY);
 }
 
-void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic, float posX, float posY)
+void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 {
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;

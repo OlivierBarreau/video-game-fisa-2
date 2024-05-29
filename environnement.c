@@ -6,7 +6,7 @@
 #include <stdbool.h>
 
 /*Créer un environnement*/
-Environnement *environnement_create(char *fond_img_path, char **ast_img_paths,
+Environnement *create_environnement(char *fond_img_path, char **ast_img_paths,
                                     Vaisseau *vaisseau, int long_fenetre, int haut_fenetre,
                                     int nb_asteroid, double *vit_rot_inter, int *vitesse_inter)
 {
@@ -14,7 +14,7 @@ Environnement *environnement_create(char *fond_img_path, char **ast_img_paths,
     if (env)
     {
         // Background
-        Background *bg = background_create(fond_img_path);
+        Background *bg = create_background(fond_img_path);
         if (bg)
             env->fond = bg;
 
@@ -35,23 +35,23 @@ Environnement *environnement_create(char *fond_img_path, char **ast_img_paths,
 }
 
 /*Supprimer les éléments de l'environnement et l'environnement*/
-Environnement *environnement_delete(Environnement *env)
+Environnement *delete_environnement(Environnement *env)
 {
     if (env)
     {
-        background_delete(env->fond);
-        asteroid_liste_delete(env->asteroids);
+        delete_background(env->fond);
+        delete_asteroid_liste(env->asteroids);
         free(env);
     }
     return (Environnement *)NULL;
 }
 
-void environnement_update(Environnement *env, char **png, int long_fenetre,
+void update_environnement(Environnement *env, char **png, int long_fenetre,
                           int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau)
 {
     if (env)
     {
-        env->asteroids = asteroid_liste_update(env->asteroids, env->nb_asteroid, png, long_fenetre,
+        env->asteroids = update_asteroid_liste(env->asteroids, env->nb_asteroid, png, long_fenetre,
                                                haut_fenetre, vit_rot_inter, vitesse_inter, vaisseau);
     }
 }

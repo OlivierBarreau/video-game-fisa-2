@@ -4,7 +4,7 @@
 /* Déclaration des prototypes des fonctions de test */
 void test_create_case(void);
 void test_delete_case(void);
-void test_liste_create(void);
+void test_create_liste(void);
 void test_liste_head(void);
 void test_liste_tail(void);
 void test_liste_next(void);
@@ -16,9 +16,10 @@ void test_delete_liste(void);
 void test_insert_liste(void);
 
 /* Implémentation des fonctions de test */
-void test_create_case(void) {
+void test_create_case(void)
+{
     Element obj = (Element)malloc(sizeof(int)); // Supposons que Element soit un pointeur vers int
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     Case *c = create_case(obj, NULL, NULL);
     CU_ASSERT_PTR_NOT_NULL(c);
     CU_ASSERT_PTR_EQUAL(c->object, obj);
@@ -28,17 +29,19 @@ void test_create_case(void) {
     free(obj);
 }
 
-void test_delete_case(void) {
+void test_delete_case(void)
+{
     Element obj = (Element)malloc(sizeof(int));
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     Case *c = create_case(obj, NULL, NULL);
     c = delete_case(c);
     CU_ASSERT_PTR_NULL(c);
     free(obj);
 }
 
-void test_liste_create(void) {
-    Liste l = liste_create();
+void test_create_liste(void)
+{
+    Liste l = create_liste();
     CU_ASSERT_PTR_NOT_NULL(l);
     CU_ASSERT_PTR_NULL(l->object);
     CU_ASSERT_PTR_NULL(l->previous);
@@ -46,10 +49,11 @@ void test_liste_create(void) {
     delete_case(l);
 }
 
-void test_liste_head(void) {
-    Liste l = liste_create();
+void test_liste_head(void)
+{
+    Liste l = create_liste();
     Element obj = (Element)malloc(sizeof(int));
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     l = insert_liste(obj, l);
     Liste head = liste_head(l);
     CU_ASSERT_PTR_NOT_NULL(head);
@@ -58,10 +62,11 @@ void test_liste_head(void) {
     free(obj);
 }
 
-void test_liste_tail(void) {
-    Liste l = liste_create();
+void test_liste_tail(void)
+{
+    Liste l = create_liste();
     Element obj = (Element)malloc(sizeof(int));
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     l = insert_liste(obj, l);
     Liste tail = liste_tail(l);
     CU_ASSERT_PTR_NOT_NULL(tail);
@@ -70,12 +75,13 @@ void test_liste_tail(void) {
     free(obj);
 }
 
-void test_liste_next(void) {
-    Liste l = liste_create();
+void test_liste_next(void)
+{
+    Liste l = create_liste();
     Element obj1 = (Element)malloc(sizeof(int));
-    *(int*)obj1 = 42;
+    *(int *)obj1 = 42;
     Element obj2 = (Element)malloc(sizeof(int));
-    *(int*)obj2 = 43;
+    *(int *)obj2 = 43;
     l = insert_liste(obj1, l);
     l = insert_liste(obj2, l);
     Liste next = liste_next(l);
@@ -86,12 +92,13 @@ void test_liste_next(void) {
     free(obj2);
 }
 
-void test_liste_length(void) {
-    Liste l = liste_create();
+void test_liste_length(void)
+{
+    Liste l = create_liste();
     Element obj1 = (Element)malloc(sizeof(int));
-    *(int*)obj1 = 42;
+    *(int *)obj1 = 42;
     Element obj2 = (Element)malloc(sizeof(int));
-    *(int*)obj2 = 43;
+    *(int *)obj2 = 43;
     l = insert_liste(obj1, l);
     l = insert_liste(obj2, l);
     int length = liste_length(l);
@@ -101,12 +108,13 @@ void test_liste_length(void) {
     free(obj2);
 }
 
-void test_liste_previous(void) {
-    Liste l = liste_create();
+void test_liste_previous(void)
+{
+    Liste l = create_liste();
     Element obj1 = (Element)malloc(sizeof(int));
-    *(int*)obj1 = 42;
+    *(int *)obj1 = 42;
     Element obj2 = (Element)malloc(sizeof(int));
-    *(int*)obj2 = 43;
+    *(int *)obj2 = 43;
     l = insert_liste(obj1, l);
     l = insert_liste(obj2, l);
     Liste next = liste_next(l);
@@ -118,10 +126,11 @@ void test_liste_previous(void) {
     free(obj2);
 }
 
-void test_get_liste_object(void) {
-    Liste l = liste_create();
+void test_get_liste_object(void)
+{
+    Liste l = create_liste();
     Element obj = (Element)malloc(sizeof(int));
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     l = insert_liste(obj, l);
     Element obj_returned = get_liste_object(l);
     CU_ASSERT_PTR_EQUAL(obj_returned, obj);
@@ -129,22 +138,24 @@ void test_get_liste_object(void) {
     free(obj);
 }
 
-void test_delete_liste_case(void) {
-    Liste l = liste_create();
+void test_delete_liste_case(void)
+{
+    Liste l = create_liste();
     Element obj = (Element)malloc(sizeof(int));
-    *(int*)obj = 42;
+    *(int *)obj = 42;
     l = insert_liste(obj, l);
     l = delete_liste_case(l);
     CU_ASSERT_PTR_NULL(l);
     free(obj);
 }
 
-void test_delete_liste(void) {
-    Liste l = liste_create();
+void test_delete_liste(void)
+{
+    Liste l = create_liste();
     Element obj1 = (Element)malloc(sizeof(int));
-    *(int*)obj1 = 42;
+    *(int *)obj1 = 42;
     Element obj2 = (Element)malloc(sizeof(int));
-    *(int*)obj2 = 43;
+    *(int *)obj2 = 43;
     l = insert_liste(obj1, l);
     l = insert_liste(obj2, l);
     l = delete_liste(l);
@@ -153,12 +164,13 @@ void test_delete_liste(void) {
     free(obj2);
 }
 
-void test_insert_liste(void) {
-    Liste l = liste_create();
+void test_insert_liste(void)
+{
+    Liste l = create_liste();
     Element obj1 = (Element)malloc(sizeof(int));
-    *(int*)obj1 = 42;
+    *(int *)obj1 = 42;
     Element obj2 = (Element)malloc(sizeof(int));
-    *(int*)obj2 = 43;
+    *(int *)obj2 = 43;
     l = insert_liste(obj1, l);
     l = insert_liste(obj2, l);
     CU_ASSERT_EQUAL(liste_length(l), 2);
@@ -171,13 +183,14 @@ void test_insert_liste(void) {
     free(obj2);
 }
 
-int main() {
+int main()
+{
     CU_initialize_registry();
 
     CU_pSuite pSuite = CU_add_suite("Suite de tests pour les fonctions de liste", 0, 0);
     CU_add_test(pSuite, "test de create_case", test_create_case);
     CU_add_test(pSuite, "test de delete_case", test_delete_case);
-    CU_add_test(pSuite, "test de liste_create", test_liste_create);
+    CU_add_test(pSuite, "test de create_liste", test_create_liste);
     CU_add_test(pSuite, "test de liste_head", test_liste_head);
     CU_add_test(pSuite, "test de liste_tail", test_liste_tail);
     CU_add_test(pSuite, "test de liste_next", test_liste_next);

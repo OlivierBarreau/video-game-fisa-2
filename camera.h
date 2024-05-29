@@ -16,16 +16,16 @@ typedef struct camera
 } Camera;
 
 Camera *create_camera(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, Projectile **projectiles, Bullet **bullets, float posX, float posY);
-Environnement *set_env_offset(Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, float posX, float posY);
+Environnement *set_env_offset(Environnement *environnement, Graphic *graphic, float posX, float posY);
 Vaisseau *set_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic, float posX, float posY);
-Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY);
-Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY);
-Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY);
-Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, Vaisseau *vaisseau, float posX, float posY);
+Projectile *set_projectile_offset(Projectile *projectile, Graphic *graphic, float posX, float posY);
+Projectile **set_projectiles_offset(Projectile **projectiles, Graphic *graphic, float posX, float posY);
+Bullet *set_bullet_offset(Bullet *bullet, Graphic *graphic, float posX, float posY);
+Bullet **set_bullets_offset(Bullet **bullets, Graphic *graphic, float posX, float posY);
 
-void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Vaisseau *vaisseau, Graphic *graphic, float posX, float posY);
+void set_mouvement_offset(Mouvement *object_camera, Mouvement *object, Graphic *graphic, float posX, float posY);
 void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnement, Graphic *graphic, Projectile **projectiles, Bullet **bullets, float posX, float posY);
-void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic, float posX, float posY);
+void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic);
 void delete_camera(Camera *camera);
 
 #endif
