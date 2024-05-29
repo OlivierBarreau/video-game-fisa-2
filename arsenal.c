@@ -157,6 +157,7 @@ void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rend
             Projectile *newProjectile = create_projectile(ship, renderer);
             if (newProjectile != NULL)
             {
+                // Charger le son du missile
                 Mix_PlayChannel(2, missile, 0);
                 add_projectile(newProjectile, projectiles);
                 lastmissileTime = currentTime; // Mettre à jour le temps du dernier tir
@@ -295,10 +296,11 @@ void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rende
         if (currentTime - lastBulletTime >= BULLETS_COOLDOWN * 1000)
         {
             Bullet *newBullet = create_bullet(ship, renderer);
-            
+
             if (newBullet != NULL)
             {
                 add_bullet(newBullet, bullets);
+                // Charger le son du laser
                 Mix_PlayChannel(3, bullet, 0);
                 lastBulletTime = currentTime; // Mettre à jour le temps du dernier tir
                 ship->balles_restantes--;

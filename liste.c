@@ -145,11 +145,11 @@ Liste delete_liste(Liste liste)
 */
 Liste insert_liste(Element objet, Liste liste)
 {
-    Liste l = liste_create();
 
-    if (l)
+    if (liste == (Case *)NULL)
     {
-        if (liste == (Case *)NULL)
+        Liste l = liste_create();
+        if (l)
         {
             l->previous = liste;
             if (objet)
@@ -157,24 +157,31 @@ Liste insert_liste(Element objet, Liste liste)
             l->next = (Liste)NULL;
             return l;
         }
-        else if (liste)
+    }
+    else if (liste)
+    {
+        Liste tail = liste_tail(liste);
+        if (tail && objet)
         {
-            Liste tail = liste_tail(liste);
-            if (tail && objet)
+            if (tail->object)
             {
-                if (tail->object)
+                Liste l = liste_create();
+                if (l)
                 {
                     tail->next = l;
                     l->previous = tail;
                     l->object = objet;
                     l->next = (Liste)NULL;
-                }else
-                {
-                    tail->object = objet;
+                    return liste_head(l);
                 }
             }
-            return liste_head(l);
+            else
+            {
+                tail->object = objet;
+                return liste_head(tail);
+            }
         }
     }
+
     return liste;
 }
