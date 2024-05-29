@@ -212,7 +212,9 @@ int main(void)
     }
 
     // Initialisation camera
-    Camera *camera = create_camera(ship, env, graphic, projectiles, bullets);
+    float posX = long_fenetre/2;
+    float posY = haut_fenetre/2;
+    Camera *camera = create_camera(ship, env, graphic, projectiles, bullets, posX, posY);
 
     while (!quit)
     {
@@ -266,6 +268,8 @@ int main(void)
                     {
                         if (mode == 1)
                         {
+                            posX = ship->mouv->posX;
+                            posY = ship->mouv->posY;
                             mode = 0;
                         }
                         else
@@ -336,6 +340,8 @@ int main(void)
                 printf("game over, score final : %d\n", score_final);
                 current_view->game = 0;
                 current_view->death_menu = 1;
+                posX = long_fenetre/2;
+                posY = haut_fenetre/2;
 
                 reset_game(&ship, env, projectiles, bullets, controlleur, graphic);
             }
@@ -385,7 +391,7 @@ int main(void)
                 // Adjust dstRect for ship to center the ship image
                 // update_camera(camera, ship, env, graphic, projectiles, bullets);
                 update_direction_arrow(arrow, camera->vaisseau);
-                update_camera(camera, ship, env, graphic, projectiles, bullets);
+                update_camera(camera, ship, env, graphic, projectiles, bullets, ship->mouv->posX, ship->mouv->posY);
                 draw_vaisseau(graphic, monImage, camera->vaisseau);
                 SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
                 SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
@@ -401,15 +407,17 @@ int main(void)
                 SDL_RenderCopy(graphic->renderer, texture_off, &source, &dstRect_off);
                 // Draw the ship image with correct rotation
                 // Adjust dstRect for ship to center the ship image
-                draw_vaisseau(graphic, monImage, ship);
-                SDL_Rect dstRect2 = {(int)(ship->mouv->posX) - arrowRect.w / 2, (int)(ship->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
-                SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                               // Rotation center exactly in the middle of dstRect2
+                update_direction_arrow(arrow, camera->vaisseau);
+                update_camera(camera, ship, env, graphic, projectiles, bullets, posX, posY);
+                draw_vaisseau(graphic, monImage, camera->vaisseau);
+                SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
+                SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
                 SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
                 SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
                 SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
-                draw_projectiles(graphic->renderer, projectiles);
-                draw_bullets(graphic->renderer, bullets);
-                draw_environnement(env, graphic);
+                draw_projectiles(graphic->renderer, camera->projectiles);
+                draw_bullets(graphic->renderer, camera->bullets);
+                draw_environnement(camera->env, graphic);
             }
 
             one_tour++;
