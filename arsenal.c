@@ -2,6 +2,7 @@
 #include "stdlib.h"
 #include "mouvement.h"
 #include "tool_box.h"
+#include <SDL_mixer.h>
 
 // Missiles
 
@@ -144,7 +145,7 @@ void cleanup_projectiles(Projectile **projectiles)
 }
 
 // Fonction pour gérer le tir des balles
-void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Projectile **projectiles)
+void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Projectile **projectiles, Mix_Chunk *missile)
 {
     static Uint32 lastmissileTime = 0;
     if (keyboard->space && ship->missiles_restant > 0)
@@ -156,6 +157,7 @@ void handle_missile_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rend
             Projectile *newProjectile = create_projectile(ship, renderer);
             if (newProjectile != NULL)
             {
+                Mix_PlayChannel(2, missile, 0);
                 add_projectile(newProjectile, projectiles);
                 lastmissileTime = currentTime; // Mettre à jour le temps du dernier tir
                 ship->missiles_restant--;
@@ -282,7 +284,7 @@ void cleanup_bullets(Bullet **bullets)
 }
 
 // Fonction pour gérer le tir des balles
-void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Bullet **bullets)
+void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *renderer, Bullet **bullets, Mix_Chunk *bullet)
 {
     static Uint32 lastBulletTime = 0;
 
@@ -293,9 +295,11 @@ void handle_bullet_firing(Clavier *keyboard, Vaisseau *ship, SDL_Renderer *rende
         if (currentTime - lastBulletTime >= BULLETS_COOLDOWN * 1000)
         {
             Bullet *newBullet = create_bullet(ship, renderer);
+            
             if (newBullet != NULL)
             {
                 add_bullet(newBullet, bullets);
+                Mix_PlayChannel(3, bullet, 0);
                 lastBulletTime = currentTime; // Mettre à jour le temps du dernier tir
                 ship->balles_restantes--;
             }
