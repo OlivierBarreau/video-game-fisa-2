@@ -76,6 +76,7 @@ int liste_length(Liste liste)
 {
     if (liste)
     {
+        liste = liste_head(liste);
         int compteur = 0;
         while (liste)
         {
@@ -161,10 +162,16 @@ Liste insert_liste(Element objet, Liste liste)
             Liste tail = liste_tail(liste);
             if (tail && objet)
             {
-                tail->next = l;
-                l->previous = tail;
-                l->object = objet;
-                l->next = (Liste)NULL;
+                if (tail->object)
+                {
+                    tail->next = l;
+                    l->previous = tail;
+                    l->object = objet;
+                    l->next = (Liste)NULL;
+                }else
+                {
+                    tail->object = objet;
+                }
             }
             return liste_head(l);
         }
