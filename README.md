@@ -21,6 +21,16 @@ Notre jeu est le jeu astéroïde.
 
 - `make clean_all`
 
+## Les tests unitaires
+
+### Compilation :
+
+- `make test`
+
+### Lancement des tests :
+
+- `make run_test`
+
 ## Utilisation
 
 ### Lancement du jeu :

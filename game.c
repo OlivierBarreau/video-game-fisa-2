@@ -26,8 +26,8 @@ void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, B
     double *vit_rot_inter = env->vit_rot_inter;
     int *vitesse_inter = env->vitesse_inter;
 
-    env = environnement_delete(env);
-    env = environnement_create(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
+    env = delete_environnement(env);
+    env = create_environnement(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
                                nb_asteroid, vit_rot_inter, vitesse_inter);
 }
 
@@ -151,7 +151,7 @@ int main(void)
     set_graphic_ast_textures(graphic, aste_img_tab);
     double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
     int vitesse_inter[] = {20, 50};
-    env = environnement_create(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
+    env = create_environnement(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
     if (!env)
     {
         printf("Failed to create environment.\n");
@@ -224,8 +224,6 @@ int main(void)
             handleEvents_menu(quit_pntr, current_view, startRect, exitRect); // check event in the main menu
             if (!is_menu_rendered)
             {
-                // printf("menu is not rendered\n");
-
                 char score_txt[100];
                 sprintf(score_txt, "Score : %d", score_final);
                 SDL_Rect score_Rect = {740, 330, 30 * strlen(score_txt), 50};
@@ -318,7 +316,7 @@ int main(void)
                 }
             }
             // Update the ship's position before drawing
-            environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, ship);
+            update_environnement(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, ship);
             update_vaisseau(ship, controlleur, deltaTime);
             update_direction_arrow(arrow, ship);
             handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets, bullet_son);
@@ -327,11 +325,7 @@ int main(void)
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
             {
-                printf("ship>score %d\n", ship->score);
-                printf("ship>time_alive %f\n", ship->time_alive);
                 score_final = round(ship->score + (ship->time_alive) * 20);
-
-                printf("game over, score final : %d\n", score_final);
                 current_view->game = 0;
                 current_view->death_menu = 1;
                 posX = long_fenetre / 2;
@@ -430,7 +424,7 @@ int main(void)
 
     // Cleanup
     delete_vaisseau(ship);
-    environnement_delete(env);
+    delete_environnement(env);
     delete_controlleur(controlleur);
     free(arrow);
     cleanup_projectiles(projectiles);
@@ -447,7 +441,7 @@ int main(void)
 // void quit()
 // {
 //     delete_vaisseau(ship);
-//     environnement_delete(env);
+//     delete_environnement(env);
 //     delete_controlleur(controlleur);
 //     free(arrow);
 //     cleanup_projectiles(projectiles);
