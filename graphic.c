@@ -195,7 +195,6 @@ SDL_Rect *create_rect_table(Liste asteroids)
 void update_rect_table(Liste asteroids, SDL_Rect *tab)
 {
     int nb_asteroid = liste_length(asteroids);
-    printf("nb_asteroid %d\n", nb_asteroid);
     tab = realloc(tab, nb_asteroid * sizeof(SDL_Rect));
     int cpt = 0;
     while (asteroids)
@@ -308,6 +307,3 @@ Missile_quantity *load_missile_amount_texture(Graphic *graphic, int big, int sma
     missilesTextures->smallMissileTexture = loadTextTexture(small_missiles, textColor, graphic->font, graphic->renderer);
     return missilesTextures;
 }
-
-
-

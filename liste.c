@@ -31,7 +31,7 @@ Case *delete_case(Case *unecase)
 
 /*Créer la premiere case de la liste
     Renvoie le pointeur de cette case qui est considéré comme une liste*/
-Liste liste_create()
+Liste create_liste()
 {
     Liste l = create_case(NULL, (Case *)NULL, (Case *)NULL);
     return l;
@@ -148,7 +148,7 @@ Liste insert_liste(Element objet, Liste liste)
 
     if (liste == (Case *)NULL)
     {
-        Liste l = liste_create();
+        Liste l = create_liste();
         if (l)
         {
             l->previous = liste;
@@ -165,7 +165,7 @@ Liste insert_liste(Element objet, Liste liste)
         {
             if (tail->object)
             {
-                Liste l = liste_create();
+                Liste l = create_liste();
                 if (l)
                 {
                     tail->next = l;

@@ -207,7 +207,7 @@ Liste create_asteroid_liste(int nb_asteroid, char **png, Vaisseau *vaisseau,
  * Désallocation de la case contenant l'astéroide
  * Mise à jour de la table
  */
-Liste asteroid_destroy(Liste liste)
+Liste destroy_asteroid(Liste liste)
 {
     if (liste)
     {
@@ -254,7 +254,7 @@ Liste asteroid_l_del_next(Liste liste)
     return liste;
 }
 
-Liste asteroid_liste_delete(Liste liste)
+Liste delete_asteroid_liste(Liste liste)
 {
     if (liste)
     {
@@ -269,7 +269,7 @@ Liste asteroid_liste_delete(Liste liste)
     return liste;
 }
 /*Different method of deletion*/
-Liste asteroid_liste_delete_2(Liste liste)
+Liste delete_asteroid_liste_2(Liste liste)
 {
     if (liste)
     {
@@ -290,7 +290,7 @@ Liste asteroid_liste_delete_2(Liste liste)
 }
 
 /*Met à jour la position de l'astéroide*/
-void asteroid_update(Asteroid *asteroid, Liste liste)
+void update_asteroid(Asteroid *asteroid, Liste liste)
 {
     if (asteroid)
     {
@@ -309,7 +309,7 @@ void asteroid_update(Asteroid *asteroid, Liste liste)
 }
 
 /*Met à jour la position des astéroides de la liste*/
-Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_fenetre,
+Liste update_asteroid_liste(Liste liste, int nb_asteroid, char **png, int long_fenetre,
                             int haut_fenetre, double *vit_rot_inter, int *vitesse_inter, Vaisseau *vaisseau)
 {
     if (liste)
@@ -322,7 +322,7 @@ Liste asteroid_liste_update(Liste liste, int nb_asteroid, char **png, int long_f
         while (liste)
         {
             Liste next = liste->next;
-            asteroid_update((Asteroid *)liste->object, liste);
+            update_asteroid((Asteroid *)liste->object, liste);
             head = check_existance(liste, vaisseau);
             liste = next;
         }
@@ -347,13 +347,13 @@ Liste check_existance(Liste liste, Vaisseau *vaisseau)
         double deltaY = ast->mouv->posY;
         if (ast->life_point <= 0)
         {
-            head = asteroid_destroy(liste);
+            head = destroy_asteroid(liste);
             return head;
         }
 
         if (deltaX < vaisseau->mouv->posX - 1000 || deltaX > vaisseau->mouv->posX + 1000 || deltaY > vaisseau->mouv->posY + 1000 || deltaY < vaisseau->mouv->posY - 1000)
         {
-            head = asteroid_destroy(liste);
+            head = destroy_asteroid(liste);
             return head;
         }
 

@@ -3,7 +3,7 @@
 #include <stdlib.h>
 #include <string.h>
 
-Background *background_create(char *image_path)
+Background *create_background(char *image_path)
 {
     Background *fond = calloc(1, sizeof(Background));
 
@@ -26,7 +26,7 @@ Background *background_create(char *image_path)
     return (Background *)NULL;
 }
 
-Background *background_delete(Background *background)
+Background *delete_background(Background *background)
 {
     if (background)
     {

@@ -9,7 +9,7 @@ typedef struct background
     Mouvement *mouv;
 } Background;
 
-extern Background *background_create(char *image_path);
-extern Background *background_delete(Background *background);
+extern Background *create_background(char *image_path);
+extern Background *delete_background(Background *background);
 
 #endif
