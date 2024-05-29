@@ -181,7 +181,7 @@ int main(void)
     bool *quit_pntr = &quit;
 
     Mix_AllocateChannels(10); // Allouer 3 canaux
-    int channel = 1;
+    // int channel = 1;
 
     if (Mix_OpenAudio(44100, MIX_DEFAULT_FORMAT, 2, 2048) < 0)
     {
@@ -199,21 +199,21 @@ int main(void)
     Mix_Volume(0, MIX_MAX_VOLUME);
 
     // Charger les sons des missiles
-    Mix_Chunk *missile3 = Mix_LoadWAV("sons/rocket.wav");
-    if (!missile3)
+    Mix_Chunk *missile_son = Mix_LoadWAV("sons/rocket.wav");
+    if (!missile_son)
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
 
-    Mix_Chunk *missile2 = Mix_LoadWAV("sons/laser_gun.wav");
-    if (!missile2)
+    Mix_Chunk *bullet_son = Mix_LoadWAV("sons/laser_gun.wav");
+    if (!bullet_son)
     {
         printf("Erreur de chargement du son : %s\n", Mix_GetError());
     }
 
     // Initialisation camera
-    float posX = long_fenetre/2;
-    float posY = haut_fenetre/2;
+    float posX = long_fenetre / 2;
+    float posY = haut_fenetre / 2;
     Camera *camera = create_camera(ship, env, graphic, projectiles, bullets, posX, posY);
 
     while (!quit)
@@ -291,18 +291,12 @@ int main(void)
                         controlleur->clavier->right = 1;
                     if (event.key.keysym.sym == SDLK_SPACE)
                     {
-                        // Charger le son du missile (WAV)
-                        Mix_PlayChannel(4, missile3, 0);
-                        if (channel == 0)
-                            channel = 1;
                         // Create and add a new projectile if space bar is pressed
                         controlleur->clavier->space = 1;
                     }
 
                     if (event.key.keysym.sym == SDLK_DOWN)
                     {
-                        Mix_PlayChannel(2 + (channel % 2), missile2, 0);
-                        channel++;                      // Cycle through channels 1-29
                         controlleur->clavier->down = 1; // Track down key state
                     }
 
@@ -327,8 +321,8 @@ int main(void)
             environnement_update(env, aste_img_tab, long_fenetre, haut_fenetre, vit_rot_inter, vitesse_inter, ship);
             update_vaisseau(ship, controlleur, deltaTime);
             update_direction_arrow(arrow, ship);
-            handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets);
-            handle_missile_firing(controlleur->clavier, ship, graphic->renderer, projectiles);
+            handle_bullet_firing(controlleur->clavier, ship, graphic->renderer, bullets, bullet_son);
+            handle_missile_firing(controlleur->clavier, ship, graphic->renderer, projectiles, missile_son);
 
             refresh_window(graphic);
             if (check_collision(ship, env->asteroids, projectiles, bullets))
@@ -340,8 +334,8 @@ int main(void)
                 printf("game over, score final : %d\n", score_final);
                 current_view->game = 0;
                 current_view->death_menu = 1;
-                posX = long_fenetre/2;
-                posY = haut_fenetre/2;
+                posX = long_fenetre / 2;
+                posY = haut_fenetre / 2;
 
                 reset_game(&ship, env, projectiles, bullets, controlleur, graphic);
             }
@@ -382,7 +376,7 @@ int main(void)
             update_bullets(deltaTime, bullets);
             free(missilesAmontTexture);
             missilesAmontTexture = NULL;
-            missilesAmontTexture = load_missile_amount_texture(graphic, ship->missiles_restant , ship->balles_restantes);
+            missilesAmontTexture = load_missile_amount_texture(graphic, ship->missiles_restant, ship->balles_restantes);
 
             if (mode == 1)
             {
@@ -442,8 +436,8 @@ int main(void)
     cleanup_projectiles(projectiles);
     cleanup_bullets(bullets);
     destroyTextures(textTextures);
-    Mix_FreeChunk(missile3);
-    Mix_FreeChunk(missile2);
+    Mix_FreeChunk(missile_son);
+    Mix_FreeChunk(bullet_son);
     Mix_FreeChunk(bg_sound);
     Mix_CloseAudio();
     delete_graphic(graphic);
@@ -459,8 +453,8 @@ int main(void)
 //     cleanup_projectiles(projectiles);
 //     cleanup_bullets(bullets);
 //     destroyTextures(textTextures);
-//     Mix_FreeChunk(missile3);
-//     Mix_FreeChunk(missile2);
+//     Mix_FreeChunk(missile_son);
+//     Mix_FreeChunk(bullet_son);
 //     Mix_FreeChunk(bg_sound);
 //     Mix_CloseAudio();
 //     delete_graphic(graphic);
