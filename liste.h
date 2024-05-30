@@ -25,7 +25,7 @@ extern Case *create_case(Element el, Liste previous, Liste next);
 extern Case *delete_case(Case *unecase);
 
 /*Créer la liste*/
-extern Liste create_liste();
+extern Liste create_liste(void);
 
 /*Insérer dans la liste*/
 extern Liste insert_liste(Element objet, Liste liste);

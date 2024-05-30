@@ -12,7 +12,7 @@ void rotate(Mouvement *mouv, double angle)
     mouv->posY = sin(angle) * x + cos(angle) * y;
 }
 
-Mouvement *create_mouvement()
+Mouvement *create_mouvement(void)
 {
     // Asteroid déplacement
     Mouvement *de = calloc(1, sizeof(Mouvement));

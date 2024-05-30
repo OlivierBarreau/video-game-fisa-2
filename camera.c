@@ -223,12 +223,14 @@ void update_camera(Camera *camera, Vaisseau *vaisseau, Environnement *environnem
 {
     camera->env = set_env_offset(environnement, graphic, posX, posY);
     camera->vaisseau = set_vaisseau_offset(vaisseau, graphic, posX, posY);
+
     camera->projectiles = set_projectiles_offset(projectiles, graphic, posX, posY);
     camera->bullets = set_bullets_offset(bullets, graphic, posX, posY);
 }
 
 void update_vaisseau_offset(Vaisseau *vaisseau, Graphic *graphic)
 {
+
     float center_x = graphic->long_fenetre / 2;
     float center_y = graphic->haut_fenetre / 2;
 

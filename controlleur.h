@@ -19,7 +19,7 @@ typedef struct controlleur
     Clavier *clavier;
 } Controlleur;
 
-extern Clavier *create_clavier();
+extern Clavier *create_clavier(void);
 extern void delete_clavier(Clavier *c);
 extern Controlleur *create_controlleur(Clavier *clavier);
 extern void delete_controlleur(Controlleur *c);

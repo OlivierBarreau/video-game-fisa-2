@@ -99,7 +99,7 @@ bool init(int taille_police)
     return true;
 }
 
-void close()
+void close(void)
 {
     // Destroy textures before destroying renderer and window
     SDL_DestroyTexture(startTexture);

@@ -9,7 +9,7 @@
 #include "camera.h"
 #include <SDL2/SDL_ttf.h>
 
-void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, Bullet **bullets,
+void reset_game(Vaisseau **ship, Environnement **env, Projectile **projectiles, Bullet **bullets,
                 Controlleur *controller, Graphic *graphic)
 {
     delete_vaisseau(*ship);
@@ -20,15 +20,15 @@ void reset_game(Vaisseau **ship, Environnement *env, Projectile **projectiles, B
     *ship = create_vaisseau();
 
     // Sauvegarde des anciennes valeurs de env
-    char *fond_path = env->fond->image_path;
-    char **aste_img_tab = env->ast_img_paths;
-    int nb_asteroid = env->nb_asteroid;
-    double *vit_rot_inter = env->vit_rot_inter;
-    int *vitesse_inter = env->vitesse_inter;
+    char *fond_path = (*env)->fond->image_path;
+    char **aste_img_tab = (*env)->ast_img_paths;
+    int nb_asteroid = (*env)->nb_asteroid;
+    double *vit_rot_inter = (*env)->vit_rot_inter;
+    int *vitesse_inter = (*env)->vitesse_inter;
 
-    env = delete_environnement(env);
-    env = create_environnement(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
-                               nb_asteroid, vit_rot_inter, vitesse_inter);
+    *env = delete_environnement(*env);
+    *env = create_environnement(fond_path, aste_img_tab, *ship, graphic->long_fenetre, graphic->haut_fenetre,
+                                nb_asteroid, vit_rot_inter, vitesse_inter);
 }
 
 int main(void)
@@ -61,7 +61,6 @@ int main(void)
 
     // mode camera on
     int mode = 1;
-    int one_tour = 0;
     int score_final = 0;
 
     Projectile *projectiles[MAX_MISSILE] = {NULL}; // Array of projectile pointers
@@ -149,7 +148,7 @@ int main(void)
     char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
                             "asteroid_5.png"};
     set_graphic_ast_textures(graphic, aste_img_tab);
-    double vit_rot_inter[] = {M_PI / 5, M_PI / 2};
+    double vit_rot_inter[] = {PI / 5, PI / 2};
     int vitesse_inter[] = {20, 50};
     env = create_environnement(fond_img_path, aste_img_tab, ship, long_fenetre, haut_fenetre, nb_asteroid, vit_rot_inter, vitesse_inter);
     if (!env)
@@ -328,15 +327,13 @@ int main(void)
                 score_final = round(ship->score + (ship->time_alive) * 20);
                 current_view->game = 0;
                 current_view->death_menu = 1;
-                posX = long_fenetre / 2;
-                posY = haut_fenetre / 2;
 
-                reset_game(&ship, env, projectiles, bullets, controlleur, graphic);
+                reset_game(&ship, &env, projectiles, bullets, controlleur, graphic);
             }
 
             // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
-            // double angleInDegrees = ship->mouv->angle * (180.0 / M_PI);
-            double angleInDegrees2 = arrow->angle * (180.0 / M_PI);
+            // double angleInDegrees = ship->mouv->angle * (180.0 / PI);
+            double angleInDegrees2 = arrow->angle * (180.0 / PI);
 
             // Set ship rectangle position to be the center of the ship
             shipRect.x = (int)(ship->mouv->posX) - shipRect.w / 2; // Adjust if the ship's position represents its center
@@ -380,15 +377,6 @@ int main(void)
                 // update_camera(camera, ship, env, graphic, projectiles, bullets);
                 update_direction_arrow(arrow, camera->vaisseau);
                 update_camera(camera, ship, env, graphic, projectiles, bullets, ship->mouv->posX, ship->mouv->posY);
-                draw_vaisseau(graphic, monImage, camera->vaisseau);
-                SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
-                SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
-                SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
-                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
-                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
-                draw_projectiles(graphic->renderer, camera->projectiles);
-                draw_bullets(graphic->renderer, camera->bullets);
-                draw_environnement(camera->env, graphic);
             }
             else
             {
@@ -397,23 +385,17 @@ int main(void)
                 // Adjust dstRect for ship to center the ship image
                 update_direction_arrow(arrow, camera->vaisseau);
                 update_camera(camera, ship, env, graphic, projectiles, bullets, posX, posY);
-                draw_vaisseau(graphic, monImage, camera->vaisseau);
-                SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
-                SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
-                SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
-                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
-                SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
-                draw_projectiles(graphic->renderer, camera->projectiles);
-                draw_bullets(graphic->renderer, camera->bullets);
-                draw_environnement(camera->env, graphic);
             }
 
-            one_tour++;
-
-            if (one_tour == 1)
-            {
-                mode = 0;
-            }
+            draw_vaisseau(graphic, monImage, camera->vaisseau);
+            SDL_Rect dstRect2 = {(int)(camera->vaisseau->mouv->posX) - arrowRect.w / 2, (int)(camera->vaisseau->mouv->posY) - arrowRect.h / 2, arrowRect.w, arrowRect.h}; // Centering the arrow image on the same center as the ship
+            SDL_Point center2 = {arrowRect.w / 2, arrowRect.h / 2};                                                                                                       // Rotation center exactly in the middle of dstRect2
+            SDL_RenderCopyEx(graphic->renderer, monImage2, NULL, &dstRect2, -angleInDegrees2 + 90, &center2, SDL_FLIP_NONE);
+            SDL_RenderCopy(graphic->renderer, missilesAmontTexture->bigMissileTexture, NULL, &big_munitionts); // render munitions remaining
+            SDL_RenderCopy(graphic->renderer, missilesAmontTexture->smallMissileTexture, NULL, &small_munitionts);
+            draw_projectiles(graphic->renderer, camera->projectiles);
+            draw_bullets(graphic->renderer, camera->bullets);
+            draw_environnement(camera->env, graphic);
 
             // Update the screen with everything that's been drawn
             SDL_RenderPresent(graphic->renderer);

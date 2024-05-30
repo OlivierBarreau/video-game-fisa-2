@@ -169,7 +169,7 @@ void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect startRec
     SDL_RenderPresent(renderer);
 }
 
-vue *init_views()
+vue *init_views(void)
 {
     vue *current_view = calloc(1, sizeof(vue));
     current_view->main_menu = 1;

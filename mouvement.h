@@ -23,7 +23,7 @@ typedef struct mouvement
 
 } Mouvement;
 
-extern Mouvement *create_mouvement();
+extern Mouvement *create_mouvement(void);
 extern Mouvement *create_a_mouvement(double posX, double posY, double direction, double vitesse, double vitesse_rotation, double angle);
 extern Mouvement *delete_mouvement(Mouvement *mouv);
 extern void rotate(Mouvement *mouv, double angle);
