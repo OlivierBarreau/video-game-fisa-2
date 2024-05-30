@@ -5,8 +5,6 @@
 #include <stdio.h>
 #include "tool_box.h"
 
-#define PI 3.14159265358979323846
-
 double random_double(double min, double max)
 {
     return min + (double)rand() / RAND_MAX * (max - min);

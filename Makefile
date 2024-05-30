@@ -1,4 +1,4 @@
-CFLAGS = -std=c99 -Wall -Wextra -pedantic -m64 -g $(shell sdl2-config --cflags)
+CFLAGS = -std=c99 -Wall -Wextra -pedantic $(shell sdl2-config --cflags)
 CC = gcc
 
 

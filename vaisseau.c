@@ -67,13 +67,13 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     v->mouv->angle += v->mouv->angularSpeed * deltaTime;
 
     // Normaliser l'angle entre 0 et 2*PI
-    while (v->mouv->angle > 2 * M_PI)
+    while (v->mouv->angle > 2 * PI)
     {
-        v->mouv->angle -= 2 * M_PI;
+        v->mouv->angle -= 2 * PI;
     }
     while (v->mouv->angle < 0)
     {
-        v->mouv->angle += 2 * M_PI;
+        v->mouv->angle += 2 * PI;
     }
 
     // mettre à jour la vitesses en fonction de la force et de la masse avec le principe d'Euler
@@ -97,7 +97,6 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     {
         v->mouv->speedY = -MAX_SPEED;
     }
-
 
     // mettre à jour la position en fonction de la vitesse avec le principe d'Euler
     v->mouv->posX += v->mouv->speedX * deltaTime;
