@@ -89,6 +89,15 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     {
         v->mouv->speedY = MAX_SPEED;
     }
+    if (v->mouv->speedX < -MAX_SPEED)
+    {
+        v->mouv->speedX = -MAX_SPEED;
+    }
+    if (v->mouv->speedY < -MAX_SPEED)
+    {
+        v->mouv->speedY = -MAX_SPEED;
+    }
+
 
     // mettre à jour la position en fonction de la vitesse avec le principe d'Euler
     v->mouv->posX += v->mouv->speedX * deltaTime;
