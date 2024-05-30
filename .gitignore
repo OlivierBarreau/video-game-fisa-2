@@ -9,3 +9,4 @@ app3
 game
 /*.o
 test
+.DS_Store

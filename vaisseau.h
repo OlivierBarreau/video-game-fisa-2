@@ -26,11 +26,11 @@ typedef struct direction_arrow
     float scale;
 } Direction_arrow;
 
-extern Vaisseau *create_vaisseau();
+extern Vaisseau *create_vaisseau(void);
 extern void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime);
 void delete_vaisseau(Vaisseau *v);
 
-extern Direction_arrow *create_direction_arrow();
+extern Direction_arrow *create_direction_arrow(void);
 extern void update_direction_arrow(Direction_arrow *d, Vaisseau *v);
 
 #endif // VAISSEAU_H

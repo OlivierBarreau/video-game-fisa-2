@@ -183,7 +183,7 @@ void test_insert_liste(void)
     free(obj2);
 }
 
-int main()
+int main(void)
 {
     CU_initialize_registry();
 

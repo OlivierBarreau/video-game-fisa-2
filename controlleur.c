@@ -58,7 +58,7 @@
 // }
 
 // Créer un clavier avec les touches initialisées à 0
-Clavier *create_clavier()
+Clavier *create_clavier(void)
 {
     Clavier *c = calloc(1, sizeof(Clavier));
     if (c == NULL)

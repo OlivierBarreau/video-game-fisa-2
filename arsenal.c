@@ -122,7 +122,7 @@ void draw_projectiles(SDL_Renderer *renderer, Projectile **projectiles)
         {
             // Dessiner le projectile
             SDL_Rect dstRect = {(int)projectiles[i]->posX - 138 / 10, (int)projectiles[i]->posY - 517 / 10, 138 / 5, 517 / 5};
-            SDL_RenderCopyEx(renderer, projectiles[i]->texture, NULL, &dstRect, -(projectiles[i]->angle * 180.0 / M_PI) + 90, NULL, SDL_FLIP_NONE);
+            SDL_RenderCopyEx(renderer, projectiles[i]->texture, NULL, &dstRect, -(projectiles[i]->angle * 180.0 / PI) + 90, NULL, SDL_FLIP_NONE);
         }
     }
 }
@@ -265,7 +265,7 @@ void draw_bullets(SDL_Renderer *renderer, Bullet **bullets)
         {
             // Dessiner la balle
             SDL_Rect dstRect = {(int)bullets[i]->posX - 10, (int)bullets[i]->posY - 25, 20, 50}; // Position et taille de la balle
-            SDL_RenderCopyEx(renderer, bullets[i]->texture, NULL, &dstRect, -(bullets[i]->angle * 180.0 / M_PI) + 90, NULL, SDL_FLIP_NONE);
+            SDL_RenderCopyEx(renderer, bullets[i]->texture, NULL, &dstRect, -(bullets[i]->angle * 180.0 / PI) + 90, NULL, SDL_FLIP_NONE);
         }
     }
 }

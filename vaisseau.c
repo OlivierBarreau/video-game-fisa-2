@@ -2,7 +2,7 @@
 #include "tool_box.h"
 #include "mouvement.h"
 
-Vaisseau *create_vaisseau()
+Vaisseau *create_vaisseau(void)
 {
     Vaisseau *v = malloc(sizeof(Vaisseau));
 
@@ -67,13 +67,13 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     v->mouv->angle += v->mouv->angularSpeed * deltaTime;
 
     // Normaliser l'angle entre 0 et 2*PI
-    while (v->mouv->angle > 2 * M_PI)
+    while (v->mouv->angle > 2 * PI)
     {
-        v->mouv->angle -= 2 * M_PI;
+        v->mouv->angle -= 2 * PI;
     }
     while (v->mouv->angle < 0)
     {
-        v->mouv->angle += 2 * M_PI;
+        v->mouv->angle += 2 * PI;
     }
 
     // mettre à jour la vitesses en fonction de la force et de la masse avec le principe d'Euler
@@ -88,6 +88,14 @@ void update_vaisseau(Vaisseau *v, Controlleur *c, float deltaTime)
     if (v->mouv->speedY > MAX_SPEED)
     {
         v->mouv->speedY = MAX_SPEED;
+    }
+    if (v->mouv->speedX < -MAX_SPEED)
+    {
+        v->mouv->speedX = -MAX_SPEED;
+    }
+    if (v->mouv->speedY < -MAX_SPEED)
+    {
+        v->mouv->speedY = -MAX_SPEED;
     }
 
     // mettre à jour la position en fonction de la vitesse avec le principe d'Euler
@@ -116,7 +124,7 @@ void delete_vaisseau(Vaisseau *v)
 }
 
 // fonction pour créer la fleche de la direction du mouvement du vaisseau
-Direction_arrow *create_direction_arrow()
+Direction_arrow *create_direction_arrow(void)
 {
     Direction_arrow *d = calloc(1, sizeof(Direction_arrow));
     if (d == NULL)

@@ -54,6 +54,6 @@ extern void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect s
 extern void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect);
 extern SDL_Texture *loadTextTexture(const char *text, SDL_Color color, TTF_Font *gFont, SDL_Renderer *renderer);
 extern SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer);
-extern vue *init_views();
+extern vue *init_views(void);
 
 #endif // MENU_H

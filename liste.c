@@ -31,7 +31,7 @@ Case *delete_case(Case *unecase)
 
 /*Créer la premiere case de la liste
     Renvoie le pointeur de cette case qui est considéré comme une liste*/
-Liste create_liste()
+Liste create_liste(void)
 {
     Liste l = create_case(NULL, (Case *)NULL, (Case *)NULL);
     return l;

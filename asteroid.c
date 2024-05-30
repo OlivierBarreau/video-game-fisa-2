@@ -5,8 +5,6 @@
 #include <stdio.h>
 #include "tool_box.h"
 
-#define PI 3.14159265358979323846
-
 double random_double(double min, double max)
 {
     return min + (double)rand() / RAND_MAX * (max - min);
@@ -75,7 +73,7 @@ Liste insert_n_asteroid_rand(Liste liste, int nb_asteroid, char **png, double *x
     for (int i = 0; i < nb_asteroid; i++)
     {
         double x = random_double(borne_inf_x, borne_sup_x);
-        double y;
+        double y = 0;
         if (x < safezone_inter_x[0] || x > safezone_inter_x[1])
         {
             y = random_double(borne_inf_y, borne_sup_y);
