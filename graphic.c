@@ -83,7 +83,7 @@ Graphic *create_graphic(int long_fenetre, int haut_fenetre)
     }
 
     // Load camera button font
-    graphic->camera_button_font = TTF_OpenFont("Roboto-Regular.ttf", 24);
+    graphic->camera_button_font = TTF_OpenFont("police/Roboto-Regular.ttf", 24);
     if (!graphic->camera_button_font)
     {
         printf("Erreur de chargement de la police : %s\n", TTF_GetError());
