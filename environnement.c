@@ -39,7 +39,7 @@ Environnement *delete_environnement(Environnement *env)
 {
     if (env)
     {
-        delete_background(env->fond);
+        // delete_background(env->fond);
         delete_asteroid_liste(env->asteroids);
         free(env);
     }

@@ -15,8 +15,11 @@ typedef struct graphic
     int long_fenetre;
     int haut_fenetre;
     SDL_Rect *ast_tab;
-    TTF_Font *font;
+    TTF_Font *menu_font;
+    TTF_Font *camera_button_font;
     SDL_Texture **ast_textures;
+    SDL_Texture *ship_texture;
+    SDL_Texture *arrow_texture;
 } Graphic;
 
 extern Graphic *create_graphic(int long_fenetre, int haut_fenetre);
@@ -27,7 +30,7 @@ extern void refresh_window(Graphic *graphic);
 extern void draw_rectangle(SDL_Renderer *renderer, int squareX, int squareY, int square_w, int square_h);
 extern void draw_environnement(Environnement *env, Graphic *graphic);
 extern void draw_ast_liste(Liste asteroids, Graphic *graphic);
-extern void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship);
+extern void draw_vaisseau(Graphic *graphique, Vaisseau *ship);
 
 extern SDL_Rect *create_rect_table(Liste asteroids);
 extern void update_rect_table(Liste asteroids, SDL_Rect *tab);

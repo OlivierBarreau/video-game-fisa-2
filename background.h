@@ -10,6 +10,7 @@ typedef struct background
 } Background;
 
 extern Background *create_background(char *image_path);
+extern Background *copy_background(Background *bg);
 extern Background *delete_background(Background *background);
 
 #endif
