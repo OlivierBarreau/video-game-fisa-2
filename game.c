@@ -368,7 +368,7 @@ int main(void)
     int vitesse_inter[] = {20, 50};
     double vit_rot_inter[] = {PI / 5, PI / 2};
     char *fond_img_path = "";
-    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.svg", "asteroid_3.png", "asteroid_4.png",
+    char *aste_img_tab[] = {"asteroid_1.png", "asteroid_2.png", "asteroid_3.png", "asteroid_4.png",
                             "asteroid_5.png"};
     float posX = long_fenetre / 2;
     float posY = haut_fenetre / 2;
