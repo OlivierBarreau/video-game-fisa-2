@@ -1,6 +1,6 @@
 #include "menu.h"
 
-SDL_Texture *loadTextTexture(const char *text, SDL_Color color, TTF_Font *font, SDL_Renderer *renderer)
+SDL_Texture *load_text_texture(const char *text, SDL_Color color, TTF_Font *font, SDL_Renderer *renderer)
 { // pour les textes
     // Render text surface
     SDL_Surface *textSurface = TTF_RenderText_Solid(font, text, color);
@@ -24,7 +24,7 @@ SDL_Texture *loadTextTexture(const char *text, SDL_Color color, TTF_Font *font, 
     return texture;
 }
 
-SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer)
+SDL_Texture *load_image_texture(const char *path, SDL_Renderer *renderer)
 { // pour les images
     // Load image at specified path
     SDL_Surface *loadedSurface = IMG_Load(path);
@@ -47,7 +47,7 @@ SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer)
     return texture;
 }
 
-void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect)
+void handle_events_menu(bool *quit_pntr, Vue *current_view, SDL_Rect startRect, SDL_Rect exitRect)
 {
     SDL_Event event;
     while (SDL_PollEvent(&event) != 0)
@@ -79,7 +79,7 @@ void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, S
     }
 }
 
-void destroyTextures(TextTexture *textTexture)
+void destroy_textures(TextTexture *textTexture)
 {
     // Destroy textures before destroying renderer and window
     if (textTexture->startTexture != NULL)
@@ -128,7 +128,7 @@ void destroyTextures(TextTexture *textTexture)
 }
 
 // Peut etre changer les Rect en pointeur
-void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Rect GAME_over_FRECT, SDL_Rect game_OVER_LRECT, SDL_Rect score_Rect, SDL_Renderer *renderer)
+void render_menu(Vue *current_view, TextTexture *text_textures, SDL_Rect startRect, SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Rect GAME_over_FRECT, SDL_Rect game_OVER_LRECT, SDL_Rect score_Rect, SDL_Renderer *renderer)
 {
 
     // Clear screen
@@ -137,41 +137,41 @@ void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect startRec
     SDL_RenderClear(renderer);
 
     // Render background image
-    SDL_Texture *backgroundImage = loadImageTexture("images/background.jpg", renderer);
+    SDL_Texture *backgroundImage = load_image_texture("images/background.jpg", renderer);
     SDL_RenderCopy(renderer, backgroundImage, NULL, NULL);
     SDL_DestroyTexture(backgroundImage); // Free the texture after rendering
 
     if (current_view->main_menu == 1)
     {
         // Render buttons if textures are not already loaded
-        SDL_RenderCopy(renderer, textTextures->startTexture, NULL, &startRect);
-        SDL_RenderCopy(renderer, textTextures->exitTexture, NULL, &exitRect);
+        SDL_RenderCopy(renderer, text_textures->startTexture, NULL, &startRect);
+        SDL_RenderCopy(renderer, text_textures->exitTexture, NULL, &exitRect);
     }
 
     if (current_view->pause_menu == 1)
     {
         // Render buttons if textures are not already loaded
-        SDL_RenderCopy(renderer, textTextures->pauseTexture, NULL, &resumeRect);
-        SDL_RenderCopy(renderer, textTextures->exitTexture, NULL, &exitRect);
+        SDL_RenderCopy(renderer, text_textures->pauseTexture, NULL, &resumeRect);
+        SDL_RenderCopy(renderer, text_textures->exitTexture, NULL, &exitRect);
     }
     if (current_view->death_menu == 1)
     {
         // Render buttons if textures are not already loaded
-        SDL_RenderCopy(renderer, textTextures->restartTexture, NULL, &restartRect);
-        SDL_RenderCopy(renderer, textTextures->exitTexture, NULL, &exitRect);
+        SDL_RenderCopy(renderer, text_textures->restartTexture, NULL, &restartRect);
+        SDL_RenderCopy(renderer, text_textures->exitTexture, NULL, &exitRect);
 
-        SDL_RenderCopy(renderer, textTextures->score, NULL, &score_Rect);
-        SDL_RenderCopy(renderer, textTextures->GAME_over, NULL, &GAME_over_FRECT);
-        SDL_RenderCopy(renderer, textTextures->game_OVER, NULL, &game_OVER_LRECT);
+        SDL_RenderCopy(renderer, text_textures->score, NULL, &score_Rect);
+        SDL_RenderCopy(renderer, text_textures->GAME_over, NULL, &GAME_over_FRECT);
+        SDL_RenderCopy(renderer, text_textures->game_OVER, NULL, &game_OVER_LRECT);
     }
 
     // Update screen
     SDL_RenderPresent(renderer);
 }
 
-vue *init_views(void)
+Vue *init_views(void)
 {
-    vue *current_view = calloc(1, sizeof(vue));
+    Vue *current_view = calloc(1, sizeof(Vue));
     current_view->main_menu = 1;
     current_view->game = 0;
     current_view->pause_menu = 0;

@@ -75,12 +75,45 @@ Graphic *create_graphic(int long_fenetre, int haut_fenetre)
     }
 
     // Load font
-    graphic->font = TTF_OpenFont("police/slkscr.ttf", 8);
-    if (!graphic->font)
+    graphic->menu_font = TTF_OpenFont("police/slkscr.ttf", 8);
+    if (!graphic->menu_font)
     {
         printf("Failed to load font! SDL_ttf Error: %s\n", TTF_GetError());
         return false;
     }
+
+    // Load camera button font
+    graphic->camera_button_font = TTF_OpenFont("Roboto-Regular.ttf", 24);
+    if (!graphic->camera_button_font)
+    {
+        printf("Erreur de chargement de la police : %s\n", TTF_GetError());
+    }
+
+    SDL_Surface *image_vaisseau = SDL_LoadBMP("images/vaisseau.bmp");
+    if (!image_vaisseau)
+    {
+        printf("Erreur de chargement de l'image : %s", SDL_GetError());
+    }
+    SDL_Texture *vaisseau_texture = SDL_CreateTextureFromSurface(graphic->renderer, image_vaisseau); // La texture monImage contient maintenant l'image importée
+    if (!vaisseau_texture)
+    {
+        printf("Erreur de création de texture : %s", SDL_GetError());
+    }
+    SDL_FreeSurface(image_vaisseau); // Équivalent du destroyTexture pour les surface, permet de libérer la mémoire quand on n'a plus besoin d'une surface
+
+    SDL_Surface *image_arrow = SDL_LoadBMP("images/direction_arrow.bmp");
+    if (!image_arrow)
+    {
+        printf("Erreur de chargement de l'image : %s", SDL_GetError());
+    }
+    SDL_Texture *arrow_texture = SDL_CreateTextureFromSurface(graphic->renderer, image_arrow); // La texture monImage contient maintenant l'image importée
+    if (!arrow_texture)
+    {
+        printf("Erreur de création de texture : %s", SDL_GetError());
+    }
+    SDL_FreeSurface(image_arrow);
+    graphic->ship_texture = vaisseau_texture;
+    graphic->arrow_texture = arrow_texture;
 
     return graphic;
 }
@@ -253,13 +286,11 @@ void set_graphic_ast_textures(Graphic *graphic, char *png[])
     graphic->ast_textures = create_ast_textures(graphic, png, taille);
 }
 
-void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
+void draw_vaisseau(Graphic *graphique, Vaisseau *ship)
 {
     SDL_Rect shipRect;
     shipRect.w = 115 / 2; // Ship width
     shipRect.h = 157 / 2; // Ship height
-
-    // ship->taille = shipRect.w / 2;
 
     // Convert ship's angle from radians to degrees for SDL_RenderCopyEx
     double angleInDegrees = ship->mouv->angle * (180.0 / 3.14);
@@ -267,7 +298,7 @@ void draw_vaisseau(Graphic *graphique, SDL_Texture *shipTexture, Vaisseau *ship)
     // Set ship rectangle position to be the center of the ship
     SDL_Rect dstRect = {(int)(ship->mouv->posX) - shipRect.w / 2, (int)(ship->mouv->posY) - shipRect.h / 2, shipRect.w, shipRect.h};
     SDL_Point center = {shipRect.w / 2, shipRect.h / 2}; // Rotation center exactly in the middle of dstRect
-    SDL_RenderCopyEx(graphique->renderer, shipTexture, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
+    SDL_RenderCopyEx(graphique->renderer, graphique->ship_texture, NULL, &dstRect, -angleInDegrees + 90, &center, SDL_FLIP_NONE);
 }
 
 void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int life_point)
@@ -282,16 +313,16 @@ void draw_life_bar(SDL_Renderer *renderer, double x, double y, int taille, int l
 
 TextTexture *load_all_text_texture(Graphic *graphic)
 {
-    TextTexture *textTextures = calloc(1, sizeof(TextTexture));
+    TextTexture *text_textures = calloc(1, sizeof(TextTexture));
     SDL_Color textColor = {255, 255, 255, 255};
-    textTextures->exitTexture = loadTextTexture("EXIT GAME", textColor, graphic->font, graphic->renderer);
-    textTextures->restartTexture = loadTextTexture("RESTART", textColor, graphic->font, graphic->renderer);
-    textTextures->pauseTexture = loadTextTexture("RESUME", textColor, graphic->font, graphic->renderer);
-    textTextures->startTexture = loadTextTexture("START GAME", textColor, graphic->font, graphic->renderer);
-    textTextures->GAME_over = loadTextTexture("GAME", textColor, graphic->font, graphic->renderer);
-    textTextures->game_OVER = loadTextTexture("OVER", textColor, graphic->font, graphic->renderer);
+    text_textures->exitTexture = load_text_texture("EXIT GAME", textColor, graphic->menu_font, graphic->renderer);
+    text_textures->restartTexture = load_text_texture("RESTART", textColor, graphic->menu_font, graphic->renderer);
+    text_textures->pauseTexture = load_text_texture("RESUME", textColor, graphic->menu_font, graphic->renderer);
+    text_textures->startTexture = load_text_texture("START GAME", textColor, graphic->menu_font, graphic->renderer);
+    text_textures->GAME_over = load_text_texture("GAME", textColor, graphic->menu_font, graphic->renderer);
+    text_textures->game_OVER = load_text_texture("OVER", textColor, graphic->menu_font, graphic->renderer);
 
-    return textTextures;
+    return text_textures;
 }
 
 Missile_quantity *load_missile_amount_texture(Graphic *graphic, int big, int small)
@@ -303,7 +334,7 @@ Missile_quantity *load_missile_amount_texture(Graphic *graphic, int big, int sma
     char small_missiles[19];
     sprintf(small_missiles, "Bullets : %d", small);
 
-    missilesTextures->bigMissileTexture = loadTextTexture(big_missiles, textColor, graphic->font, graphic->renderer);
-    missilesTextures->smallMissileTexture = loadTextTexture(small_missiles, textColor, graphic->font, graphic->renderer);
+    missilesTextures->bigMissileTexture = load_text_texture(big_missiles, textColor, graphic->menu_font, graphic->renderer);
+    missilesTextures->smallMissileTexture = load_text_texture(small_missiles, textColor, graphic->menu_font, graphic->renderer);
     return missilesTextures;
 }

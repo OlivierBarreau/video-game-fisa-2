@@ -35,6 +35,7 @@ Vaisseau *create_vaisseau(void)
     v->nb_asteroid_destroyed = 0;
     v->time_alive = 0;
     v->score = 0;
+
     return v;
 }
 
@@ -124,7 +125,7 @@ void delete_vaisseau(Vaisseau *v)
 }
 
 // fonction pour créer la fleche de la direction du mouvement du vaisseau
-Direction_arrow *create_direction_arrow(void)
+Direction_arrow *create_direction_arrow(SDL_Rect arrowRect)
 {
     Direction_arrow *d = calloc(1, sizeof(Direction_arrow));
     if (d == NULL)
@@ -137,6 +138,7 @@ Direction_arrow *create_direction_arrow(void)
     d->posY = 0;
     d->angle = 0;
     d->scale = 1;
+    d->arrowRect = arrowRect;
     return d;
 }
 

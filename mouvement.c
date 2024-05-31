@@ -38,6 +38,28 @@ Mouvement *create_a_mouvement(double posX, double posY, double direction, double
     return de;
 }
 
+Mouvement *copy_mouvement(Mouvement *mouv)
+{
+    // Asteroid déplacement
+    Mouvement *de = calloc(1, sizeof(Mouvement));
+    de->posX = mouv->posX;
+    de->posY = mouv->posY;
+    de->speedX = mouv->speedX;
+    de->speedY = mouv->speedY;
+    de->accelerationX = mouv->accelerationX;
+    de->accelerationY = mouv->accelerationY;
+    de->forceX = mouv->forceX;
+    de->forceY = mouv->forceY;
+    de->angularForce = mouv->angularForce;
+    de->angularAcceleration = mouv->angularAcceleration;
+    de->angularSpeed = mouv->angularSpeed;
+    de->angle = mouv->angle;
+    de->direction = mouv->direction;
+    de->vitesse = mouv->vitesse;
+    de->vitesse_rotation = mouv->vitesse_rotation;
+    return de;
+}
+
 Mouvement *delete_mouvement(Mouvement *mouv)
 {
     if (mouv)
@@ -51,10 +73,6 @@ Mouvement *delete_mouvement(Mouvement *mouv)
     }
     return (Mouvement *)NULL;
 }
-#include <math.h>
-#include <stdio.h>
-#include <math.h>
-#include <stdio.h>
 
 void update_mouvement(Mouvement *mouv, Liste asteroids)
 {
