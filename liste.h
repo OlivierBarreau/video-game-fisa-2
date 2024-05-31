@@ -16,7 +16,7 @@ typedef struct case_liste
 typedef Case *Liste;
 
 /*Récupérer le pointeur de l'objet dans la case*/
-Element get_liste_object(Liste liste);
+extern Element get_liste_object(Liste liste);
 
 /*Créer une case de la liste*/
 extern Case *create_case(Element el, Liste previous, Liste next);
