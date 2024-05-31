@@ -28,5 +28,6 @@ extern Mouvement *create_a_mouvement(double posX, double posY, double direction,
 extern Mouvement *delete_mouvement(Mouvement *mouv);
 extern void rotate(Mouvement *mouv, double angle);
 extern void update_mouvement(Mouvement *mouv, Liste asteroids);
+extern Mouvement *copy_mouvement(Mouvement *mouv);
 
 #endif

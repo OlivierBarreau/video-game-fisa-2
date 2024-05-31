@@ -13,7 +13,7 @@ typedef struct etat_vues
   int game;
   int pause_menu;
   int death_menu;
-} vue;
+} Vue;
 
 typedef struct textTexture
 {
@@ -47,13 +47,13 @@ extern SDL_Rect resumeRect;
 extern SDL_Rect exitRect;
 extern SDL_Event event;
 
-extern void destroyTextures(TextTexture *textTexture);
-extern void render_menu(vue *current_view, TextTexture *textTextures, SDL_Rect startRect,
+extern void destroy_textures(TextTexture *textTexture);
+extern void render_menu(Vue *current_view, TextTexture *text_textures, SDL_Rect startRect,
                         SDL_Rect exitRect, SDL_Rect resumeRect, SDL_Rect restartRect, SDL_Rect GAME_over_FRECT,
                         SDL_Rect game_OVER_LRECT, SDL_Rect score_Rect, SDL_Renderer *renderer);
-extern void handleEvents_menu(bool *quit_pntr, vue *current_view, SDL_Rect startRect, SDL_Rect exitRect);
-extern SDL_Texture *loadTextTexture(const char *text, SDL_Color color, TTF_Font *gFont, SDL_Renderer *renderer);
-extern SDL_Texture *loadImageTexture(const char *path, SDL_Renderer *renderer);
-extern vue *init_views(void);
+extern void handle_events_menu(bool *quit_pntr, Vue *current_view, SDL_Rect startRect, SDL_Rect exitRect);
+extern SDL_Texture *load_text_texture(const char *text, SDL_Color color, TTF_Font *gFont, SDL_Renderer *renderer);
+extern SDL_Texture *load_image_texture(const char *path, SDL_Renderer *renderer);
+extern Vue *init_views(void);
 
 #endif // MENU_H

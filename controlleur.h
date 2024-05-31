@@ -21,9 +21,8 @@ typedef struct controlleur
 
 extern Clavier *create_clavier(void);
 extern void delete_clavier(Clavier *c);
-extern Controlleur *create_controlleur(Clavier *clavier);
+extern Controlleur *create_controlleur(void);
 extern void delete_controlleur(Controlleur *c);
-extern void handleEvents_game(bool *quit_pntr, vue *current_view, Controlleur *controlleur);
 extern void reset_controlleur(Controlleur *c);
 
 #endif // CONTROLLEUR_H
